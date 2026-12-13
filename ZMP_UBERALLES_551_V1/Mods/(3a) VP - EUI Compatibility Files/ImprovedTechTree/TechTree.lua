@@ -19,6 +19,20 @@ print("Loading Improved TechTree Screen - VP EUI tech tree",ContextPtr,os.clock(
 ]])
 
 -- Options for VP
+
+-- === Hide Researched Tech Icons ==============================================
+-- Blanks out already-researched techs in the tech tree: the tech portrait and
+-- the small unlock icons are not drawn for them, and the card collapses back to
+-- its normal height.
+--
+-- Why: Civ5 is a 32-bit exe (~4 GB ceiling). The tech tree screen is one of the
+-- worst offenders late game, and "CTD when opening the tech tree" is a very old
+-- and very common report. Fewer icons to look up and draw = fewer crashes from
+-- the Industrial era onwards.
+--
+-- Set to false for the vanilla look (takes effect on game restart).
+local hideResearchedTechIcons = true
+-- =============================================================================
 local showDiscoveredBy = false -- afw Show number of met civs who have discovered this tech
 local showTotalTurns = true	-- afw Show total turns when techs queued
 
@@ -232,6 +246,33 @@ end
 -- Display Refresh Management
 -------------------------------------------------
 
+--- Set the height of every layer of a tech card.
+--- 60 / 64 / 38 are the XML defaults (the card fits up to 5 unlock icons).
+--- 102 / 106 / 76 is the tall layout the tree switches to for 6-10 icons.
+local function SetTechCardHeight( thisTechButton, iCard, iFrame, iStuffBox )
+	thisTechButton.TechButton:SetSizeY(iCard)
+	thisTechButton.AlreadyResearched:SetSizeY(iCard)
+	thisTechButton.AlreadyResearchedFrame:SetSizeY(iFrame)
+	thisTechButton.AlreadyResearchedAnim3:SetSizeY(iCard)
+	thisTechButton.CurrentlyResearching:SetSizeY(iCard)
+	thisTechButton.CurrentlyResearchingFrame:SetSizeY(iFrame)
+	thisTechButton.CurrentlyResearchingAnim1:SetSizeY(iCard)
+	thisTechButton.CurrentlyResearchingAnim2:SetSizeY(iCard)
+	thisTechButton.CurrentlyResearchingAnim3:SetSizeY(iCard)
+	thisTechButton.Available:SetSizeY(iCard)
+	thisTechButton.AvailableFrame:SetSizeY(iFrame)
+	thisTechButton.AvailableAnim3:SetSizeY(iCard)
+	thisTechButton.Unavailable:SetSizeY(iCard)
+	thisTechButton.UnavailableFrame:SetSizeY(iFrame)
+	thisTechButton.UnavailableAnim3:SetSizeY(iCard)
+	thisTechButton.Locked:SetSizeY(iCard)
+	thisTechButton.LockedFrame:SetSizeY(iFrame)
+	thisTechButton.FreeTech:SetSizeY(iCard)
+	thisTechButton.FreeTechFrame:SetSizeY(iFrame)
+	thisTechButton.FreeTechAnim3:SetSizeY(iCard)
+	thisTechButton.StuffBox:SetSizeY(iStuffBox)
+end
+
 local function RefreshDisplayOfSpecificTech( tech )
 	local techID = tech.ID
 --  print("RefreshDisplayOfSpecificTech:", techID, L(tech.Description), "  ", g_NeedsFullRefresh)
@@ -272,8 +313,18 @@ local function RefreshDisplayOfSpecificTech( tech )
 	end
 	--print("RefreshDisplayOfSpecificTech afw Stuff done")
 	-- Rebuild the small buttons if needed
-	if g_NeedsFullRefresh then
-		AddSmallButtonsToTechButton( thisTechButton, tech, g_maxSmallButtons, 45, g_activePlayerID)
+	local bBlankOut = hideResearchedTechIcons and g_activeTeamTechs:HasTech( techID )
+	if bBlankOut then
+		-- Already researched: skip AddSmallButtonsToTechButton entirely (no icon
+		-- lookups, no IconHookup calls) and hide the icon strip and the portrait.
+		thisTechButton.StuffBox:SetHide( true )
+		thisTechButton.TechPortrait:SetHide( true )
+	else
+		if g_NeedsFullRefresh then
+			AddSmallButtonsToTechButton( thisTechButton, tech, g_maxSmallButtons, 45, g_activePlayerID)
+		end
+		thisTechButton.StuffBox:SetHide( false )
+		thisTechButton.TechPortrait:SetHide( not thisTechButton.HasPortrait )
 	end
 	if g_EspionageViewMode then
 		thisTechButton.TechButton:SetDisabled(true);
@@ -342,7 +393,12 @@ local function RefreshDisplayOfSpecificTech( tech )
 		showLocked = true
 	end
 	local showLarge = g_maxSmallButtons > 5 and thisTechButton["B6"] and not thisTechButton["B6"]:IsHidden() --afw
-	if showLarge then
+	if bBlankOut then
+		-- No icons are drawn on this card any more, so collapse it back to the
+		-- default height. Without this it keeps the tall 6-10 icon layout it was
+		-- given while the tech was still unresearched.
+		SetTechCardHeight( thisTechButton, 60, 64, 38 )
+	elseif showLarge then
 		if g_blockedTechs[techID] then
 			print("Couldn't expand", techID, L(tech.Description))
 			if thisTechButton["B6"] then thisTechButton["B6"]:SetHide(true) end
@@ -597,7 +653,9 @@ for tech in GameInfo.Technologies() do
 	thisTechButton.FreeTechName:SetText( techName )
 
 	-- picture
-	thisTechButton.TechPortrait:SetHide( not IconHookup( tech.PortraitIndex, 64, tech.IconAtlas, thisTechButton.TechPortrait ) )
+	-- (remembered so the portrait can be restored if hideResearchedTechIcons is off)
+	thisTechButton.HasPortrait = IconHookup( tech.PortraitIndex, 64, tech.IconAtlas, thisTechButton.TechPortrait )
+	thisTechButton.TechPortrait:SetHide( not thisTechButton.HasPortrait )
 
 	for buttonNum = 1, g_maxSmallButtons do
 		thisTechButton["B"..buttonNum]:SetVoid1( techID )

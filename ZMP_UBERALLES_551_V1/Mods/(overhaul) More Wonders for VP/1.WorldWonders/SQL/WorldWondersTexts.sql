@@ -1498,7 +1498,7 @@ UPDATE Language_en_US SET Text = 'All requirements (including lua):[NEWLINE][ICO
 INSERT INTO Language_en_US (Tag, Text) 
 VALUES ('TXT_KEY_BUILDING_MOTHERLAND_CALLS_HELP_CUT', '[COLOR_YIELD_FOOD]Motherland Calls[ENDCOLOR] strengthen internal security using a [COLOR_YIELD_FOOD]Police Station[ENDCOLOR] ([COLOR_YIELD_FOOD]free[ENDCOLOR]) and you will be able to motivate more troops in this city (+100% of [ICON_CITIZEN] as [ICON_SILVER_FIST]). Maintanence of your city infrastructure is much lower (-10%[ICON_GOLD][ICON_GOLD] Maintenance) and your enemies become less successful in pillaging (Enemies cannot restore HP or gain [ICON_GOLD] from Pillaging).');
 
-UPDATE Language_en_US SET Text = REPLACE(Text, '."', '."[NEWLINE]- Unknown author[NEWLINE]') WHERE Tag ='TXT_KEY_BUILDING_MOTHERLAND_CALLS_QUOTE';
+UPDATE Language_en_US SET Text = REPLACE(Text, '."', '."[NEWLINE]- Unknown author[NEWLINE]') WHERE Tag ='TXT_KEY_WONDER_MOTHERLAND_CALLS_QUOTE';
 			
 UPDATE Language_en_US SET Text = 'All requirements (including lua):[NEWLINE][ICON_BULLET]Terrain: [COLOR_NEGATIVE_TEXT]Coast[ENDCOLOR][NEWLINE][ICON_BULLET]Plot: [COLOR_CYAN]Hill[ENDCOLOR][NEWLINE][ICON_BULLET]Feature: [COLOR_CYAN]River[ENDCOLOR]'||IFNULL(Text, '') WHERE Tag ='TXT_KEY_BUILDING_MOTHERLAND_CALLS_HELP' AND EXISTS (SELECT * FROM COMMUNITY WHERE Type='MW-SETTING-REQUIREMENT' AND Value=2);
 UPDATE Language_en_US SET Text = 'All requirements (including lua):[NEWLINE][ICON_BULLET]Plot: [COLOR_CYAN]Hill[ENDCOLOR]'||IFNULL(Text, '') WHERE Tag ='TXT_KEY_BUILDING_MOTHERLAND_CALLS_HELP' AND EXISTS (SELECT * FROM COMMUNITY WHERE Type='MW-SETTING-REQUIREMENT' AND Value=1);

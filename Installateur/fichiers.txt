@@ -204,7 +204,7 @@ a8a2766d33d90833db1f87264d3ccfa6|1637|VPUI\FrontEnd\EULA.lua
 4df029bf4add91a959f968493647b29a|601|VPUI\VPUI_2.Civ5Pkg
 95f5e567c423297c13f4365b16478454|121359|ZMP_Continental_Drift_VP551.lua
 d7c18ff664a0c005b71b9b0d806453ee|642|ZMP_UBERALLES_551_V1\MPModsPack.Civ5Pkg
-cc8eebed3fe1f699bf994bc0619e79d5|8244|ZMP_UBERALLES_551_V1\Mods\!Jarcast's Volcanoes for VP (v 8.1)\!Jarcast's Volcanoes for VP (v 8).modinfo
+a57d38a9b27425709c82043219db960b|8244|ZMP_UBERALLES_551_V1\Mods\!Jarcast's Volcanoes for VP (v 8.1)\!Jarcast's Volcanoes for VP (v 8).modinfo
 71fc9cdc6d7d93ab4f517b4c1d834077|17528|ZMP_UBERALLES_551_V1\Mods\!Jarcast's Volcanoes for VP (v 8.1)\Art\EventEruption.dds
 34428a5b9a5efff40e419de7d32fb038|937945|ZMP_UBERALLES_551_V1\Mods\!Jarcast's Volcanoes for VP (v 8.1)\Art\Jar_Pompeii_audio.mp3
 5d9d6ac7c28cfc6b5751fa138934f055|276176|ZMP_UBERALLES_551_V1\Mods\!Jarcast's Volcanoes for VP (v 8.1)\Art\Jar_Pompeii_splash.dds
@@ -256,7 +256,7 @@ a9be1267ef53ed4b1363837aa1bb19da|61|ZMP_UBERALLES_551_V1\Mods\!Jarcast's Volcano
 774d219798eed8ac55ef8e8902a19079|589952|ZMP_UBERALLES_551_V1\Mods\!Jarcast's Volcanoes for VP (v 8.1)\Art\Volcano\no_height_decal.dds
 c1a16b23c419bc4ccb94db6927db9e17|21484|ZMP_UBERALLES_551_V1\Mods\!Jarcast's Volcanoes for VP (v 8.1)\Art\Volcano\volcano_2.gr2
 b46a8e478ed64ed3e88f5d8107a36a4c|6199|ZMP_UBERALLES_551_V1\Mods\!Jarcast's Volcanoes for VP (v 8.1)\Jar_Volcano_EventsDefine.sql
-a7e2c467fed1384da3a385a9f61c0d78|34091|ZMP_UBERALLES_551_V1\Mods\!Jarcast's Volcanoes for VP (v 8.1)\Jar_Volcano_GameDefines.sql
+e73ee6cc08673cae165e4a4dee64151e|36402|ZMP_UBERALLES_551_V1\Mods\!Jarcast's Volcanoes for VP (v 8.1)\Jar_Volcano_GameDefines.sql
 306e951e849f959ceb744a571f4d536c|12284|ZMP_UBERALLES_551_V1\Mods\!Jarcast's Volcanoes for VP (v 8.1)\Jar_VolcanoesFunctions.lua
 25a0eb26837e47f69d4a6d71c83a86f5|103184|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\(1) Community Patch (v 152).modinfo
 fd9f7c980781b0d6951e5575a8c52a1c|393344|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Assets\DoMImages\dom_catherine.dds
@@ -2374,7 +2374,7 @@ cd9f2334872fb51c97ad44078f851621|32528|ZMP_UBERALLES_551_V1\Mods\(3a) VP - EUI C
 d7d02463a7f1ae6575a2537d7c2bad86|32528|ZMP_UBERALLES_551_V1\Mods\(3a) VP - EUI Compatibility Files\EUI\DC45_WorkerPlanner.dds
 8338c80d226b371ac67adf6072052753|19998|ZMP_UBERALLES_551_V1\Mods\(3a) VP - EUI Compatibility Files\EUI\EUI_text_en_us.xml
 380cf56ef401bf6ad030c2cd698c822f|2937|ZMP_UBERALLES_551_V1\Mods\(3a) VP - EUI Compatibility Files\EUI\NeededText.xml
-89dfd821d1490765d53497cdd3db3fc0|29113|ZMP_UBERALLES_551_V1\Mods\(3a) VP - EUI Compatibility Files\ImprovedTechTree\TechTree.lua
+979c9f8e9d22a26bac8bf528a06f7346|32102|ZMP_UBERALLES_551_V1\Mods\(3a) VP - EUI Compatibility Files\ImprovedTechTree\TechTree.lua
 c702a3b952bea1e8d6f98bb0f178d789|27474|ZMP_UBERALLES_551_V1\Mods\(3a) VP - EUI Compatibility Files\ImprovedTechTree\TechTree.xml
 55909a9dd5774fa7137caa99141a5d2b|1564|ZMP_UBERALLES_551_V1\Mods\(3a) VP - EUI Compatibility Files\ImprovedTopPanel\Text.xml
 55a966e9dcfce710ee84d0650b3d25c6|151329|ZMP_UBERALLES_551_V1\Mods\(3a) VP - EUI Compatibility Files\ImprovedTopPanel\TopPanel.lua
@@ -2421,7 +2421,7 @@ cb4e1e9a99ade7c49ea4fc1aca9490e3|6103|ZMP_UBERALLES_551_V1\Mods\(4a) Squads for 
 858efeb91b725c49114300f83c552f83|4651|ZMP_UBERALLES_551_V1\Mods\(4a) Squads for VP\UI\SquadsOptions.lua
 f35065ebd8f9c48ba4f9f9a9f0d7f6a4|992|ZMP_UBERALLES_551_V1\Mods\(4a) Squads for VP\UI\SquadsUtil.lua
 4586b26196cb9c4e362d6289bccdae20|3083|ZMP_UBERALLES_551_V1\Mods\(4a) Squads for VP\XML\Squads_EN_US.xml
-f1c490fb274cd43c78f43f388396dc4e|6097|ZMP_UBERALLES_551_V1\Mods\(j) Bare Necessities (v 17)\(j) Bare Necessities for VP (v 17).modinfo
+76ff10974384b1286c91233e72892d58|6097|ZMP_UBERALLES_551_V1\Mods\(j) Bare Necessities (v 17)\(j) Bare Necessities for VP (v 17).modinfo
 d21019434d2eff6f318c78ff7012f647|616610|ZMP_UBERALLES_551_V1\Mods\(j) Bare Necessities (v 17)\ArtAudio\Barnenez.mp3
 dee9b07f4208f58193be03a5892d4daa|131200|ZMP_UBERALLES_551_V1\Mods\(j) Bare Necessities (v 17)\ArtAudio\FaithTourismAtlas128.dds
 19bbcd3257b0639dc5dceaeaa26f35d2|524416|ZMP_UBERALLES_551_V1\Mods\(j) Bare Necessities (v 17)\ArtAudio\FaithTourismAtlas256.dds
@@ -2453,10 +2453,10 @@ e26334d4c73f7d00ea094c00c812289d|129728|ZMP_UBERALLES_551_V1\Mods\(j) Bare Neces
 1cdf9a71facbe96db59eb5b5b8604531|5038|ZMP_UBERALLES_551_V1\Mods\(j) Bare Necessities (v 17)\JAR_BareFunctions.lua
 0ab2ab1ce35d6bc8e8f318be23f667f6|10135|ZMP_UBERALLES_551_V1\Mods\(j) Bare Necessities (v 17)\MoreText.sql
 b167f4578c57ee135ec2f4e3b9ee095b|15075|ZMP_UBERALLES_551_V1\Mods\(j) Bare Necessities (v 17)\National.sql
-e35eb80d5b74344088a107694173b0cc|26219|ZMP_UBERALLES_551_V1\Mods\(j) Bare Necessities (v 17)\NeolithicSQL.sql
+ed92cd64e9e6ab479f12df585b1bd78a|26357|ZMP_UBERALLES_551_V1\Mods\(j) Bare Necessities (v 17)\NeolithicSQL.sql
 7e75c4859cbbf31dde8ca3a9096dec81|22875|ZMP_UBERALLES_551_V1\Mods\(j) Bare Necessities (v 17)\Policy.sql
 a0b246038b36f4ce1b319389398df50a|4224|ZMP_UBERALLES_551_V1\Mods\(j) Bare Necessities (v 17)\Processes.sql
-492d520e8884bcb316764dba4aa82367|32819|ZMP_UBERALLES_551_V1\Mods\(j) Bare Necessities (v 17)\SeemsGood.sql
+ea605bcd2a86f21466ef205c732ae3b1|32918|ZMP_UBERALLES_551_V1\Mods\(j) Bare Necessities (v 17)\SeemsGood.sql
 7555b26065b47172a9cb349d8c34928f|2064|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\FontIcons\BeerFontIcon_22.dds
 57af603fc78446f9982d92ea11377eb1|875|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\FontIcons\BeerFontIcon_22.ggxml
 d64dc586bbb1a26154ba56ad59fc258f|2064|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\FontIcons\BirdsNestFontIcon_22.dds
@@ -2497,7 +2497,7 @@ d55413f01bc88bedbf9bb37609437822|874|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even M
 1783219db065a29f98aaad068ef904af|879|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\FontIcons\TitaniumFontIcon_22.ggxml
 45b14e6fccb79d9e528b524792c0835b|65664|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\Graphics\Resources\Coconut\SV_Coconut.dds
 5e9c57dc2f40aa16e8c66f3c4ff3a951|349680|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\Graphics\Resources\Coconut\coconut_trees_diff.dds
-a73661e173d2860f01f885d936c393d3|349680|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\Graphics\Resources\Coconut\coconut_trees_pill_diff.dds
+a73661e173d2860f01f885d936c393d3|349680|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\Graphics\Resources\Coconut\coconut_trees_pil_diff.dds
 cb23f3f40a29d0083dc43ece8bf6a214|349680|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\Graphics\Resources\Coconut\coconut_trees_sref.dds
 89c96cad07aed21e2ab19c74ddc7b8b6|422|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\Graphics\Resources\Coconut\coconuttrees.fxsxml
 462da6f51b4dd4cbb22095f4d8b8c6b5|25948|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\Graphics\Resources\Coconut\coconuttrees.gr2
@@ -2707,7 +2707,7 @@ efe2979ca55ef8ddbc85e7c0dac4550c|1152|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even 
 72d7422e35702f32e653ccae4d72ca71|1184|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\Graphics\Resources\Rubber\plantation_mid_rubbertrees_pil.fxsxml
 fabe04a27ddc2e536cef7e429896d3f3|47344|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\Graphics\Resources\Rubber\plantation_mid_rubbertrees_pil.gr2
 83488db553b9772bca98e3cec598e48e|349680|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\Graphics\Resources\Rubber\rubber_trees_diff.dds
-d270cd7a8d1f682b579d1d33c9edb73b|349680|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\Graphics\Resources\Rubber\rubber_trees_pill_diff.dds
+d270cd7a8d1f682b579d1d33c9edb73b|349680|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\Graphics\Resources\Rubber\rubber_trees_pil_diff.dds
 e19f9b63374b5461d0f7974efce94d23|349680|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\Graphics\Resources\Rubber\rubber_trees_sref.dds
 170543cd663b225b841ac6b825d7dd13|419|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\Graphics\Resources\Rubber\rubbertrees.fxsxml
 164164c670ac9dcf6748ba582ee42d87|25948|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\Graphics\Resources\Rubber\rubbertrees.gr2
@@ -2824,10 +2824,10 @@ c798e7b551e729222ab2bf5c290086b9|102528|ZMP_UBERALLES_551_V1\Mods\(overhaul) Eve
 4602b363dc9b2b32bbb6778bbd014df3|1048704|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Art\IconAtlas\EvenMoreResourcesB_256.dds
 ec826374a07e711e8c048086b0ef1aed|2985|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Changes.txt
 d192f3df25275624a612f76643b958d0|29534|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Core\ArtDefines.sql
-1b5943cfe6abea9536c5702f4734e0ae|40330|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Core\GameDefines.sql
-5bfe2234d714cfb1e63b2031c92c5f6f|17365|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Core\GameText.xml
-1847c2a3b17bbeaf65c265980d731466|47549|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Even More Resources for Vox Populi (v 15).modinfo
-a18a54e41f64e97fac55ab7927522c79|129342|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\(overhaul) More Wonders for VP (v 24).modinfo
+a1acca20bf0308d7d81c7d85017a1af8|40935|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Core\GameDefines.sql
+7119cef044996cb5dbb204ac512a854d|17359|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Core\GameText.xml
+378fb62e9dce134bb332bcc4ba631d17|47547|ZMP_UBERALLES_551_V1\Mods\(overhaul) Even More Resources for Vox Populi (v 15)\Even More Resources for Vox Populi (v 15).modinfo
+fed6bf4b35e4f09f7a6f017414026663|129342|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\(overhaul) More Wonders for VP (v 24).modinfo
 47b66a27464ee3919811178a561e840a|65664|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\Art\0.Neolithic\Wonder_Altamira_128.dds
 b7beb21bd5461578af91bc30261adfd6|65664|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\Art\0.Neolithic\Wonder_Altamira_256.dds
 e9bba9dd5d5e5d8ecdb14dd9bf51c260|8228|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\Art\0.Neolithic\Wonder_Altamira_45.dds
@@ -3381,10 +3381,10 @@ e3ce9cd8d60ebe87ac07631ce9186558|25728|ZMP_UBERALLES_551_V1\Mods\(overhaul) More
 ebce6093aa86eb9ab80b57ba9d099966|5472|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\DefaultFiles\WonderPopup.lua
 c5ff77c0c8c2d752c3ab0247156710e3|3961|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\DefaultFiles\WonderPopup.xml
 37ebc945a363120b07318edfe9354df6|51806|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\Lua\DummyBuildingsForWonders.lua
-b51c0af1ecc2d64716544136fa652e54|44779|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\Lua\UniqueWorldWondersRequirements.lua
-409bbf77b927dfffa05515a8a0522948|72033|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\SQL\MainRulesForWorldWonders.sql
-6833f6533bede5362fd21776f3f55ed3|360332|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\SQL\WorldWondersDefinitions.sql
-64565e35f0094e28a4aab546ff77fe32|427724|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\SQL\WorldWondersTexts.sql
+8b2e9857889f3ac89fad88fddea55475|45182|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\Lua\UniqueWorldWondersRequirements.lua
+4a186b22d8f2e336101922363471dc5d|72064|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\SQL\MainRulesForWorldWonders.sql
+ba7492163bf0094426351086cb741b27|360353|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\SQL\WorldWondersDefinitions.sql
+2bab954e752ef039ac259baaf83854df|427722|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\SQL\WorldWondersTexts.sql
 5dc1885edfdf9a1549f5317e41563e51|199572|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\Sounds\Art\art_ark_of_the_covenant_man.mp3
 5283ed80f56235106e2775c188a7af1a|114930|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\Sounds\Art\art_ark_of_the_covenant_woman.mp3
 100c57a7b4de8dfc5adace3f269fa279|144819|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\1.WorldWonders\Sounds\Art\art_holy_crown_man.mp3
@@ -3775,7 +3775,7 @@ ebff2e055f5bc5dfb8ef922e56b0ff7d|699280|ZMP_UBERALLES_551_V1\Mods\(overhaul) Mor
 318a07c8f64aead353f1aa065877480c|43920|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\Buildings\Atlases\More_Wonders_Buildings_64.dds
 a676b31b5c8c30a27a1aebce844e3c67|68800|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\Buildings\Atlases\More_Wonders_Buildings_80.dds
 a03b4b8bb34ff901305d0cde5374c604|5631|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\Buildings\BuildingsDefinitions.sql
-56409ef64b240187ebd1c72373618488|4029|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\Buildings\FletcherPromotion.lua
+3870851e30b70ddd358b5858a22d77ba|3992|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\Buildings\FletcherPromotion.lua
 ee9e88d090d76bfb680293859e95dccf|75697|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\Changelog.txt
 6e95a16a126ed9540db9e86776705d62|4257|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\GlobalSettings.sql
 f7d1274e6bf12e6c36d4bdb24f830b0c|42378|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\NaturalWonders.ods
@@ -3818,7 +3818,7 @@ bc5fe74786d653bda838588159b157d0|95144|ZMP_UBERALLES_551_V1\Mods\(overhaul) More
 e85e72ed44a6ae5a3b3590d60a4d2d40|4604|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\Resources\Models\TropicalFish\fishingboats_improved.gr2
 ba93a445f766167adcaf52cb4c9ea32a|404|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\Resources\Models\TropicalFish\fishingboats_underconstruction.fxsxml
 846381d6dd875713afe546e0f306637f|4604|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\Resources\Models\TropicalFish\fishingboats_underconstruction.gr2
-1cd9395d4fa677373f3d0f9b6a40f3ce|9333|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\Resources\ResourcesDefinitions.sql
+152ca65c8e04e0e6411ac7847ba73894|9558|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\Resources\ResourcesDefinitions.sql
 585cc37a36aafbf15ff9bf033a5dc2ae|87536|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\Resources\sv_icons\sv_Sylvite.dds
 cfd759376d890351bc09def81310affa|87536|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\Resources\sv_icons\sv_Tern_Egg.dds
 5be681baada6ad20ffa5fe8dca7ae4b7|87536|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\Resources\sv_icons\sv_Tortoise.dds
@@ -3836,10 +3836,10 @@ dc362ed0e50e2d7f97581bc18bedc12c|27568|ZMP_UBERALLES_551_V1\Mods\(overhaul) More
 a8928d1d2d0805456efe6f7f968d6cdc|43856|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\Units\Hospitaller\Models\Pikeman_Hospitaller_gloss.dds
 5e7488a0f185640f183017f9ce7e61d6|847|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\Units\UnitsDefinitions.sql
 0ad4c3ba1f58d9526d32d8461113bd5a|59330|ZMP_UBERALLES_551_V1\Mods\(overhaul) More Wonders for VP\WorldWonders.ods
-a58c38afc9a5396729a9f7cbd892a77b|1843|ZMP_UBERALLES_551_V1\Mods\(qua) Supersettler (v 2)\super-settler (v 2).modinfo
+3bac87527c80288e420162a440329411|1843|ZMP_UBERALLES_551_V1\Mods\(qua) Supersettler (v 2)\super-settler (v 2).modinfo
 f2eec6b65375c9a722fa96292b5686c0|1353|ZMP_UBERALLES_551_V1\Mods\(qua) Supersettler (v 2)\supersettler.lua
 f388e60150cded89a4c0c0c6116ab893|701|ZMP_UBERALLES_551_V1\Mods\(qua) Supersettler (v 2)\supersettler.sql
-62e878aaba8566d5763571787aa63140|2183|ZMP_UBERALLES_551_V1\Mods\(qua) Supersettler (v 2)\supersettler.xml
+60816f4d2e2115a7e21942adfeaa3d2c|2103|ZMP_UBERALLES_551_V1\Mods\(qua) Supersettler (v 2)\supersettler.xml
 2c5a37156a41d3b8089058c6d8375567|569350|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Dolen2's Ethnic Diversity Unit Pack for VP (v 1).modinfo
 c0d8d8cbed312f1acce3f6953159e5eb|65664|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\America\AH64USA.dds
 8a4f883ffa43307a0dad9b744a9c675a|3220|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\America\AH64USA.fxsxml
@@ -4798,6 +4798,74 @@ a4cbc9a27cff4b8b257ecd9ef33c42bc|3428|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic 
 909881c507063919e491e3b3d9d55354|29100|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\China\civ5_chirm2.gr2
 0e9bcb1b486f1d0f8412433baeeee1a2|3428|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\China\civ5_chirm3.fxsxml
 e377ad73b31810b4f18d823e8ee0dcbc|26956|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\China\civ5_chirm3.gr2
+4ec072aeebf1c2574b89dbaeb119f728|65664|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\38M_Toldi_I.dds
+a8ea461c187a9b2d40f8d1226cb4fb8f|3275|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\38M_Toldi_I.fxsxml
+2964107f0803ed036c637d4fda64db66|26428|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\38M_Toldi_I.gr2
+c801561fc0f2339dd4d31fa301d031eb|65664|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\L6-40.dds
+a4d94dc589815752be6a3e594114bc35|3264|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\L6-40.fxsxml
+49cb4c2e204c3d3086bbfa4cc6d3a0a0|16688|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\L6-40.gr2
+67f66242f2d476ce2e610f09ee1e6a90|65664|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\L6-40_2.dds
+07f8e8764ea296075eac226bf63ba951|65664|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\L6-40_3.dds
+e6dbbe5b6f8d1046be79d42cc2421363|3273|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\L6-40_Desert.fxsxml
+e323be7b7c8f84fb2305109f90d731ce|16688|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\L6-40_Desert.gr2
+f68179b683a748ce9bbfcabcb9819c6f|87536|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\LightTank_Generic.dds
+6fb5d6f08c6758478d614e296d5f9078|3281|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\LightTank_Generic.fxsxml
+80476ec38d16e62d8bdc548923fe8948|19288|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\LightTank_Generic.gr2
+f0cfcdeb8fed0988413502272b879567|22000|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\LightTank_Generic_gloss.dds
+1def62ae16ec73647cb81cb4d2df8c9e|87536|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\M3_Stuart.dds
+07b4619599f1bd4243105cd430ec417c|3273|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\M3_Stuart.fxsxml
+55336ab02424792fcdd16f9d88736d2d|23384|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\M3_Stuart.gr2
+ec63ab7a6f181bc1ab613e0dc6db4f25|87536|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\M3_Stuart_2.dds
+75dab6bff8de48b280662e76b04d7510|87536|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\M3_Stuart_3.dds
+0c6cd586819fa3e64f5a1fe076ca4bd2|87536|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\M3_Stuart_4.dds
+d43954880d192ada672e947cbddec9f3|87536|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\M3_Stuart_5.dds
+e23440f3e0d433aa1f76138a16bcaaca|87536|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\M3_Stuart_6.dds
+8ad207957e367072f725aa6e13caac4d|87536|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Panzer_I.dds
+401f692067307776bd2addea71977682|3304|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Panzer_I.fxsxml
+bf031e9527b4c17f219f96d98e4c89a7|20192|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Panzer_I.gr2
+a83d8d9a314541502375123f854a7e64|87536|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Panzer_I_Spain.dds
+fd97c7a22388e2da01e5e01f299c6a8c|3310|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Panzer_I_Spain.fxsxml
+af3fc6127ebd24092dd3739d2f33efca|20196|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Panzer_I_Spain.gr2
+0d9cd2e858712666cc06a4ee1f48a7af|65664|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Renault_R-35.dds
+68c4135f33b5edde4f490ebfc11f58f3|3276|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Renault_R-35.fxsxml
+345e954d9f9f99d2966ab5218c831158|36476|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Renault_R-35.gr2
+c362c9a4ed86c5076062fbf119aa7a03|65664|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Strv_M31.dds
+4ca53da30fae9b33e35f694dda29fb82|3272|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Strv_M31.fxsxml
+2dc98a547dd94e72ea415ad157fa4ba3|15668|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Strv_M31.gr2
+8ead7cebb9feebc329586c6a0cd99f54|87536|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\T-26.dds
+1109a1aa497f999a1f9d1d348055c767|3268|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\T-26.fxsxml
+6a2d2693ef1c1ccfb492f3c30900a3b1|22864|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\T-26.gr2
+80997e17991381b33a19e90d8cc2f69d|87536|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Type4_Ke-Nu.dds
+9560b17d8470571f12d67f07c0d848a7|3275|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Type4_Ke-Nu.fxsxml
+3c7c387257eae930772a5e0d074d2a43|24624|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Type4_Ke-Nu.gr2
+ead0d3e5f82722a15c4e5ce013fb064e|65664|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_M1936.dds
+1f9ba806f3a72520fc80bbce9776a571|3277|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_M1936.fxsxml
+5d0f692d90279da238360fa2c1e81090|15528|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_M1936.gr2
+1155fc5a459b3bb2e28b65568b51f3e7|65664|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_M1936_2.dds
+105207c6fb3904cca82af9a3480348d7|65664|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_M1936_3.dds
+1448d4f990272330054bb0955a8cf4da|87536|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_MK_E_China.dds
+d329e9a744a19cbd390db3733c17052f|3282|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_MK_E_China.fxsxml
+982852b6ed6fc6d74af931ecdd522a52|22268|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_MK_E_China.gr2
+290c022ea42ff452ef2ef42bc6b6fde4|87536|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_MK_E_Greece.dds
+eef61ab161f27345b284fbcc2ab10266|3283|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_MK_E_Greece.fxsxml
+1d47c82d894393b62cd3e63c568e05e9|22276|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_MK_E_Greece.gr2
+2821c4d414a06819f2b09803f08c32ec|65664|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_MK_E_TypeA.dds
+38d0f903442232d942d46b644322c829|3314|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_MK_E_TypeA.fxsxml
+e185b4152d09d5553460d473e6c3449b|22588|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_MK_E_TypeA.gr2
+848cc8fb441b6388e26a3c1424c652ac|65664|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_MK_VIB.dds
+d83856087e33a7b37710c8fe4085c5eb|3286|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_MK_VIB.fxsxml
+0f20d89c0cbf3a9be57083af9871dbd1|49616|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\LightTank\Vickers_MK_VIB.gr2
+7dfb9283bbbf05bfc1d39ac3a6ab6c60|3447|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\Skirmisher\u_mexican_rurales.fxsxml
+5374b1ab320ead9008155a2bbaa0f893|29928|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\Skirmisher\u_mexican_rurales.gr2
+447e10dab10846b2c789ed693e0654bd|87536|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\Skirmisher\u_mexican_rurales_diff.dds
+90b5ef09cbbaabb76424bbe56e7b8fbc|43832|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\Supercarrier\Porte-Avions_2.dds
+13973890b889100c55b8bbd2f386e8a4|3803|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\Supercarrier\Porte-Avions_2.fxsxml
+9d6bbf89e5155fdeb652eabb37779fbf|24968|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\Supercarrier\Porte-Avions_2.gr2
+46a546db98f18a7db65c259e05b20e22|11064|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\Supercarrier\Porte-Avions_2_gloss.dds
+1458ba4ad2d8aae0f1bbeb0e2c7ec198|43832|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\Supercarrier\Queen_Elizabeth_Class_Carrier.dds
+d969f01bacec618b4db4954f012b448f|3818|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\Supercarrier\Queen_Elizabeth_Class_Carrier.fxsxml
+b4aa996980cdec1b592c039166c30b4e|25572|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\Supercarrier\Queen_Elizabeth_Class_Carrier.gr2
+4b27e46f131d3a67be91dffba6d6524d|11064|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Compatibility\Supercarrier\Queen_Elizabeth_Class_Carrier_gloss.dds
 9f8168998cec469fa396900f595ae579|43856|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Denmark\Archer_Viking.dds
 cb1490d271c9e1c2da540a177ced5a4a|3545|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Denmark\Archer_Viking.fxsxml
 62a39369d9190d1f8afab11b45ce3211|25708|ZMP_UBERALLES_551_V1\Mods\Dolen2's Ethnic Diversity Unit Pack for VP (v 1)\Units\Denmark\Archer_Viking.gr2
@@ -9294,18 +9362,18 @@ e7e75931f35094eb2adb2debd6eafc88|2497882|ZMP_UBERALLES_551_V1\Mods\JFD's Civiliz
 0974725ffafc5832bf451dc3f5dd64b4|7112|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Changes.txt
 e6a9c41bb271d4ad9c1172130b39dd1f|12381|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_ArtDefines.sql
 8ee566931dee0a380fc5976d6ec5b6c4|32222|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_GameDefines.sql
-0a9bb65b6b1e1da099a3f286c2657d1d|21399|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_GameDefines_Diplomacy.sql
+3b9e083d9a6e0abca2b2c4723c5e5b63|21019|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_GameDefines_Diplomacy.sql
 320ba06dd934d668ecb2c14417580a69|5214|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_GameDefines_ModSupport.sql
 5bb7a3dc8c79207c08f7308e4e195f01|20649|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_GameText.xml
 29db537af43f2e38f63c48f0649e8ade|23270|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_GameText_Diplomacy.xml
-18d5e35c46ed52b373d041b2f4d60dbd|8183|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_VP551_Fixes.sql
-12a85ecb1c9c693195cadf76db143401|9967|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\JFD's Civilizations - Prussia for VP (v 13).modinfo
+ab42b6f97a5da1fe47f73d9cdc894397|8989|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_VP551_Fixes.sql
+c63aebb92ab751675f2a1f427efb4f00|9967|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\JFD's Civilizations - Prussia for VP (v 13).modinfo
 b32c5d202921bf9d4b8f30f4ce327e49|2681|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Lua\JFD_Prussia_Functions.lua
 749271d6460cea39e39fd2a006cdb3f8|3248|ZMP_UBERALLES_551_V1\Mods\Marsh Lodge (v 2)\Marsh Lodge (v 2).modinfo
 e581aa500f5b00bad2fb9ab15042dfd3|16328|ZMP_UBERALLES_551_V1\Mods\Marsh Lodge (v 2)\MarshCamp\MarshCampAtlas045.dds
 d58109dd45ad79aa5b78253bc8ebd805|32896|ZMP_UBERALLES_551_V1\Mods\Marsh Lodge (v 2)\MarshCamp\MarshCampAtlas064.dds
 4a20c58761e0227896a44eaa8cfcf7b0|524416|ZMP_UBERALLES_551_V1\Mods\Marsh Lodge (v 2)\MarshCamp\MarshCampAtlas256.dds
-4b6597e26abd7cde0a060118260675e1|10251|ZMP_UBERALLES_551_V1\Mods\Marsh Lodge (v 2)\MarshCamp\MarshCamp_GameDefines.sql
+56ef83f490a874b1abb6e87e574fd4da|10246|ZMP_UBERALLES_551_V1\Mods\Marsh Lodge (v 2)\MarshCamp\MarshCamp_GameDefines.sql
 3e72ce4c071592d55fb4c08e3d4fce87|43832|ZMP_UBERALLES_551_V1\Mods\Marsh Lodge (v 2)\MarshCamp\model\Holy_Site_GRND_H.dds
 94cd9d0de4f4a240ef14314d3fb6a29d|331|ZMP_UBERALLES_551_V1\Mods\Marsh Lodge (v 2)\MarshCamp\model\MarshCamp.fxsxml
 776c65c7da396cad6e96bd4e0c3ff142|27840|ZMP_UBERALLES_551_V1\Mods\Marsh Lodge (v 2)\MarshCamp\model\MarshCamp.gr2
@@ -9329,7 +9397,7 @@ ad54871f3b9471a1a4bc0a80698e9767|1152|ZMP_UBERALLES_551_V1\Mods\Pontoon Bridges 
 b7556610e40edb9a53ac80b16c65b038|8228|ZMP_UBERALLES_551_V1\Mods\Pontoon Bridges for VP (v 2)\TOON_045.dds
 774954f87023848b42b6a3b85b1cacd6|16512|ZMP_UBERALLES_551_V1\Mods\Pontoon Bridges for VP (v 2)\TOON_064.dds
 410ccac8c7d653663fd420eecbba1318|262272|ZMP_UBERALLES_551_V1\Mods\Pontoon Bridges for VP (v 2)\TOON_256.dds
-2d3fe9e6af08a792cee996b906945f96|4476|ZMP_UBERALLES_551_V1\Mods\Strange Religions (v 9)\Strange Religions (v 9).modinfo
+01d5d48a073f3ff84b5708d795a8164e|4476|ZMP_UBERALLES_551_V1\Mods\Strange Religions (v 9)\Strange Religions (v 9).modinfo
 d7828afa80ca6b812cda882bbdcce104|48528|ZMP_UBERALLES_551_V1\Mods\Strange Religions (v 9)\strange-fonticons.dds
 43a58f743d507759ea64c6176c41cb44|3366|ZMP_UBERALLES_551_V1\Mods\Strange Religions (v 9)\strange-fonticons.ggxml
 7e6ecba85c321e090e8d12767ada65cb|409728|ZMP_UBERALLES_551_V1\Mods\Strange Religions (v 9)\strange128.dds
@@ -9348,7 +9416,7 @@ e5f14b834de19a9697271ee744fed258|245888|ZMP_UBERALLES_551_V1\Mods\Strange Religi
 cae18d5d470fc58485535f433c784f83|34688|ZMP_UBERALLES_551_V1\Mods\Strange Religions (v 9)\strangeB48.dds
 1ec8a8ea88114a09680519d5dbf584bb|61568|ZMP_UBERALLES_551_V1\Mods\Strange Religions (v 9)\strangeB64.dds
 e8686d59ef9ea9f35027677be0c32387|96128|ZMP_UBERALLES_551_V1\Mods\Strange Religions (v 9)\strangeB80.dds
-6f3871a889d0b7cd7eb50a30fd028268|95256|ZMP_UBERALLES_551_V1\Mods\Strange Religions (v 9)\strangereligions.xml
+d87a5592c64835e1586b6aaa55089c75|95257|ZMP_UBERALLES_551_V1\Mods\Strange Religions (v 9)\strangereligions.xml
 979c9f8e9d22a26bac8bf528a06f7346|32102|ZMP_UBERALLES_551_V1\Mods\UI - Blank Researched Techs for VP (v 2)\ImprovedTechTree\TechTree.lua
 8333fa8888895521c5e96a98ccdba560|6606|ZMP_UBERALLES_551_V1\Mods\UI - Blank Researched Techs for VP (v 2)\README.md
 8569bf7ed5e9576d525bf51a77920dba|2629|ZMP_UBERALLES_551_V1\Mods\UI - Blank Researched Techs for VP (v 2)\UI - Blank Researched Techs for VP (v 2).modinfo
@@ -9804,7 +9872,7 @@ d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5UnitPromoti
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5UnitPromotions_Mongol.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5UnitPromotions_NewWonders.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5UnitPromotions_Polynesia.xml
-2c4b3525d722b18d465540ebee610c2c|32294958|ZMP_UBERALLES_551_V1\Override\CIV5Units.xml
+e32a344c17ff39a2b3ddc5f769ddb6d3|32286942|ZMP_UBERALLES_551_V1\Override\CIV5Units.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Babylon.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_DLC_02.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Denmark.xml
@@ -9812,7 +9880,7 @@ d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Expan
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Expansion2.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Inherited_Expansion2.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Korea.xml
-8d9b8d0c152416d7dccb370918b8e085|10016639|ZMP_UBERALLES_551_V1\Override\CIV5Units_Mongol.xml
+be0473c1a407477d6f9fff7d323ab1e7|10017370|ZMP_UBERALLES_551_V1\Override\CIV5Units_Mongol.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Polynesia.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Victories.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5VoteSources.xml

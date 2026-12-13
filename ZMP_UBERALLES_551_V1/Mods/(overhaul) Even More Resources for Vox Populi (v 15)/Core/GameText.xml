@@ -58,7 +58,7 @@
 		<Row Tag="TXT_KEY_RESOURCE_HONEY_HELP">
 			<Text>Honey is only available through a Mercantile City-State.[NEWLINE]
 			
-			[NEWLINE][COLOR_POSITIVE_TEXT]Monopoly Bonus:[ENDCOLOR] +10% [ICON_CULTURE] Culture in all owned Cities.</Text>
+			[NEWLINE][COLOR_POSITIVE_TEXT]Monopoly Bonus:[ENDCOLOR] +10% [ICON_FOOD] Food in all owned Cities.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_RESOURCE_HONEY_TEXT">
 			<Text>Honey is a sweet, viscous food substance made by bees and some related insects. Bees produce honey from the sugary secretions of plants (floral nectar) or from secretions of other insects (such as honeydew), by regurgitation, enzymatic activity, and water evaporation. Bees store honey in wax structures called honeycombs. Honey use and production have a long and varied history as an ancient activity. Several cave paintings in Cuevas de la Araña in Spain depict humans foraging for honey at least 8,000 years ago.</Text>

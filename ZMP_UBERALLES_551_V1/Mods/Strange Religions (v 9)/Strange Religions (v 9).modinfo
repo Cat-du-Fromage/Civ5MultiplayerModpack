@@ -87,7 +87,7 @@ This mod was made for entertainment purposes only. I do not support nor I am ass
     <File md5="CAE18D5D470FC58485535F433C784F83" import="1">strangeB48.dds</File>
     <File md5="1EC8A8EA88114A09680519D5DBF584BB" import="1">strangeB64.dds</File>
     <File md5="E8686D59EF9EA9F35027677BE0C32387" import="1">strangeB80.dds</File>
-    <File md5="6F3871A889D0B7CD7EB50A30FD028268" import="0">strangereligions.xml</File>
+    <File md5="D87A5592C64835E1586B6AAA55089C75" import="0">strangereligions.xml</File>
   </Files>
   <Actions>
     <OnModActivated>

@@ -171,7 +171,6 @@ INSERT INTO Diplomacy_Responses (LeaderType, ResponseType, Response, Bias) VALUE
 -- Your military is weaker than the global average
 INSERT INTO Diplomacy_Responses (LeaderType, ResponseType, Response, Bias) VALUES ('LEADER_JFD_FREDERICK', 'RESPONSE_INSULT_MILITARY', 'TXT_KEY_LEADER_JFD_FREDERICK_INSULT_MILITARY%', 500);
 -- AI has nukes and you don't (Our words are backed with nuclear weapons!)
-INSERT INTO Diplomacy_Responses (LeaderType, ResponseType, Response, Bias) VALUES ('LEADER_JFD_FREDERICK', 'RESPONSE_INSULT_NUKE', 'TXT_KEY_LEADER_JFD_FREDERICK_INSULT_NUKE%', 500);
 -- You are being a bully to City States
 INSERT INTO Diplomacy_Responses (LeaderType, ResponseType, Response, Bias) VALUES ('LEADER_JFD_FREDERICK', 'RESPONSE_INSULT_BULLY', 'TXT_KEY_LEADER_JFD_FREDERICK_INSULT_BULLY%', 500);
 -- Your empire is unhappy
@@ -196,7 +195,6 @@ INSERT INTO Diplomacy_Responses (LeaderType, ResponseType, Response, Bias) VALUE
 -- AI is offering a trade because they want a luxury from you
 INSERT INTO Diplomacy_Responses (LeaderType, ResponseType, Response, Bias) VALUES ('LEADER_JFD_FREDERICK', 'RESPONSE_LUXURY_TRADE', 'TXT_KEY_LEADER_JFD_FREDERICK_LUXURY_TRADE%', 500);
 -- AI wants you to open your borders
-INSERT INTO Diplomacy_Responses (LeaderType, ResponseType, Response, Bias) VALUES ('LEADER_JFD_FREDERICK', 'RESPONSE_OPEN_BORDERS_OFFER', 'TXT_KEY_LEADER_JFD_FREDERICK_OPEN_BORDERS_OFFER%', 500);
 
 -- ============================================================================
 -- AI declares war on the player

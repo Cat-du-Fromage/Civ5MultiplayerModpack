@@ -61,10 +61,10 @@
     <File md5="962CDE1512BC3F7A600362F082EF3A0D" import="1">ArtAudio/GompaAtlas_80.dds</File>
     <File md5="0AB2AB1CE35D6BC8E8F318BE23F667F6" import="0">MoreText.sql</File>
     <File md5="B167F4578C57EE135EC2F4E3B9EE095B" import="0">National.sql</File>
-    <File md5="E35EB80D5B74344088A107694173B0CC" import="0">NeolithicSQL.sql</File>
+    <File md5="ED92CD64E9E6AB479F12DF585B1BD78A" import="0">NeolithicSQL.sql</File>
     <File md5="7E75C4859CBBF31DDE8CA3A9096DEC81" import="0">Policy.sql</File>
     <File md5="A0B246038B36F4CE1B319389398DF50A" import="0">Processes.sql</File>
-    <File md5="492D520E8884BCB316764DBA4AA82367" import="0">SeemsGood.sql</File>
+    <File md5="EA605BCD2A86F21466EF205C732AE3B1" import="0">SeemsGood.sql</File>
     <File md5="1CDF9A71FACBE96DB59EB5B5B8604531" import="0">JAR_BareFunctions.lua</File>
   </Files>
   <Actions>

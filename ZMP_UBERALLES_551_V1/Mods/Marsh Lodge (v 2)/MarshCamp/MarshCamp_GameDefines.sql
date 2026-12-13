@@ -55,7 +55,7 @@ FROM Improvements  WHERE Type= 'IMPROVEMENT_LUMBERMILL';
 INSERT OR REPLACE INTO Language_en_US (Tag, Text) VALUES
 ('TXT_KEY_IMPROVEMENT_LODGE_MARSH', 	'Lodge'),
 ('TXT_KEY_IMPROVEMENT_LODGE_MARSH_TEXT', 'Throughout history, marshes have often served as sites for camps, sometimes by necessity, sometimes by strategy. Nomadic groups and early settlers occasionally established temporary camps in marshlands to take advantage of abundant fish, waterfowl, and reeds for building materials.'),
-('TXT_KEY_BUILD_LODGE_MARSH', 		'Construct a [LINK=IMPROVEMENT_LODGE_MARSH]Marsh Camp[\LINK]');
+('TXT_KEY_BUILD_LODGE_MARSH', 		'Construct a [LINK=IMPROVEMENT_LODGE_MARSH]Lodge[\LINK]');
 
 INSERT OR REPLACE INTO Improvement_ValidFeatures
 (ImprovementType, 			FeatureType) VALUES

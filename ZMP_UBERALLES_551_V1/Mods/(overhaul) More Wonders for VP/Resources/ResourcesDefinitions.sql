@@ -120,3 +120,7 @@ VALUES		('ICON_RES_TERN', 			'MORE_WONDERS_FONT_ATLAS',	1),
 			('ICON_RES_TROPICAL_FISH', 	'MORE_WONDERS_FONT_ATLAS',	3),
 			('ICON_RES_TORTOISE', 		'MORE_WONDERS_FONT_ATLAS',	4);
 --------------------------------------------------------------
+
+-- VP 5.5.1: technology shown in the tooltip for the improvement
+UPDATE Resources SET TechImproveable = TechCityTrade
+WHERE Type IN ('RESOURCE_TERN', 'RESOURCE_SYLVITE', 'RESOURCE_TROPICAL_FISH', 'RESOURCE_TORTOISE');

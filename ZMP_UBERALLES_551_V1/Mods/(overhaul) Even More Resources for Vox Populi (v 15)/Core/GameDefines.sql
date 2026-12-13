@@ -859,3 +859,11 @@ INSERT OR REPLACE INTO Language_en_US (Tag, Text) VALUES
 ('TXT_KEY_RESOURCE_OBSIDIAN', 'Obsidian'),
 ('TXT_KEY_RESOURCE_OBSIDIAN_HELP', '[COLOR_POSITIVE_TEXT]Monopoly Bonus:[ENDCOLOR] Land Units gain +10% [ICON_STRENGTH] Strength.'),
 ('TXT_KEY_CIV5_RESOURCE_OBSIDIAN_TEXT', 'Obsidian is a naturally occurring volcanic glass formed as an extrusive igneous rock. It was an important part of the material culture of Pre-Columbian Mesoamerica. Obsidian was a highly integrated part of daily and ritual life, and its widespread and varied use may be a significant contributor to Mesoamerica''s lack of metallurgy. Most notably, it was used to make macuahuitl, a wooden club with obsidian blades.');
+
+-- VP 5.5.1 (ResourceSweeps.sql): Luxury and Bonus resources have no TechCityTrade any more, only TechImproveable.
+UPDATE Resources SET TechImproveable = TechCityTrade, TechCityTrade = NULL
+WHERE ResourceUsage <> 1 AND TechCityTrade IS NOT NULL AND IconAtlas LIKE 'EVEN_MORE_RESOURCES_ATLAS%';
+
+-- City-State luxuries are never placed on a bare tile: same art tag as Jewelry, Glass and Porcelain
+UPDATE Resources SET ArtDefineTag = 'ART_DEF_RESOURCE_ALL'
+WHERE Type IN ('RESOURCE_BEER', 'RESOURCE_BIRDS_NEST', 'RESOURCE_CHAMPAGNE', 'RESOURCE_CHEESE', 'RESOURCE_HONEY', 'RESOURCE_MANUSCRIPTS');

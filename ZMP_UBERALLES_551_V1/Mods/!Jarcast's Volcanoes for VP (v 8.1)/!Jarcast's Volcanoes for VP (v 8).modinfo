@@ -87,7 +87,7 @@
     <File md5="C1A16B23C419BC4CCB94DB6927DB9E17" import="1">Art/Volcano/volcano_2.gr2</File>
     <File md5="B46A8E478ED64ED3E88F5D8107A36A4C" import="0">Jar_Volcano_EventsDefine.sql</File>
     <File md5="306E951E849F959CEB744A571F4D536C" import="0">Jar_VolcanoesFunctions.lua</File>
-    <File md5="A7E2C467FED1384DA3A385A9F61C0D78" import="0">Jar_Volcano_GameDefines.sql</File>
+    <File md5="E73EE6CC08673CAE165E4A4DEE64151E" import="0">Jar_Volcano_GameDefines.sql</File>
   </Files>
   <Actions>
     <OnModActivated>

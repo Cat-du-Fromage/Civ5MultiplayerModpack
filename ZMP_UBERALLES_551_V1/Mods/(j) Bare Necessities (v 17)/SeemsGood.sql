@@ -103,6 +103,7 @@ WHERE Type IN (select c.Type from Beliefs a, Belief_BuildingClassFaithPurchase b
 a.Follower= 1 AND a.Type = b.BeliefType AND c.BuildingClass = b.BuildingClassType);
 
 UPDATE Buildings SET ConversionModifier = 0 WHERE Type= 'BUILDING_PAGODA';
+UPDATE Buildings SET ConversionModifier = -15 WHERE Type= 'BUILDING_SYNAGOGUE'; -- VP 5.5.1 value
 
 CREATE TRIGGER IF NOT EXISTS Jar_ConversionModifier AFTER INSERT ON Belief_BuildingClassFaithPurchase
 WHEN NEW.BuildingClassType IS NOT NULL AND NEW.BeliefType IN (SELECT Type FROM Beliefs WHERE Follower= 1)

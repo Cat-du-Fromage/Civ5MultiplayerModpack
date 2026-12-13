@@ -8694,11 +8694,6 @@
 			<FriendlyName>Jar_Eruption</FriendlyName>
 		</Row>
 		<Row>
-			<Type>ART_DEF_RESOURCE_OBSIDIAN</Type>
-			<LandmarkType>Resource</LandmarkType>
-			<FriendlyName>Obsidian</FriendlyName>
-		</Row>
-		<Row>
 			<Type>ART_DEF_IMPROVEMENT_MARSHCAMP</Type>
 			<LandmarkType>Improvement</LandmarkType>
 			<FriendlyName>JARCAST_MARSH_CAMP</FriendlyName>
@@ -17044,76 +17039,6 @@
 			<LayoutHandler>SNAPSHOT</LayoutHandler>
 			<ResourceType>ART_DEF_RESOURCE_ALL</ResourceType>
 			<Model>Eruption2.fxsxml</Model>
-			<TerrainContour>1</TerrainContour>
-		</Row>
-		<Row>
-			<Era>Any</Era>
-			<State>Any</State>
-			<Scale>1</Scale>
-			<ImprovementType>ART_DEF_IMPROVEMENT_NONE</ImprovementType>
-			<LayoutHandler>SNAPSHOT</LayoutHandler>
-			<ResourceType>ART_DEF_RESOURCE_OBSIDIAN</ResourceType>
-			<Model>Obsidian.fxsxml</Model>
-			<TerrainContour>1</TerrainContour>
-		</Row>
-		<Row>
-			<Era>Ancient</Era>
-			<State>UnderConstruction</State>
-			<Scale>1</Scale>
-			<ImprovementType>ART_DEF_IMPROVEMENT_QUARRY</ImprovementType>
-			<LayoutHandler>SNAPSHOT</LayoutHandler>
-			<ResourceType>ART_DEF_RESOURCE_OBSIDIAN</ResourceType>
-			<Model>HB_Anc_Obsidian_Quarry.fxsxml</Model>
-			<TerrainContour>1</TerrainContour>
-		</Row>
-		<Row>
-			<Era>Ancient</Era>
-			<State>Constructed</State>
-			<Scale>1</Scale>
-			<ImprovementType>ART_DEF_IMPROVEMENT_QUARRY</ImprovementType>
-			<LayoutHandler>SNAPSHOT</LayoutHandler>
-			<ResourceType>ART_DEF_RESOURCE_OBSIDIAN</ResourceType>
-			<Model>Anc_Obsidian_Quarry.fxsxml</Model>
-			<TerrainContour>1</TerrainContour>
-		</Row>
-		<Row>
-			<Era>Ancient</Era>
-			<State>Pillaged</State>
-			<Scale>1</Scale>
-			<ImprovementType>ART_DEF_IMPROVEMENT_QUARRY</ImprovementType>
-			<LayoutHandler>SNAPSHOT</LayoutHandler>
-			<ResourceType>ART_DEF_RESOURCE_OBSIDIAN</ResourceType>
-			<Model>PL_Anc_Obsidian_Quarry.fxsxml</Model>
-			<TerrainContour>1</TerrainContour>
-		</Row>
-		<Row>
-			<Era>Industrial</Era>
-			<State>UnderConstruction</State>
-			<Scale>1</Scale>
-			<ImprovementType>ART_DEF_IMPROVEMENT_QUARRY</ImprovementType>
-			<LayoutHandler>SNAPSHOT</LayoutHandler>
-			<ResourceType>ART_DEF_RESOURCE_OBSIDIAN</ResourceType>
-			<Model>HB_IND_Obsidian_Quarry.fxsxml</Model>
-			<TerrainContour>1</TerrainContour>
-		</Row>
-		<Row>
-			<Era>Industrial</Era>
-			<State>Constructed</State>
-			<Scale>1</Scale>
-			<ImprovementType>ART_DEF_IMPROVEMENT_QUARRY</ImprovementType>
-			<LayoutHandler>SNAPSHOT</LayoutHandler>
-			<ResourceType>ART_DEF_RESOURCE_OBSIDIAN</ResourceType>
-			<Model>IND_Obsidian_Quarry.fxsxml</Model>
-			<TerrainContour>1</TerrainContour>
-		</Row>
-		<Row>
-			<Era>Industrial</Era>
-			<State>Pillaged</State>
-			<Scale>1</Scale>
-			<ImprovementType>ART_DEF_IMPROVEMENT_QUARRY</ImprovementType>
-			<LayoutHandler>SNAPSHOT</LayoutHandler>
-			<ResourceType>ART_DEF_RESOURCE_OBSIDIAN</ResourceType>
-			<Model>PL_IND_Obsidian_Quarry.fxsxml</Model>
 			<TerrainContour>1</TerrainContour>
 		</Row>
 		<Row>
@@ -150982,6 +150907,12 @@
 			<YieldType>YIELD_FAITH</YieldType>
 			<YieldChange>1</YieldChange>
 		</Row>
+		<Row>
+			<BuildingType>BUILDING_STAATSEISENBAHN</BuildingType>
+			<BuildingClassType>BUILDINGCLASS_FACTORY</BuildingClassType>
+			<YieldType>YIELD_PRODUCTION</YieldType>
+			<YieldChange>2</YieldChange>
+		</Row>
 	</Building_BuildingClassYieldChanges>
 
 	<Table name="Building_BuildingClassYieldModifiers">
@@ -162850,6 +162781,11 @@
 			<ResourceType>RESOURCE_COAL</ResourceType>
 			<Cost>1</Cost>
 		</Row>
+		<Row>
+			<BuildingType>BUILDING_STAATSEISENBAHN</BuildingType>
+			<ResourceType>RESOURCE_COAL</ResourceType>
+			<Cost>1</Cost>
+		</Row>
 	</Building_ResourceQuantityRequirements>
 
 	<Table name="Building_ResourceYieldChanges">
@@ -169914,11 +169850,6 @@
 			<Yield>2</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_MOTHERLAND_CALLS</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_BLETCHLEY_PARK</BuildingType>
 			<YieldType>YIELD_SCIENCE</YieldType>
 			<Yield>5</Yield>
@@ -169944,11 +169875,6 @@
 			<Yield>4</Yield>
 		</Row>
 		<Row>
-			<BuildingType>BUILDING_CENTAURUS_EXTRACTORS_HQ</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
 			<BuildingType>BUILDING_POPULI_MEDICINE_HQ</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>1</Yield>
@@ -169962,11 +169888,6 @@
 			<BuildingType>BUILDING_OLYMPIC_VILLAGE</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>3</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_UNITED_NATIONS</BuildingType>
-			<YieldType>YIELD_CULTURE</YieldType>
-			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_CONSULATE</BuildingType>
@@ -171487,11 +171408,6 @@
 			<BuildingType>BUILDING_PYRAMID</BuildingType>
 			<YieldType>YIELD_CULTURE</YieldType>
 			<Yield>2</Yield>
-		</Row>
-		<Row>
-			<BuildingType>BUILDING_PYRAMID</BuildingType>
-			<YieldType>YIELD_GOLDEN_AGE_POINTS</YieldType>
-			<Yield>1</Yield>
 		</Row>
 		<Row>
 			<BuildingType>BUILDING_PRUSSIAN_KRIEGSSCHULE</BuildingType>
@@ -234723,11 +234639,11 @@
 			<MutuallyExclusiveGroup>-1</MutuallyExclusiveGroup>
 			<TeamShare>0</TeamShare>
 			<Water>0</Water>
-			<River>0</River>
+			<River>1</River>
 			<FreshWater>0</FreshWater>
 			<Mountain>0</Mountain>
 			<NearbyMountainRequired>0</NearbyMountainRequired>
-			<Hill>0</Hill>
+			<Hill>1</Hill>
 			<Flat>0</Flat>
 			<FoundsReligion>0</FoundsReligion>
 			<IsReligious>0</IsReligious>
@@ -234743,7 +234659,7 @@
 			<DiplomaticVoting>0</DiplomaticVoting>
 			<AffectSpiesNow>0</AffectSpiesNow>
 			<NullifyInfluenceModifier>0</NullifyInfluenceModifier>
-			<Cost>2150</Cost>
+			<Cost>2350</Cost>
 			<FaithCost>0</FaithCost>
 			<LeagueCost>0</LeagueCost>
 			<UnlockedByBelief>0</UnlockedByBelief>
@@ -234830,7 +234746,7 @@
 			<BuildingClass>BUILDINGCLASS_MOTHERLAND_CALLS</BuildingClass>
 			<TechEnhancedTourism>0</TechEnhancedTourism>
 			<FreeBuildingThisCity>BUILDINGCLASS_POLICE_STATION</FreeBuildingThisCity>
-			<PrereqTech>TECH_ELECTRONICS</PrereqTech>
+			<PrereqTech>TECH_NUCLEAR_FISSION</PrereqTech>
 			<SpecialistCount>0</SpecialistCount>
 			<GreatWorkCount>0</GreatWorkCount>
 			<SpecialistExtraCulture>0</SpecialistExtraCulture>
@@ -234840,7 +234756,7 @@
 			<DisplayPosition>0</DisplayPosition>
 			<PortraitIndex>12</PortraitIndex>
 			<WonderSplashImage>motherlandsplash.dds</WonderSplashImage>
-			<WonderSplashAnchor>R,T</WonderSplashAnchor>
+			<WonderSplashAnchor>C,T</WonderSplashAnchor>
 			<WonderSplashAudio>AS2D_WONDER_SPEECH_MOTHERLAND_CALLS</WonderSplashAudio>
 			<IconAtlas>BUILDING_ATLAS_VP_3</IconAtlas>
 			<ArtInfoCulturalVariation>0</ArtInfoCulturalVariation>
@@ -234852,7 +234768,7 @@
 			<IsNoRiver>0</IsNoRiver>
 			<IsNoCoast>0</IsNoCoast>
 			<CapitalOnly>0</CapitalOnly>
-			<NumPoliciesNeeded>22</NumPoliciesNeeded>
+			<NumPoliciesNeeded>24</NumPoliciesNeeded>
 			<NoUnhappfromXSpecialists>0</NoUnhappfromXSpecialists>
 			<NoUnhappfromXSpecialistsGlobal>0</NoUnhappfromXSpecialistsGlobal>
 			<FoodBonusPerCityMajorityFollower>0</FoodBonusPerCityMajorityFollower>
@@ -241459,7 +241375,7 @@
 			<LocalFranchiseChance>0</LocalFranchiseChance>
 			<GreatWorkYieldType>YIELD_CULTURE</GreatWorkYieldType>
 			<GlobalConversionModifier>0</GlobalConversionModifier>
-			<ConversionModifier>-10</ConversionModifier>
+			<ConversionModifier>-15</ConversionModifier>
 			<Unhappiness>0</Unhappiness>
 		</Row>
 		<Row>
@@ -373923,12 +373839,6 @@
 		</Row>
 		<Row>
 			<LeaderType>LEADER_JFD_FREDERICK</LeaderType>
-			<ResponseType>RESPONSE_INSULT_NUKE</ResponseType>
-			<Response>TXT_KEY_LEADER_JFD_FREDERICK_INSULT_NUKE%</Response>
-			<Bias>500</Bias>
-		</Row>
-		<Row>
-			<LeaderType>LEADER_JFD_FREDERICK</LeaderType>
 			<ResponseType>RESPONSE_INSULT_BULLY</ResponseType>
 			<Response>TXT_KEY_LEADER_JFD_FREDERICK_INSULT_BULLY%</Response>
 			<Bias>500</Bias>
@@ -373967,12 +373877,6 @@
 			<LeaderType>LEADER_JFD_FREDERICK</LeaderType>
 			<ResponseType>RESPONSE_LUXURY_TRADE</ResponseType>
 			<Response>TXT_KEY_LEADER_JFD_FREDERICK_LUXURY_TRADE%</Response>
-			<Bias>500</Bias>
-		</Row>
-		<Row>
-			<LeaderType>LEADER_JFD_FREDERICK</LeaderType>
-			<ResponseType>RESPONSE_OPEN_BORDERS_OFFER</ResponseType>
-			<Response>TXT_KEY_LEADER_JFD_FREDERICK_OPEN_BORDERS_OFFER%</Response>
 			<Bias>500</Bias>
 		</Row>
 		<Row>
@@ -465443,12 +465347,6 @@
 			<YieldType>YIELD_GOLDEN_AGE_POINTS</YieldType>
 			<Yield>1</Yield>
 		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_QUARRY</ImprovementType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<YieldType>YIELD_SCIENCE</YieldType>
-			<Yield>2</Yield>
-		</Row>
 	</Improvement_ResourceType_Yields>
 
 	<Table name="Improvement_ResourceTypes">
@@ -467178,102 +467076,6 @@
 		<Row>
 			<ImprovementType>IMPROVEMENT_CAMP</ImprovementType>
 			<ResourceType>RESOURCE_TORTOISE</ResourceType>
-			<ResourceMakesValid>1</ResourceMakesValid>
-			<ResourceTrade>1</ResourceTrade>
-			<DiscoveryRand>0</DiscoveryRand>
-			<QuantityRequirement>0</QuantityRequirement>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_QUARRY</ImprovementType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<ResourceMakesValid>1</ResourceMakesValid>
-			<ResourceTrade>1</ResourceTrade>
-			<DiscoveryRand>0</DiscoveryRand>
-			<QuantityRequirement>0</QuantityRequirement>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_ACADEMY</ImprovementType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<ResourceMakesValid>1</ResourceMakesValid>
-			<ResourceTrade>1</ResourceTrade>
-			<DiscoveryRand>0</DiscoveryRand>
-			<QuantityRequirement>0</QuantityRequirement>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_CUSTOMS_HOUSE</ImprovementType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<ResourceMakesValid>1</ResourceMakesValid>
-			<ResourceTrade>1</ResourceTrade>
-			<DiscoveryRand>0</DiscoveryRand>
-			<QuantityRequirement>0</QuantityRequirement>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_MANUFACTORY</ImprovementType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<ResourceMakesValid>1</ResourceMakesValid>
-			<ResourceTrade>1</ResourceTrade>
-			<DiscoveryRand>0</DiscoveryRand>
-			<QuantityRequirement>0</QuantityRequirement>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_CITADEL</ImprovementType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<ResourceMakesValid>1</ResourceMakesValid>
-			<ResourceTrade>1</ResourceTrade>
-			<DiscoveryRand>0</DiscoveryRand>
-			<QuantityRequirement>0</QuantityRequirement>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_HOLY_SITE</ImprovementType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<ResourceMakesValid>1</ResourceMakesValid>
-			<ResourceTrade>1</ResourceTrade>
-			<DiscoveryRand>0</DiscoveryRand>
-			<QuantityRequirement>0</QuantityRequirement>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_EMBASSY</ImprovementType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<ResourceMakesValid>1</ResourceMakesValid>
-			<ResourceTrade>1</ResourceTrade>
-			<DiscoveryRand>0</DiscoveryRand>
-			<QuantityRequirement>0</QuantityRequirement>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_ISIBAYA</ImprovementType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<ResourceMakesValid>1</ResourceMakesValid>
-			<ResourceTrade>1</ResourceTrade>
-			<DiscoveryRand>0</DiscoveryRand>
-			<QuantityRequirement>0</QuantityRequirement>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_OPPIDUM</ImprovementType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<ResourceMakesValid>1</ResourceMakesValid>
-			<ResourceTrade>1</ResourceTrade>
-			<DiscoveryRand>0</DiscoveryRand>
-			<QuantityRequirement>0</QuantityRequirement>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_ORDO</ImprovementType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<ResourceMakesValid>1</ResourceMakesValid>
-			<ResourceTrade>1</ResourceTrade>
-			<DiscoveryRand>0</DiscoveryRand>
-			<QuantityRequirement>0</QuantityRequirement>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_TERSANE</ImprovementType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<ResourceMakesValid>1</ResourceMakesValid>
-			<ResourceTrade>1</ResourceTrade>
-			<DiscoveryRand>0</DiscoveryRand>
-			<QuantityRequirement>0</QuantityRequirement>
-		</Row>
-		<Row>
-			<ImprovementType>IMPROVEMENT_TORII</ImprovementType>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
 			<ResourceMakesValid>1</ResourceMakesValid>
 			<ResourceTrade>1</ResourceTrade>
 			<DiscoveryRand>0</DiscoveryRand>
@@ -603271,18 +603073,6 @@
 			<ResourceType>RESOURCE_TITANIUM</ResourceType>
 			<FeatureType>FEATURE_MARSH</FeatureType>
 		</Row>
-		<Row>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<FeatureType>FEATURE_FOREST</FeatureType>
-		</Row>
-		<Row>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<FeatureType>FEATURE_JUNGLE</FeatureType>
-		</Row>
-		<Row>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<FeatureType>FEATURE_MARSH</FeatureType>
-		</Row>
 	</Resource_FeatureBooleans>
 
 	<Table name="Resource_FeatureTerrainBooleans">
@@ -603631,26 +603421,6 @@
 		</Row>
 		<Row>
 			<ResourceType>RESOURCE_TITANIUM</ResourceType>
-			<TerrainType>TERRAIN_SNOW</TerrainType>
-		</Row>
-		<Row>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<TerrainType>TERRAIN_GRASS</TerrainType>
-		</Row>
-		<Row>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<TerrainType>TERRAIN_PLAINS</TerrainType>
-		</Row>
-		<Row>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<TerrainType>TERRAIN_DESERT</TerrainType>
-		</Row>
-		<Row>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<TerrainType>TERRAIN_TUNDRA</TerrainType>
-		</Row>
-		<Row>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
 			<TerrainType>TERRAIN_SNOW</TerrainType>
 		</Row>
 	</Resource_FeatureTerrainBooleans>
@@ -604024,11 +603794,6 @@
 			<FlavorType>FLAVOR_GOLD</FlavorType>
 			<Flavor>30</Flavor>
 		</Row>
-		<Row>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<FlavorType>FLAVOR_HAPPINESS</FlavorType>
-			<Flavor>10</Flavor>
-		</Row>
 	</Resource_Flavors>
 
 	<Table name="Resource_MonopolyCombatModifiers">
@@ -604046,13 +603811,6 @@
 			<ResourceType>RESOURCE_COAL</ResourceType>
 			<DomainType>DOMAIN_SEA</DomainType>
 			<IsStrategicMonopoly>1</IsStrategicMonopoly>
-			<Attack>10</Attack>
-			<Defense>10</Defense>
-		</Row>
-		<Row>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<DomainType>DOMAIN_LAND</DomainType>
-			<IsStrategicMonopoly>0</IsStrategicMonopoly>
 			<Attack>10</Attack>
 			<Defense>10</Defense>
 		</Row>
@@ -605655,11 +605413,6 @@
 		<Row>
 			<ResourceType>RESOURCE_TORTOISE</ResourceType>
 			<YieldType>YIELD_GOLDEN_AGE_POINTS</YieldType>
-			<Yield>1</Yield>
-		</Row>
-		<Row>
-			<ResourceType>RESOURCE_OBSIDIAN</ResourceType>
-			<YieldType>YIELD_PRODUCTION</YieldType>
 			<Yield>1</Yield>
 		</Row>
 	</Resource_YieldChanges>
@@ -608922,7 +608675,7 @@
 			<Civilopedia>TXT_KEY_CIV5_RESOURCE_BEER_TEXT</Civilopedia>
 			<Help>TXT_KEY_RESOURCE_BEER_HELP</Help>
 			<ResourceClassType>RESOURCECLASS_LUXURY</ResourceClassType>
-			<ArtDefineTag>ART_DEF_RESOURCE_BEER</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_RESOURCE_ALL</ArtDefineTag>
 			<Happiness>2</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -608976,7 +608729,7 @@
 			<Civilopedia>TXT_KEY_CIV5_RESOURCE_BIRDS_NEST_TEXT</Civilopedia>
 			<Help>TXT_KEY_RESOURCE_BIRDS_NEST_HELP</Help>
 			<ResourceClassType>RESOURCECLASS_LUXURY</ResourceClassType>
-			<ArtDefineTag>ART_DEF_RESOURCE_BIRDS_NEST</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_RESOURCE_ALL</ArtDefineTag>
 			<Happiness>2</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609030,7 +608783,7 @@
 			<Civilopedia>TXT_KEY_CIV5_RESOURCE_CHAMPAGNE_TEXT</Civilopedia>
 			<Help>TXT_KEY_RESOURCE_CHAMPAGNE_HELP</Help>
 			<ResourceClassType>RESOURCECLASS_LUXURY</ResourceClassType>
-			<ArtDefineTag>ART_DEF_RESOURCE_CHAMPAGNE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_RESOURCE_ALL</ArtDefineTag>
 			<Happiness>2</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609084,7 +608837,7 @@
 			<Civilopedia>TXT_KEY_CIV5_RESOURCE_CHEESE_TEXT</Civilopedia>
 			<Help>TXT_KEY_RESOURCE_CHEESE_HELP</Help>
 			<ResourceClassType>RESOURCECLASS_LUXURY</ResourceClassType>
-			<ArtDefineTag>ART_DEF_RESOURCE_CHEESE</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_RESOURCE_ALL</ArtDefineTag>
 			<Happiness>2</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609138,7 +608891,7 @@
 			<Civilopedia>TXT_KEY_CIV5_RESOURCE_HONEY_TEXT</Civilopedia>
 			<Help>TXT_KEY_RESOURCE_HONEY_HELP</Help>
 			<ResourceClassType>RESOURCECLASS_LUXURY</ResourceClassType>
-			<ArtDefineTag>ART_DEF_RESOURCE_HONEY</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_RESOURCE_ALL</ArtDefineTag>
 			<Happiness>2</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609192,7 +608945,7 @@
 			<Civilopedia>TXT_KEY_CIV5_RESOURCE_MANUSCRIPTS_TEXT</Civilopedia>
 			<Help>TXT_KEY_RESOURCE_MANUSCRIPTS_HELP</Help>
 			<ResourceClassType>RESOURCECLASS_LUXURY</ResourceClassType>
-			<ArtDefineTag>ART_DEF_RESOURCE_MANUSCRIPTS</ArtDefineTag>
+			<ArtDefineTag>ART_DEF_RESOURCE_ALL</ArtDefineTag>
 			<Happiness>2</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609247,7 +609000,6 @@
 			<Help>TXT_KEY_RESOURCE_LAVENDER_HELP</Help>
 			<ResourceClassType>RESOURCECLASS_LUXURY</ResourceClassType>
 			<ArtDefineTag>ART_DEF_RESOURCE_LAVENDER</ArtDefineTag>
-			<TechCityTrade>TECH_CALENDAR</TechCityTrade>
 			<Happiness>2</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609293,6 +609045,7 @@
 			<AnimalResource>0</AnimalResource>
 			<PlantResource>1</PlantResource>
 			<RockResource>0</RockResource>
+			<TechImproveable>TECH_CALENDAR</TechImproveable>
 		</Row>
 		<Row>
 			<ID>64</ID>
@@ -609302,7 +609055,6 @@
 			<Help>TXT_KEY_RESOURCE_OBSIDIAN_HELP</Help>
 			<ResourceClassType>RESOURCECLASS_LUXURY</ResourceClassType>
 			<ArtDefineTag>ART_DEF_RESOURCE_OBSIDIAN</ArtDefineTag>
-			<TechCityTrade>TECH_MASONRY</TechCityTrade>
 			<Happiness>2</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609348,6 +609100,7 @@
 			<AnimalResource>0</AnimalResource>
 			<PlantResource>0</PlantResource>
 			<RockResource>1</RockResource>
+			<TechImproveable>TECH_MASONRY</TechImproveable>
 		</Row>
 		<Row>
 			<ID>65</ID>
@@ -609358,7 +609111,6 @@
 			<ResourceClassType>RESOURCECLASS_LUXURY</ResourceClassType>
 			<ArtDefineTag>ART_DEF_RESOURCE_PLATINUM</ArtDefineTag>
 			<ArtDefineTagHeavy>ART_DEF_RESOURCE_PLATINUM_HEAVY</ArtDefineTagHeavy>
-			<TechCityTrade>TECH_MINING</TechCityTrade>
 			<Happiness>2</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609404,6 +609156,7 @@
 			<AnimalResource>0</AnimalResource>
 			<PlantResource>0</PlantResource>
 			<RockResource>1</RockResource>
+			<TechImproveable>TECH_MINING</TechImproveable>
 		</Row>
 		<Row>
 			<ID>66</ID>
@@ -609413,7 +609166,6 @@
 			<Help>TXT_KEY_RESOURCE_POPPY_HELP</Help>
 			<ResourceClassType>RESOURCECLASS_LUXURY</ResourceClassType>
 			<ArtDefineTag>ART_DEF_RESOURCE_POPPY</ArtDefineTag>
-			<TechCityTrade>TECH_CALENDAR</TechCityTrade>
 			<Happiness>2</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609459,6 +609211,7 @@
 			<AnimalResource>0</AnimalResource>
 			<PlantResource>1</PlantResource>
 			<RockResource>0</RockResource>
+			<TechImproveable>TECH_CALENDAR</TechImproveable>
 		</Row>
 		<Row>
 			<ID>67</ID>
@@ -609468,7 +609221,6 @@
 			<Help>TXT_KEY_RESOURCE_TIN_HELP</Help>
 			<ResourceClassType>RESOURCECLASS_LUXURY</ResourceClassType>
 			<ArtDefineTag>ART_DEF_RESOURCE_TIN</ArtDefineTag>
-			<TechCityTrade>TECH_MINING</TechCityTrade>
 			<Happiness>2</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609514,6 +609266,7 @@
 			<AnimalResource>0</AnimalResource>
 			<PlantResource>0</PlantResource>
 			<RockResource>1</RockResource>
+			<TechImproveable>TECH_MINING</TechImproveable>
 		</Row>
 		<Row>
 			<ID>68</ID>
@@ -609523,7 +609276,6 @@
 			<ResourceClassType>RESOURCECLASS_BONUS</ResourceClassType>
 			<ArtDefineTag>ART_DEF_RESOURCE_COCONUT</ArtDefineTag>
 			<TechReveal>TECH_AGRICULTURE</TechReveal>
-			<TechCityTrade>TECH_CALENDAR</TechCityTrade>
 			<Happiness>0</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609569,6 +609321,7 @@
 			<AnimalResource>0</AnimalResource>
 			<PlantResource>1</PlantResource>
 			<RockResource>0</RockResource>
+			<TechImproveable>TECH_CALENDAR</TechImproveable>
 		</Row>
 		<Row>
 			<ID>69</ID>
@@ -609579,7 +609332,6 @@
 			<ResourceClassType>RESOURCECLASS_BONUS</ResourceClassType>
 			<ArtDefineTag>ART_DEF_RESOURCE_HARDWOOD</ArtDefineTag>
 			<TechReveal>TECH_MINING</TechReveal>
-			<TechCityTrade>TECH_METAL_CASTING</TechCityTrade>
 			<Happiness>0</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609625,6 +609377,7 @@
 			<AnimalResource>0</AnimalResource>
 			<PlantResource>1</PlantResource>
 			<RockResource>0</RockResource>
+			<TechImproveable>TECH_METAL_CASTING</TechImproveable>
 		</Row>
 		<Row>
 			<ID>70</ID>
@@ -609635,7 +609388,6 @@
 			<ResourceClassType>RESOURCECLASS_BONUS</ResourceClassType>
 			<ArtDefineTag>ART_DEF_RESOURCE_LEAD</ArtDefineTag>
 			<TechReveal>TECH_MINING</TechReveal>
-			<TechCityTrade>TECH_MINING</TechCityTrade>
 			<Happiness>0</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609681,6 +609433,7 @@
 			<AnimalResource>0</AnimalResource>
 			<PlantResource>0</PlantResource>
 			<RockResource>1</RockResource>
+			<TechImproveable>TECH_MINING</TechImproveable>
 		</Row>
 		<Row>
 			<ID>71</ID>
@@ -609690,7 +609443,6 @@
 			<ResourceClassType>RESOURCECLASS_BONUS</ResourceClassType>
 			<ArtDefineTag>ART_DEF_RESOURCE_PINEAPPLE</ArtDefineTag>
 			<TechReveal>TECH_AGRICULTURE</TechReveal>
-			<TechCityTrade>TECH_CALENDAR</TechCityTrade>
 			<Happiness>0</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609736,6 +609488,7 @@
 			<AnimalResource>0</AnimalResource>
 			<PlantResource>1</PlantResource>
 			<RockResource>0</RockResource>
+			<TechImproveable>TECH_CALENDAR</TechImproveable>
 		</Row>
 		<Row>
 			<ID>72</ID>
@@ -609745,7 +609498,6 @@
 			<ResourceClassType>RESOURCECLASS_BONUS</ResourceClassType>
 			<ArtDefineTag>ART_DEF_RESOURCE_POTATO</ArtDefineTag>
 			<TechReveal>TECH_AGRICULTURE</TechReveal>
-			<TechCityTrade>TECH_CALENDAR</TechCityTrade>
 			<Happiness>0</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609791,6 +609543,7 @@
 			<AnimalResource>0</AnimalResource>
 			<PlantResource>1</PlantResource>
 			<RockResource>0</RockResource>
+			<TechImproveable>TECH_CALENDAR</TechImproveable>
 		</Row>
 		<Row>
 			<ID>73</ID>
@@ -609801,7 +609554,6 @@
 			<ResourceClassType>RESOURCECLASS_BONUS</ResourceClassType>
 			<ArtDefineTag>ART_DEF_RESOURCE_RUBBER</ArtDefineTag>
 			<TechReveal>TECH_CHEMISTRY</TechReveal>
-			<TechCityTrade>TECH_CHEMISTRY</TechCityTrade>
 			<Happiness>0</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609847,6 +609599,7 @@
 			<AnimalResource>0</AnimalResource>
 			<PlantResource>1</PlantResource>
 			<RockResource>0</RockResource>
+			<TechImproveable>TECH_CHEMISTRY</TechImproveable>
 		</Row>
 		<Row>
 			<ID>74</ID>
@@ -609857,7 +609610,6 @@
 			<ResourceClassType>RESOURCECLASS_BONUS</ResourceClassType>
 			<ArtDefineTag>ART_DEF_RESOURCE_SULFUR</ArtDefineTag>
 			<TechReveal>TECH_THE_WHEEL</TechReveal>
-			<TechCityTrade>TECH_MASONRY</TechCityTrade>
 			<Happiness>0</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609903,6 +609655,7 @@
 			<AnimalResource>0</AnimalResource>
 			<PlantResource>0</PlantResource>
 			<RockResource>1</RockResource>
+			<TechImproveable>TECH_MASONRY</TechImproveable>
 		</Row>
 		<Row>
 			<ID>75</ID>
@@ -609916,7 +609669,6 @@
 			<ArtDefineTagHeavy>ART_DEF_RESOURCE_TITANIUM_HEAVY</ArtDefineTagHeavy>
 			<AltArtDefineTagHeavy>ART_DEF_RESOURCE_TITANIUM_HEAVY_MARSH</AltArtDefineTagHeavy>
 			<TechReveal>TECH_PLASTIC</TechReveal>
-			<TechCityTrade>TECH_PLASTIC</TechCityTrade>
 			<Happiness>0</Happiness>
 			<WonderProductionMod>0</WonderProductionMod>
 			<StartingResourceQuantity>0</StartingResourceQuantity>
@@ -609962,6 +609714,7 @@
 			<AnimalResource>0</AnimalResource>
 			<PlantResource>0</PlantResource>
 			<RockResource>1</RockResource>
+			<TechImproveable>TECH_PLASTIC</TechImproveable>
 		</Row>
 		<Row>
 			<ID>76</ID>
@@ -610017,6 +609770,7 @@
 			<AnimalResource>1</AnimalResource>
 			<PlantResource>0</PlantResource>
 			<RockResource>0</RockResource>
+			<TechImproveable>TECH_PHYSICS</TechImproveable>
 		</Row>
 		<Row>
 			<ID>77</ID>
@@ -610072,6 +609826,7 @@
 			<AnimalResource>0</AnimalResource>
 			<PlantResource>0</PlantResource>
 			<RockResource>1</RockResource>
+			<TechImproveable>TECH_MINING</TechImproveable>
 		</Row>
 		<Row>
 			<ID>78</ID>
@@ -610128,6 +609883,7 @@
 			<AnimalResource>1</AnimalResource>
 			<PlantResource>0</PlantResource>
 			<RockResource>0</RockResource>
+			<TechImproveable>TECH_SAILING</TechImproveable>
 		</Row>
 		<Row>
 			<ID>79</ID>
@@ -610184,6 +609940,7 @@
 			<AnimalResource>1</AnimalResource>
 			<PlantResource>0</PlantResource>
 			<RockResource>0</RockResource>
+			<TechImproveable>TECH_TRAPPING</TechImproveable>
 		</Row>
 	</Resources>
 
@@ -810352,7 +810109,6 @@
 			<Civilopedia>TXT_KEY_CIV5_ANTIQUITY_SETTLER_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_UNIT_SETTLER_STRATEGY</Strategy>
 			<Help>TXT_KEY_UNIT_HELP_SETTLER</Help>
-			<Requirements>TXT_KEY_NO_ACTION_SETTLER_SIZE_LIMIT_HARDCODED</Requirements>
 			<Combat>0</Combat>
 			<RangedCombat>0</RangedCombat>
 			<Cost>0</Cost>
@@ -810746,7 +810502,7 @@
 			<PurchaseCooldown>1</PurchaseCooldown>
 			<LocalFaithPurchaseCooldown>0</LocalFaithPurchaseCooldown>
 			<GlobalFaithPurchaseCooldown>0</GlobalFaithPurchaseCooldown>
-			<BaseLandAirDefense>0</BaseLandAirDefense>
+			<BaseLandAirDefense>4</BaseLandAirDefense>
 			<IsMounted>0</IsMounted>
 			<NoSupply>0</NoSupply>
 			<FreeUpgrade>0</FreeUpgrade>

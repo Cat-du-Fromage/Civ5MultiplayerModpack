@@ -9624,6 +9624,11 @@
 				All Archaeologist Units get [COLOR_POSITIVE_TEXT]Pompeian Alacrity[ENDCOLOR] promotion.
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_JAR_POMPEII_HELP_CUT">
+			<Text>
+				[COLOR_YIELD_FOOD]Pompeii[ENDCOLOR] reveals the life of a city frozen in time: all your Archaeologists receive [COLOR_POSITIVE_TEXT]Pompeian Alacrity[ENDCOLOR] (+2 [ICON_MOVES] Movement).
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_JAR_POMPEII_PEDIA">
 			<Text>
 				Pompeii is an ancient Roman city near modern Naples in Italy that was buried under volcanic ash and pumice in the eruption of Mount Vesuvius in AD 79. The city was frozen in time, preserving a unique snapshot of life in the Roman Empire. Pompeii was a thriving urban center with an estimated population of around 11,000 people at the time of the eruption. It boasted elaborate villas, bustling marketplaces, and well-preserved public buildings such as temples, theaters, and bathhouses. [NEWLINE][NEWLINE]Today, Pompeii stands as one of the most important archaeological sites in the world, offering a remarkable insight into ancient Roman civilization. Excavations have unearthed remarkably preserved buildings, artifacts, and even the remains of inhabitants, providing invaluable information about daily life, architecture, art, and culture in antiquity. The site attracts millions of visitors annually who come to marvel at its well-preserved streets, frescoes, and mosaics, making it a UNESCO World Heritage Site and an enduring symbol of the power and unpredictability of nature.
@@ -9642,6 +9647,11 @@
 		<Replace Tag="TXT_KEY_BUILDING_JAR_TONGARIRO_HELP">
 			<Text>
 				+2 [ICON_PEACE] Faith, +2 [ICON_GOLDEN_AGE] Golden Age Points from Forests and Jungles across the empire. [NEWLINE]Can only be built in a City with a [COLOR_CYAN]Volcano[ENDCOLOR] nearby and, in addition, either a [COLOR_CYAN]Forest[ENDCOLOR] or [COLOR_CYAN]Jungle[ENDCOLOR] nearby.
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BUILDING_JAR_TONGARIRO_HELP_CUT">
+			<Text>
+				[COLOR_YIELD_FOOD]Tongariro National Park[ENDCOLOR] protects sacred land: every [COLOR_CYAN]Forest[ENDCOLOR] and [COLOR_CYAN]Jungle[ENDCOLOR] in your empire gives +2 [ICON_PEACE] Faith and +2 [ICON_GOLDEN_AGE] Golden Age Points.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_JAR_TONGARIRO_PEDIA">
@@ -14314,7 +14324,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_LODGE_MARSH">
 			<Text>
-				Construct a [LINK=IMPROVEMENT_LODGE_MARSH]Marsh Camp[\LINK]
+				Construct a [LINK=IMPROVEMENT_LODGE_MARSH]Lodge[\LINK]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILD_LUMBERMILL">
@@ -137788,7 +137798,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_PRODUCTION_BUILDING_WONDER_COST_INCREASE_METRIC">
 			<Text>
-				Additional [ICON_PRODUCTION] Production cost due to owned World Wonders: [COLOR_POSITIVE_TEXT]{1_Num}%[ENDCOLOR].[NEWLINE][ICON_PRODUCTION] Production cost increase metric:[NEWLINE][ICON_BULLET] Wonders from the same Era: [COLOR_POSITIVE_TEXT]25%.[ENDCOLOR][NEWLINE][ICON_BULLET] Wonders from the previous Era: [COLOR_POSITIVE_TEXT]15%[ENDCOLOR].[NEWLINE][ICON_BULLET] Wonders from two Eras earlier: [COLOR_POSITIVE_TEXT]10%.[ENDCOLOR]
+				Additional [ICON_PRODUCTION] Production cost due to owned World Wonders: [COLOR_NEGATIVE_TEXT]{1_Num}%[ENDCOLOR].[NEWLINE][ICON_PRODUCTION] Production cost increase factors:[NEWLINE][ICON_BULLET] Wonders from the same Era: [COLOR_NEGATIVE_TEXT]50%[ENDCOLOR].[NEWLINE][ICON_BULLET] Wonders from the previous Era: [COLOR_NEGATIVE_TEXT]30%[ENDCOLOR].[NEWLINE][ICON_BULLET] Wonders from two Eras earlier: [COLOR_NEGATIVE_TEXT]20%[ENDCOLOR].[NEWLINE][ICON_BULLET] Wonders from three Eras earlier or more: [COLOR_NEGATIVE_TEXT]10%[ENDCOLOR].
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_PRODUCTION_BUILDING_WONDER_PRODUCTION_MODIFIER">
@@ -145099,7 +145109,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_RELIGION_IMPERIUM">
 			<Text>
-				Imperial Cult
+				Imperial Creed
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_RELIGION_IMPERIUM_PEDIA">
@@ -147592,7 +147602,7 @@ The ship has weather'd every rack; the prize we sought is won."
 			<Text>
 				Honey is only available through a Mercantile City-State.[NEWLINE]
 			
-			[NEWLINE][COLOR_POSITIVE_TEXT]Monopoly Bonus:[ENDCOLOR] +10% [ICON_CULTURE] Culture in all owned Cities.
+			[NEWLINE][COLOR_POSITIVE_TEXT]Monopoly Bonus:[ENDCOLOR] +10% [ICON_FOOD] Food in all owned Cities.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_RESOURCE_HORSES">
@@ -176406,7 +176416,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MOTHERLAND_CALLS_QUOTE">
 			<Text>
-				[NEWLINE][TAB][TAB]"One of the hallmarks of a great nation is its ability to rise to its feet after a fall."
+				[NEWLINE][TAB][TAB]"One of the hallmarks of a great nation is its ability to rise to its feet after a fall."[NEWLINE]- Unknown author[NEWLINE]
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_WONDER_MUSEUM_ISLAND_QUOTE">

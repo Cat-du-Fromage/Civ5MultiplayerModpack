@@ -306,6 +306,7 @@ END;
 --======================================================================================================================================--
 -- BASE WONDERS
 --======================================================================================================================================--
+DELETE FROM Building_YieldChanges WHERE BuildingType = 'BUILDING_PYRAMID' AND YieldType IN ('YIELD_CULTURE', 'YIELD_GOLDEN_AGE_POINTS');
 INSERT OR REPLACE INTO Building_YieldChanges
 (BuildingType,		YieldType,	Yield) VALUES
 ('BUILDING_PYRAMID', 'YIELD_CULTURE', 2),

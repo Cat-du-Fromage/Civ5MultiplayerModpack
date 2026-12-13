@@ -86,8 +86,6 @@ if bIsRestrictionEra then
 		local pTeam = Teams[pPlayer:GetTeam()]
 		local eCurrentEra = pTeam:GetCurrentEra()
 		local eMaxStartEra = tValidIsMaxEra[eBuilding]
-		local pCity = pPlayer:GetCityByID(eCity)
-		local iReturnProduction = pCity:GetBuildingProduction(eBuilding)
 		
 		if eCurrentEra <= eMaxStartEra then 
 			bReachedMaxEra = false
@@ -96,36 +94,43 @@ if bIsRestrictionEra then
 
 		bReachedMaxEra = true
 
-		if pPlayer:IsHuman() and pPlayer:IsTurnActive() and iReturnProduction > 0 then
-			for building in GameInfo.Buildings() do
-				if building.ID == eBuilding then
-					local sWonderName = Locale.ConvertTextKey(building.Description)
-					
-					for era in GameInfo.Eras() do
-						if era.ID == eCurrentEra then
-							local sEraName = Locale.ConvertTextKey(era.Description)
-							local sCityName = pCity:GetName()
-							local iCultureReturn = math.ceil(0.33 * iReturnProduction)
-
-							pPlayer:AddNotification(NotificationTypes.NOTIFICATION_WONDER_BEATEN, 
-								Locale.ConvertTextKey('TXT_KEY_NOTIFICATION_CULTURE_RETURN_MAX_ERA', sWonderName, sCityName, sEraName, iCultureReturn),
-								Locale.ConvertTextKey('TXT_KEY_NOTIFICATION_CULTURE_RETURN_MAX_ERA_TITLE', sWonderName),
-								pCity:GetX(), pCity:GetY(), building.ID)
-						
-							pPlayer:ChangeJONSCulture(iCultureReturn)
-							pCity:SetBuildingProduction(eBuilding, 0)
-							break
-						end
-					end
-
-					break
-				end
-			end
-		end
-		
+		-- CityCanConstruct is also called by the UI on one computer only: never change the game state here (desync in multiplayer).
+		-- The production refund is done in RefundMaxEraWonders.
 		return false
 	end
 	GameEvents.CityCanConstruct.Add(IsMaxEra)
+
+	-- PlayerDoTurn runs on every computer for every player, so the refund stays synchronized
+	function RefundMaxEraWonders(ePlayer)
+		local pPlayer = Players[ePlayer]
+
+		if not pPlayer or not pPlayer:IsAlive() or not pPlayer:IsHuman() then return end
+
+		local eCurrentEra = Teams[pPlayer:GetTeam()]:GetCurrentEra()
+
+		for pCity in pPlayer:Cities() do
+			for eBuilding, eMaxStartEra in pairs(tValidIsMaxEra) do
+				if eCurrentEra > eMaxStartEra then
+					local iReturnProduction = pCity:GetBuildingProduction(eBuilding)
+
+					if iReturnProduction > 0 then
+						local sWonderName = Locale.ConvertTextKey(GameInfo.Buildings[eBuilding].Description)
+						local sEraName = Locale.ConvertTextKey(GameInfo.Eras[eCurrentEra].Description)
+						local iCultureReturn = math.ceil(0.33 * iReturnProduction)
+
+						pPlayer:AddNotification(NotificationTypes.NOTIFICATION_WONDER_BEATEN, 
+							Locale.ConvertTextKey('TXT_KEY_NOTIFICATION_CULTURE_RETURN_MAX_ERA', sWonderName, pCity:GetName(), sEraName, iCultureReturn),
+							Locale.ConvertTextKey('TXT_KEY_NOTIFICATION_CULTURE_RETURN_MAX_ERA_TITLE', sWonderName),
+							pCity:GetX(), pCity:GetY(), eBuilding)
+
+						pPlayer:ChangeJONSCulture(iCultureReturn)
+						pCity:SetBuildingProduction(eBuilding, 0)
+					end
+				end
+			end
+		end
+	end
+	GameEvents.PlayerDoTurn.Add(RefundMaxEraWonders)
 end
 
 -- checks if city is between River and Sea and adds this condition (normally it would be treated like city with Lake)

@@ -79,7 +79,7 @@
     <File md5="89C96CAD07AED21E2AB19C74DDC7B8B6" import="1">Art/Graphics/Resources/Coconut/coconuttrees.fxsxml</File>
     <File md5="462DA6F51B4DD4CBB22095F4D8B8C6B5" import="1">Art/Graphics/Resources/Coconut/coconuttrees.gr2</File>
     <File md5="5E9C57DC2F40AA16E8C66F3C4FF3A951" import="1">Art/Graphics/Resources/Coconut/coconut_trees_diff.dds</File>
-    <File md5="A73661E173D2860F01F885D936C393D3" import="1">Art/Graphics/Resources/Coconut/coconut_trees_pill_diff.dds</File>
+    <File md5="A73661E173D2860F01F885D936C393D3" import="1">Art/Graphics/Resources/Coconut/coconut_trees_pil_diff.dds</File>
     <File md5="CB23F3F40A29D0083DC43ECE8BF6A214" import="1">Art/Graphics/Resources/Coconut/coconut_trees_sref.dds</File>
     <File md5="A3A58FB23B86DB0539B7506B4604130B" import="1">Art/Graphics/Resources/Coconut/plantation_ind_coconuttrees.fxsxml</File>
     <File md5="8B079B153C488331A48E5BFCC5EAFEC9" import="1">Art/Graphics/Resources/Coconut/plantation_ind_coconuttrees.gr2</File>
@@ -289,7 +289,7 @@
     <File md5="170543CD663B225B841AC6B825D7DD13" import="1">Art/Graphics/Resources/Rubber/rubbertrees.fxsxml</File>
     <File md5="164164C670AC9DCF6748BA582EE42D87" import="1">Art/Graphics/Resources/Rubber/rubbertrees.gr2</File>
     <File md5="83488DB553B9772BCA98E3CEC598E48E" import="1">Art/Graphics/Resources/Rubber/rubber_trees_diff.dds</File>
-    <File md5="D270CD7A8D1F682B579D1D33C9EDB73B" import="1">Art/Graphics/Resources/Rubber/rubber_trees_pill_diff.dds</File>
+    <File md5="D270CD7A8D1F682B579D1D33C9EDB73B" import="1">Art/Graphics/Resources/Rubber/rubber_trees_pil_diff.dds</File>
     <File md5="E19F9B63374B5461D0F7974EFCE94D23" import="1">Art/Graphics/Resources/Rubber/rubber_trees_sref.dds</File>
     <File md5="A191276C907B98B6D0B57FF7FE0278F1" import="1">Art/Graphics/Resources/Rubber/SV_Rubber.dds</File>
     <File md5="124FF3488AEA1581C932F3B860DBF571" import="1">Art/Graphics/Resources/Sulfur/Anc_Sulfur_Quarry.fxsxml</File>
@@ -405,8 +405,8 @@
     <File md5="4602B363DC9B2B32BBB6778BBD014DF3" import="1">Art/IconAtlas/EvenMoreResourcesB_256.dds</File>
     <File md5="EC826374A07E711E8C048086B0EF1AED" import="0">Changes.txt</File>
     <File md5="D192F3DF25275624A612F76643B958D0" import="0">Core/ArtDefines.sql</File>
-    <File md5="1B5943CFE6ABEA9536C5702F4734E0AE" import="0">Core/GameDefines.sql</File>
-    <File md5="5BFE2234D714CFB1E63B2031C92C5F6F" import="0">Core/GameText.xml</File>
+    <File md5="A1ACCA20BF0308D7D81C7D85017A1AF8" import="0">Core/GameDefines.sql</File>
+    <File md5="7119CEF044996CB5DBB204AC512A854D" import="0">Core/GameText.xml</File>
     <File md5="6F450671BACDDD0F0968E96DA9563368" import="0">Credits.txt</File>
   </Files>
   <Actions>

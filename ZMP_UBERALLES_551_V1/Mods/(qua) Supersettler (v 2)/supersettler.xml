@@ -28,7 +28,6 @@
 			<PortraitIndex>0</PortraitIndex>
 			<IconAtlas>UNIT_ATLAS_1</IconAtlas>
 			<PrereqTech>TECH_FUTURE_TECH</PrereqTech>
-			<Requirements>TXT_KEY_NO_ACTION_SETTLER_SIZE_LIMIT_HARDCODED</Requirements>
 			<CombatClass>UNITCOMBAT_SETTLER</CombatClass>
 			<CivilianAttackPriority>CIVILIAN_ATTACK_PRIORITY_HIGH_EARLY_GAME_ONLY</CivilianAttackPriority>
 		</Row>

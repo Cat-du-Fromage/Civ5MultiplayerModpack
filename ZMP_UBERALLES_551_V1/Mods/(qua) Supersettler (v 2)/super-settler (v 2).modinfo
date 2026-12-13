@@ -26,7 +26,7 @@
   <Blocks />
   <Files>
     <File md5="F388E60150CDED89A4C0C0C6116AB893" import="0">supersettler.sql</File>
-    <File md5="62E878AABA8566D5763571787AA63140" import="0">supersettler.xml</File>
+    <File md5="60816F4D2E2115A7E21942ADFEAA3D2C" import="0">supersettler.xml</File>
     <File md5="F2EEC6B65375C9A722FA96292B5686C0" import="0">supersettler.lua</File>
   </Files>
   <Actions>

@@ -293,10 +293,10 @@ Game testing still recommended.</Description>
     <File md5="97BAAB34EF8CF2C3CFC064459FB865E6" import="1">1.WorldWonders/Sounds/wonder_tlachihualtepetl_woman.mp3</File>
     <File md5="9217AA178FB39AA3A703B7CA641257C9" import="1">1.WorldWonders/Sounds/wonder_vostok_man.mp3</File>
     <File md5="9217AA178FB39AA3A703B7CA641257C9" import="1">1.WorldWonders/Sounds/wonder_vostok_woman.mp3</File>
-    <File md5="6833F6533BEDE5362FD21776F3F55ED3" import="0">1.WorldWonders/SQL/WorldWondersDefinitions.sql</File>
-    <File md5="64565E35F0094E28A4AAB546FF77FE32" import="0">1.WorldWonders/SQL/WorldWondersTexts.sql</File>
-    <File md5="409BBF77B927DFFFA05515A8A0522948" import="0">1.WorldWonders/SQL/MainRulesForWorldWonders.sql</File>
-    <File md5="B51C0AF1ECC2D64716544136FA652E54" import="0">1.WorldWonders/Lua/UniqueWorldWondersRequirements.lua</File>
+    <File md5="BA7492163BF0094426351086CB741B27" import="0">1.WorldWonders/SQL/WorldWondersDefinitions.sql</File>
+    <File md5="2BAB954E752EF039AC259BAAF83854DF" import="0">1.WorldWonders/SQL/WorldWondersTexts.sql</File>
+    <File md5="4A186B22D8F2E336101922363471DC5D" import="0">1.WorldWonders/SQL/MainRulesForWorldWonders.sql</File>
+    <File md5="8B2E9857889F3AC89FAD88FDDEA55475" import="0">1.WorldWonders/Lua/UniqueWorldWondersRequirements.lua</File>
     <File md5="37EBC945A363120B07318EDFE9354DF6" import="0">1.WorldWonders/Lua/DummyBuildingsForWonders.lua</File>
     <File md5="EBCE6093AA86EB9AB80B57BA9D099966" import="1">1.WorldWonders/DefaultFiles/WonderPopup.lua</File>
     <File md5="C5FF77C0C8C2D752C3AB0247156710E3" import="1">1.WorldWonders/DefaultFiles/WonderPopup.xml</File>
@@ -978,7 +978,7 @@ Game testing still recommended.</Description>
     <File md5="B3A63916892113699F50BEC18DEF87CD" import="0">2.NaturalWonders/XML/NaturalWondersLocations.xml</File>
     <File md5="42D7F6D405C39DE9434A5980B7B6BE40" import="0">2.NaturalWonders/XML/NaturalWondersParameters.xml</File>
     <File md5="AC1DD2A171A635D399487D2D0C6292B9" import="0">2.NaturalWonders/XML/NaturalWondersTexts.xml</File>
-    <File md5="56409EF64B240187EBD1C72373618488" import="0">Buildings/FletcherPromotion.lua</File>
+    <File md5="3870851E30B70DDD358B5858A22D77BA" import="0">Buildings/FletcherPromotion.lua</File>
     <File md5="8DC2F9F7E9CDC23A82BD55977B45B5DC" import="1">Buildings/Atlases/More_Wonders_Buildings_128.dds</File>
     <File md5="EBFF2E055F5BC5DFB8EF922E56B0FF7D" import="1">Buildings/Atlases/More_Wonders_Buildings_256.dds</File>
     <File md5="7745889B313ADEEC4DFACB01141D349D" import="1">Buildings/Atlases/More_Wonders_Buildings_45.dds</File>
@@ -1025,7 +1025,7 @@ Game testing still recommended.</Description>
     <File md5="5EB5625203265E392EB05F49F458430F" import="1">Resources/Models/TropicalFish/NEW_fish_resource_diff_red_2.dds</File>
     <File md5="AE5241BE919BFC28000A363CF7636ED0" import="1">Resources/Models/TropicalFish/NEW_fish_resource_diff_yellow_1.dds</File>
     <File md5="DBB67A35E329DB1E745D0EB4D5C123AE" import="1">Resources/Models/TropicalFish/NEW_fish_resource_diff_yellow_2.dds</File>
-    <File md5="1CD9395D4FA677373F3D0F9B6A40F3CE" import="0">Resources/ResourcesDefinitions.sql</File>
+    <File md5="152CA65C8E04E0E6411AC7847BA73894" import="0">Resources/ResourcesDefinitions.sql</File>
     <File md5="585CC37A36AAFBF15FF9BF033A5DC2AE" import="1">Resources/sv_icons/sv_Sylvite.dds</File>
     <File md5="CFD759376D890351BC09DEF81310AFFA" import="1">Resources/sv_icons/sv_Tern_Egg.dds</File>
     <File md5="5BE681BAADA6AD20FFA5FE8DCA7AE4B7" import="1">Resources/sv_icons/sv_Tortoise.dds</File>

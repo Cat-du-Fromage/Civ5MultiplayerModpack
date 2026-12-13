@@ -207,6 +207,7 @@ INSERT OR REPLACE INTO Resource_FeatureTerrainBooleans
 -- IsStrategicMonopoly = 0 means the bonus applies to a global monopoly.
 -- DomainType is now mandatory, so reproduce the original "all units" bonus
 -- for land, sea and air units.
+DELETE FROM Resource_MonopolyCombatModifiers WHERE ResourceType = 'RESOURCE_OBSIDIAN';
 INSERT OR REPLACE INTO Resource_MonopolyCombatModifiers
 	(ResourceType, DomainType, IsStrategicMonopoly, Attack, Defense)
 VALUES
@@ -335,3 +336,18 @@ INSERT OR REPLACE INTO Language_en_US (Tag, Text) VALUES
 ('TXT_KEY_CIV5_RESOURCE_OBSIDIAN_TEXT', 'Obsidian is a naturally occurring volcanic glass formed as an extrusive igneous rock. It was an important part of the material culture of Pre-Columbian Mesoamerica. Obsidian was a highly integrated part of daily and ritual life, and its widespread and varied use may be a significant contributor to Mesoamerica''s lack of metallurgy. Most notably, it was used to make macuahuitl, a wooden club with obsidian blades.');
 --======================================================================================================================
 --======================================================================================================================
+
+-- Even More Resources also defines Obsidian: these tables have no primary key, so INSERT OR REPLACE added every row twice.
+DELETE FROM Resource_Flavors WHERE ResourceType = 'RESOURCE_OBSIDIAN' AND rowid NOT IN (SELECT MIN(rowid) FROM Resource_Flavors GROUP BY ResourceType, FlavorType);
+DELETE FROM Resource_YieldChanges WHERE ResourceType = 'RESOURCE_OBSIDIAN' AND rowid NOT IN (SELECT MIN(rowid) FROM Resource_YieldChanges GROUP BY ResourceType, YieldType);
+DELETE FROM Resource_FeatureBooleans WHERE ResourceType = 'RESOURCE_OBSIDIAN' AND rowid NOT IN (SELECT MIN(rowid) FROM Resource_FeatureBooleans GROUP BY ResourceType, FeatureType);
+DELETE FROM Resource_FeatureTerrainBooleans WHERE ResourceType = 'RESOURCE_OBSIDIAN' AND rowid NOT IN (SELECT MIN(rowid) FROM Resource_FeatureTerrainBooleans GROUP BY ResourceType, TerrainType);
+DELETE FROM Improvement_ResourceTypes WHERE ResourceType = 'RESOURCE_OBSIDIAN' AND rowid NOT IN (SELECT MIN(rowid) FROM Improvement_ResourceTypes GROUP BY ResourceType, ImprovementType);
+DELETE FROM Improvement_ResourceType_Yields WHERE ResourceType = 'RESOURCE_OBSIDIAN' AND rowid NOT IN (SELECT MIN(rowid) FROM Improvement_ResourceType_Yields GROUP BY ImprovementType, ResourceType, YieldType);
+DELETE FROM ArtDefine_Landmarks WHERE ResourceType = 'ART_DEF_RESOURCE_OBSIDIAN' AND rowid NOT IN (SELECT MIN(rowid) FROM ArtDefine_Landmarks GROUP BY Era, State, ImprovementType, ResourceType);
+DELETE FROM ArtDefine_LandmarkTypes WHERE Type = 'ART_DEF_RESOURCE_OBSIDIAN' AND rowid NOT IN (SELECT MIN(rowid) FROM ArtDefine_LandmarkTypes GROUP BY Type, LandmarkType);
+
+-- Texts of the wonder popup of More Wonders for VP
+INSERT OR REPLACE INTO Language_en_US (Tag, Text) VALUES
+('TXT_KEY_BUILDING_JAR_POMPEII_HELP_CUT', '[COLOR_YIELD_FOOD]Pompeii[ENDCOLOR] reveals the life of a city frozen in time: all your Archaeologists receive [COLOR_POSITIVE_TEXT]Pompeian Alacrity[ENDCOLOR] (+2 [ICON_MOVES] Movement).'),
+('TXT_KEY_BUILDING_JAR_TONGARIRO_HELP_CUT', '[COLOR_YIELD_FOOD]Tongariro National Park[ENDCOLOR] protects sacred land: every [COLOR_CYAN]Forest[ENDCOLOR] and [COLOR_CYAN]Jungle[ENDCOLOR] in your empire gives +2 [ICON_PEACE] Faith and +2 [ICON_GOLDEN_AGE] Golden Age Points.');

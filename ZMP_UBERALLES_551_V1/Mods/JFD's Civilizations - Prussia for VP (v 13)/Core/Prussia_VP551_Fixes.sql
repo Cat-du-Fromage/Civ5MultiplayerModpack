@@ -160,3 +160,15 @@ WHERE Type = 'LEADER_JFD_FREDERICK';
 -- the same unit could make unmodified civ unit-class lookups inconsistent.
 DELETE FROM UnitClasses WHERE Type = 'UNITCLASS_DEATHS_HEAD'
 AND NOT EXISTS (SELECT 1 FROM Units WHERE Class = 'UNITCLASS_DEATHS_HEAD');
+
+-- Landwehr: same anti-air defense as the Rifleman it replaces.
+UPDATE Units SET BaseLandAirDefense = (SELECT BaseLandAirDefense FROM Units WHERE Type = 'UNIT_RIFLEMAN')
+WHERE Type = 'UNIT_JFD_LANDWEHR';
+
+-- Staatseisenbahn: same Coal cost and Factory bonus as the VP 5.5.1 Coaling Station it replaces.
+INSERT INTO Building_ResourceQuantityRequirements (BuildingType, ResourceType, Cost)
+SELECT 'BUILDING_STAATSEISENBAHN', ResourceType, Cost
+FROM Building_ResourceQuantityRequirements WHERE BuildingType = 'BUILDING_COALING_STATION';
+INSERT INTO Building_BuildingClassYieldChanges (BuildingType, BuildingClassType, YieldType, YieldChange)
+SELECT 'BUILDING_STAATSEISENBAHN', BuildingClassType, YieldType, YieldChange
+FROM Building_BuildingClassYieldChanges WHERE BuildingType = 'BUILDING_COALING_STATION';

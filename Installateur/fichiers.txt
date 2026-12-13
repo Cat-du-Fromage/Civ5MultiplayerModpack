@@ -1,4 +1,4 @@
-1a94fdbb05fc1f0d2c613b7c3264385a|250256|Communitu_79a.lua
+6a09b9f4c225f4ff0f7d2032688008ad|243104|Communitu_79a.lua
 28ac561005ddd4409d96ce7de9a91f82|3819|GraphicsSettingsDX11.ini
 a4723edadb79e87392aa1e47b504bfb3|9174|Text\VPUI_tips_en_us.xml
 17f6a26288327c510e1dbbb48e08bb98|10959|Text\VP_MODPACK_MapScripts.xml

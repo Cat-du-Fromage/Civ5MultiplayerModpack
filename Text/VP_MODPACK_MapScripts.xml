@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by the Civ 5 VP Installer with the Modpack: the text its map scripts look up while the game lists them. -->
+<GameData>
+	<Language_en_US>
+		<Replace Tag="TXT_KEY_CONTINENTAL_DRIFT">
+			<Text>Continental Drift</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_CONTINENTAL_DRIFT_HELP">
+			<Text>A varied world based on plate tectonics.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_1_RANDOM">
+			<Text>1 Random</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_2_ATLANTIC">
+			<Text>2 Atlantic</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_2_PACIFIC">
+			<Text>2 Pacific</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_2_RANDOM">
+			<Text>2 Random</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_ABUNDANT">
+			<Text>Abundant</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_ADD_BOTH">
+			<Text>Add both</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_ADD_SOME_EXTRA_BONUS">
+			<Text>Add some extra bonus</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_ADD_SOME_STRATEGICS">
+			<Text>Add some strategics</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_BLOCKY">
+			<Text>Blocky</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_BONUS_RESOURCE_DENSITY">
+			<Text>Bonus Resource Density</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_BONUS_RESOURCE_DENSITY_DESCRIPTION">
+			<Text>Controls the amount of bonus resources on the map</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_CIRCUMNAVIGATION">
+			<Text>Circumnavigation</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_CIRCUMNAVIGATION_DESCRIPTION">
+			<Text>Guarantees horizontal water path around the world</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_CONTINENTS_EVERYWHERE">
+			<Text>Continents - Everywhere</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_EXTREMELY_STRINGY">
+			<Text>Extremely Stringy</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_FORCE_COASTAL_START">
+			<Text>Force Coastal Start</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_FORCE_COASTAL_START_DESCRIPTION">
+			<Text>Every major civ starts on the coast</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_LAND_SHAPES">
+			<Text>Land Shapes</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_LAND_SHAPES_DESCRIPTION">
+			<Text>Controls continent and island shapes</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_LARGE">
+			<Text>Large</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_LUXURY_RESOURCE_DENSITY">
+			<Text>Luxury Resource Density</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_LUXURY_RESOURCE_DENSITY_DESCRIPTION">
+			<Text>Controls the amount of luxury resources on the map</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_NARROW">
+			<Text>Narrow</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_NO">
+			<Text>No</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_NONE">
+			<Text>None</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_NORMAL">
+			<Text>Normal</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OCEAN_SHAPES">
+			<Text>Ocean Shapes</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OCEAN_SHAPES_DESCRIPTION">
+			<Text>Vertical ocean rifts separating continents</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OFF">
+			<Text>Off</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_ON">
+			<Text>On</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_ANY_CONTINENTS_VP">
+			<Text>Any Continents</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_ARCTIC_OCEAN_WIDTH_HELP_VP">
+			<Text>Adjusts the size of the polar oceans at the northernmost and southernmost edge of the map.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_ARCTIC_OCEAN_WIDTH_VP">
+			<Text>Polar Ocean Size</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_AVERAGE_VP">
+			<Text>Average</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_BALANCED_VP">
+			<Text>Balanced</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_CLUSTERED_VP">
+			<Text>Clustered</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_COASTAL_START_HELP_VP">
+			<Text>Force every civilization to start on coast, if possible.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_COASTAL_START_VP">
+			<Text>Force Coastal Start</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_CONTIGUOUS_VP">
+			<Text>Contiguous</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_CONTINENTS_HELP_VP">
+			<Text>Affects how much land plates cluster. A high level of land cohesion will result in a map with few, large continents. A low level of land cohesion will lead to a map with a higher amount of smaller landmasses.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_CONTINENTS_VP">
+			<Text>Land Cohesion</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_EXTREME_VP">
+			<Text>Extreme</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_FAST_VP">
+			<Text>Fast</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_FEW_VP">
+			<Text>Few</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_FRAGMENTED_VP">
+			<Text>Fragmented</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_ISLANDS_HELP_VP">
+			<Text>Affects how many small islands are generated.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_LAND_HELP_VP">
+			<Text>Changes the total amount of land on the map.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_LAND_VP">
+			<Text>Land Amount</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_LARGEST_LANDMASS_VP">
+			<Text>Largest Landmass</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_LESS_VP">
+			<Text>Less</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_MAP_RATIO_VP">
+			<Text>Map Ratio</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_MORE_VP">
+			<Text>More</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_MUCH_MORE_VP">
+			<Text>Much More</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_NARROW_VP">
+			<Text>Narrow</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_NONE_VP">
+			<Text>None</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_OCEAN_RIFTS_HELP_VP">
+			<Text>If this option is enabled, the map will be divided into two parts separated by meridional ocean rifts.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_OCEAN_RIFTS_VP">
+			<Text>Ocean Rifts</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_PLATES_HELP_VP">
+			<Text>Affects the number of tectonic plates that will be used in map generation. More plates will result in more intricate structures.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_PLATES_VP">
+			<Text>Number of Plates</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_PLATE_MOTION_HELP_VP">
+			<Text>Affects the speed at which plates move. Faster speed will result in higher and more frequent mountain ranges and in deeper ocean rifts.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_PLATE_MOTION_VP">
+			<Text>Plate Motion</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_RAMMING_SPEED_VP">
+			<Text>Ramming Speed!</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_RECTANGULAR_VP">
+			<Text>Rectangular (Standard)</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_RECTILINEAR_VP">
+			<Text>Rectilinear</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_SHALLOW_VP">
+			<Text>Shallow</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_SIZE_100_VP">
+			<Text>Normal - 100%</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_SIZE_105_VP">
+			<Text>Plus - 105%</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_SIZE_110_VP">
+			<Text>Extra - 110%</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_SIZE_115_VP">
+			<Text>Super - 115%</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_SIZE_120_VP">
+			<Text>Gigantic - 120%</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_SIZE_80_VP">
+			<Text>Compressed - 80%</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_SIZE_85_VP">
+			<Text>Squeezed - 85%</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_SIZE_90_VP">
+			<Text>Reduced - 90%</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_SIZE_95_VP">
+			<Text>Smaller - 95%</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_SIZE_MODIFIER_HELP_VP">
+			<Text>Alters the map size. This also affects the total amount of land.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_SIZE_MODIFIER_VP">
+			<Text>Size Modifier</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_SLOW_VP">
+			<Text>Slow</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_SQUARED_VP">
+			<Text>Squared</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_SQUARISH_VP">
+			<Text>Squarish</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_START_PLACEMENT_HELP_VP">
+			<Text>Choose the regional division method that affects the start placement for major civilizations.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_START_PLACEMENT_VP">
+			<Text>Start Placement</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_WIDE_RECTANGULAR_VP">
+			<Text>Wide Rectangular</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OPTION_WIDE_VP">
+			<Text>Wide</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OVERRIDE_ASSIGN_STARTING_PLOTS">
+			<Text>Override AssignStartingPlots</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_OVERRIDE_ASSIGN_STARTING_PLOTS_DESCRIPTION">
+			<Text>Extra map-specific optimizations when turned on. Turn off for standard VP performance.</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_PACIFIC_AND_ATLANTIC">
+			<Text>Pacific and Atlantic</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_PLAYERS_START_IN">
+			<Text>Players Start In</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_RANDOM">
+			<Text>Random</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_RIFT_WIDTH">
+			<Text>Rift Width</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_RIFT_WIDTH_DESCRIPTION">
+			<Text>Impassable ocean width</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_SMALL">
+			<Text>Small</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_SPARSE">
+			<Text>Sparse</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_STARTING_RESOURCES">
+			<Text>Starting Resources</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_STARTING_RESOURCES_DESCRIPTION">
+			<Text>Adds strategics and/or extra resources to starting position</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_STRATEGIC_DEPOSIT_SIZE">
+			<Text>Strategic Deposit Size</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_STRATEGIC_DEPOSIT_SIZE_DESCRIPTION">
+			<Text>Controls the size of each strategic resource deposit</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_STRATEGIC_RESOURCE_DENSITY">
+			<Text>Strategic Resource Density</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_STRATEGIC_RESOURCE_DENSITY_DESCRIPTION">
+			<Text>Controls the amount of strategic resource deposits appearing on the map</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_STRINGY">
+			<Text>Stringy</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_TERRA_LARGEST_CONTINENT">
+			<Text>Terra - Largest Continent</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_WIDE">
+			<Text>Wide</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MAP_YES">
+			<Text>Yes</Text>
+		</Replace>
+	</Language_en_US>
+</GameData>

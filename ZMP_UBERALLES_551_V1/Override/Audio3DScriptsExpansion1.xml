@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<Script3DFile>
+  <Script3DSounds>
+    <Script3DSound>
+      <ScriptID>AS3D_RESOURCE_PIG_OINK_SQUEAL</ScriptID>
+      <SoundID>SND_RESOURCE_PIG_OINK_SQUEAL</SoundID>
+      <SoundType>GAME_SFX</SoundType>
+      <iPercentChanceOfPlaying>30</iPercentChanceOfPlaying>
+      <iMaxVolume>65</iMaxVolume>
+      <iMinVolume>40</iMinVolume>
+      <iPitchChangeDown>-1</iPitchChangeDown>
+      <iPitchChangeUp>1</iPitchChangeUp>
+      <fMinDistance>0.25</fMinDistance>
+    </Script3DSound>
+		<Script3DSound>
+			<ScriptID>AS3D_UNIT_YAMATO_CANNON</ScriptID>
+			<SoundID>SND_UNIT_MDRN_ARMR_CANNON</SoundID>
+			<SoundType>GAME_SFX</SoundType>
+			<iMaxVolume>110</iMaxVolume>
+			<iMinVolume>100</iMinVolume>
+			<iPitchChangeDown>-8</iPitchChangeDown>
+			<iPitchChangeUp>-4</iPitchChangeUp>
+		</Script3DSound>
+  </Script3DSounds>
+</Script3DFile>

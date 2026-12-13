@@ -1,3 +1,10 @@
-1) Desactiver overlay steam dans les propriété du jeu (dans bibliothèque steam)
-2) vérifier intégrité du jeu (dans bibliothèque steam)
-3) Supprimer cache dans Documents/.../Civilization5
+﻿AVANT DE LANCER LE JEU (jeu fermé)
+
+1) Désactiver l'overlay Steam (propriétés du jeu dans la bibliothèque Steam)
+2) Vérifier l'intégrité du jeu (bibliothèque Steam)
+   ATTENTION : à faire AVANT de copier lua51_Win32.dll, sinon Steam peut remettre l'ancienne.
+3) Installer les fichiers : suivre les images du dossier INSTALLATION_EN_IMAGES
+4) Vider le dossier cache :
+   Documents\My Games\Sid Meier's Civilization 5\cache
+   A refaire à chaque changement de modpack ou de version.
+5) Lancer le jeu en DirectX 11

@@ -1,0 +1,88 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<Mod id="6eab2123-f4cb-401a-a165-55833306c1af" version="17">
+  <Properties>
+    <Name>(j) Bare Necessities for VP</Name>
+    <Teaser>Vox Populi's Bare Necessities offer the bare necessites of Vox Populi. May download Referenced Mod for more options!</Teaser>
+    <Description>Vox Populi's Bare Necessities offer the bare necessites of Vox Populi.[NEWLINE]By default, Unique Policy Buildings, More Beliefs, and More Processes are unlocked.[NEWLINE]You must activate framedarchitecture's National Wonders Collection to unlock National Wonders.</Description>
+    <Authors>Techpriest Enginseer, Jarcast</Authors>
+    <SpecialThanks>Artisanix, thecrazyscotsman, framedarchitecture</SpecialThanks>
+    <HideSetupGame>0</HideSetupGame>
+    <AffectsSavedGames>1</AffectsSavedGames>
+    <MinCompatibleSaveVersion>0</MinCompatibleSaveVersion>
+    <SupportsSinglePlayer>1</SupportsSinglePlayer>
+    <SupportsMultiplayer>1</SupportsMultiplayer>
+    <SupportsHotSeat>1</SupportsHotSeat>
+    <SupportsMac>1</SupportsMac>
+    <ReloadAudioSystem>1</ReloadAudioSystem>
+    <ReloadLandmarkSystem>0</ReloadLandmarkSystem>
+    <ReloadStrategicViewSystem>0</ReloadStrategicViewSystem>
+    <ReloadUnitSystem>0</ReloadUnitSystem>
+  </Properties>
+  <Dependencies>
+    <Mod id="8411a7a8-dad3-4622-a18e-fcc18324c799" minversion="0" maxversion="999" title="(2) Vox Populi"/>
+  </Dependencies>
+  <References>
+    <Mod id="3e151552-1683-4881-b736-8ee89226f599" minversion="0" maxversion="999" title="More Wonders for VP"/>
+    <Mod id="87b2deae-83cb-9b88-9017-79e741d3739c" minversion="0" maxversion="999" title="Enlightenment Era (Vox Populi)"/>
+    <Mod id="12f72070-3f4d-425a-bef0-b6c14a3738ac" minversion="0" maxversion="999" title="framedarchitecture's National Wonders Collection"/>
+    <Mod id="d600c443-2f04-469a-9475-e857284d5992" minversion="0" maxversion="999" title="New Beliefs Mod"/>
+  </References>
+  <Blocks>
+    <Mod id="baec6cb7-36d9-425a-a72b-e8f7d7ad1b01" minversion="0" maxversion="999" title="Artisanix's Neolithic Wonders"/>
+  </Blocks>
+  <Files>
+    <File md5="D21019434D2EFF6F318C78FF7012F647" import="1">ArtAudio/Barnenez.mp3</File>
+    <File md5="DEE9B07F4208F58193BE03A5892D4DAA" import="1">ArtAudio/FaithTourismAtlas128.dds</File>
+    <File md5="19BBCD3257B0639DC5DCEAEAA26F35D2" import="1">ArtAudio/FaithTourismAtlas256.dds</File>
+    <File md5="539D721FAE51D07ED9E2492E71E65D82" import="1">ArtAudio/FaithTourismAtlas32.dds</File>
+    <File md5="57465619836CBC172E70DD94EE7A1C12" import="1">ArtAudio/FaithTourismAtlas45.dds</File>
+    <File md5="86A7B911C18478C6DE839855AD155FA6" import="1">ArtAudio/FaithTourismAtlas64.dds</File>
+    <File md5="87658EE32699D6F2B973F8790BD91E82" import="1">ArtAudio/FaithTourismAtlas80.dds</File>
+    <File md5="6A08EA8F44784CA9E8C1B33EC0F2CFD2" import="1">ArtAudio/Newgrange.mp3</File>
+    <File md5="9BA496C89574084212F7FF5294F8EF32" import="1">ArtAudio/Policy_IconAtlas128.dds</File>
+    <File md5="55BB929A887CEE589D5138A2D04F8EAC" import="1">ArtAudio/Policy_IconAtlas256.dds</File>
+    <File md5="E26334D4C73F7D00EA094C00C812289D" import="1">ArtAudio/Policy_IconAtlas45.dds</File>
+    <File md5="4470DB1DC7EE2420B3CD0343FBF3E5CF" import="1">ArtAudio/Policy_IconAtlas64.dds</File>
+    <File md5="8B8E4426357E8D26431E85886C1507F8" import="1">ArtAudio/Policy_IconAtlas80.dds</File>
+    <File md5="6A374A22E62D1BEE61A0214EABAE9D7D" import="1">ArtAudio/Neolithic/Barnenez_splash.dds</File>
+    <File md5="0693AFC988101E8A21E5CB3FDBE78C20" import="1">ArtAudio/Neolithic/NW_Icons_128.dds</File>
+    <File md5="3E11244A5C674D10C98F9A5E9725CBCE" import="1">ArtAudio/Neolithic/NW_Icons_045.dds</File>
+    <File md5="4BE7440FE6D7372904B90507EB8ED615" import="1">ArtAudio/Neolithic/NW_Icons_064.dds</File>
+    <File md5="F1CE4BE1B09D17552F5F3BB1B97C9F31" import="1">ArtAudio/Neolithic/NW_Icons_080.dds</File>
+    <File md5="65CDE1A7BD6C222D806AB5A03E2886CD" import="0">ArtAudio/Neolithic/NW_Icons.xml</File>
+    <File md5="586BD370AE9385D62D2F7B56B0CE571E" import="1">ArtAudio/Neolithic/NW_Icons_256.dds</File>
+    <File md5="9529F28F85057B64B175E9302A20B1B2" import="1">ArtAudio/Neolithic/Newgrange_splash.dds</File>
+    <File md5="BA18D6E7727D9B71C08EB24C8F044D0C" import="1">ArtAudio/Neolithic/CATALHOYUK.dds</File>
+    <File md5="FB7443F2B5DC8A5165542523B7C6EA5C" import="1">ArtAudio/Neolithic/LIANGZHU.dds</File>
+    <File md5="28F7848D5841D20BBB1D0E515957C7F2" import="1">ArtAudio/GompaAtlas_128.dds</File>
+    <File md5="BF9816E8A57259BEBFBD8EA2425DDF4E" import="1">ArtAudio/GompaAtlas_256.dds</File>
+    <File md5="03E18EB082BF54160E4167307C69E4AA" import="1">ArtAudio/GompaAtlas_45.dds</File>
+    <File md5="54E7B45685BFC1E72D3FA10C6814503A" import="1">ArtAudio/GompaAtlas_64.dds</File>
+    <File md5="962CDE1512BC3F7A600362F082EF3A0D" import="1">ArtAudio/GompaAtlas_80.dds</File>
+    <File md5="0AB2AB1CE35D6BC8E8F318BE23F667F6" import="0">MoreText.sql</File>
+    <File md5="B167F4578C57EE135EC2F4E3B9EE095B" import="0">National.sql</File>
+    <File md5="E35EB80D5B74344088A107694173B0CC" import="0">NeolithicSQL.sql</File>
+    <File md5="7E75C4859CBBF31DDE8CA3A9096DEC81" import="0">Policy.sql</File>
+    <File md5="A0B246038B36F4CE1B319389398DF50A" import="0">Processes.sql</File>
+    <File md5="492D520E8884BCB316764DBA4AA82367" import="0">SeemsGood.sql</File>
+    <File md5="1CDF9A71FACBE96DB59EB5B5B8604531" import="0">JAR_BareFunctions.lua</File>
+  </Files>
+  <Actions>
+    <OnModActivated>
+      <UpdateDatabase>MoreText.sql</UpdateDatabase>
+      <UpdateDatabase>Processes.sql</UpdateDatabase>
+      <UpdateDatabase>Policy.sql</UpdateDatabase>
+      <UpdateDatabase>SeemsGood.sql</UpdateDatabase>
+      <UpdateDatabase>National.sql</UpdateDatabase>
+      <UpdateDatabase>ArtAudio/Neolithic/NW_Icons.xml</UpdateDatabase>
+      <UpdateDatabase>NeolithicSQL.sql</UpdateDatabase>
+    </OnModActivated>
+  </Actions>
+  <EntryPoints>
+    <EntryPoint type="InGameUIAddin" file="JAR_BareFunctions.lua">
+      <Name>Added functions</Name>
+      <Description>
+      </Description>
+    </EntryPoint>
+  </EntryPoints>
+</Mod>

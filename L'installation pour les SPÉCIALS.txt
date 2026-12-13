@@ -1,11 +1,45 @@
-POUR VP
+﻿INSTALLATION - Vox Populi 5.5.1 - ZMP_UBERALLES_551_V1
+LE PLUS SIMPLE : suivre les 6 images du dossier INSTALLATION_EN_IMAGES, dans l'ordre.
 
-MP_UBERALLES_XXX + UI_bc1 + VPUI :
-D:\Programmes\SteamApplication\steamapps\common\Sid Meier's Civilization V\Assets\DLC
+Tous les joueurs doivent avoir EXACTEMENT les mêmes fichiers (sauf GraphicsSettingsDX11.ini).
+JEU  = ...\SteamApps\common\Sid Meier's Civilization V
+DOCS = ...\Documents\My Games\Sid Meier's Civilization 5
 
 
+1) SUPPRIMER les anciens dossiers dans JEU\Assets\DLC (ne pas copier par-dessus)
+   - ZMP_UBERALLES_514_V3 (et tout autre ZMP_UBERALLES_xxx)
+   - VP_MODPACK
+   - UI_bc1
+   - VPUI
+   Il ne doit rester qu'UN SEUL modpack.
 
-POUR LES MAPS
+2) COPIER dans JEU\Assets\DLC
+   - ZMP_UBERALLES_551_V1
+   - UI_bc1
+   - VPUI
 
-Continental_Drift_text_en_us.xml          : ...\Documents\My Games\Sid Meier's Civilization 5\Text
-Continental_Drift.lua + Communitu_79a.lua : ...\SteamApplication\steamapps\common\Sid Meier's Civilization V\Assets\Maps
+3) COPIER dans JEU (à côté de CivilizationV_DX11.exe)
+   - lua51_Win32.dll   (garder une copie de l'ancienne)
+
+4) COPIER dans JEU\Assets\Maps
+   - ZMP_Continental_Drift_VP551.lua
+   - Communitu_79a.lua
+
+5) COPIER dans DOCS\Text
+   - les 2 fichiers du dossier Text
+   (supprimer l'ancien Continental_Drift_text_en_us.xml s'il y est)
+
+6) GRAPHISMES : COPIER dans DOCS
+   - GraphicsSettingsDX11.ini   (garder une copie de l'ancien)
+   Ce fichier évite "Font error" et les carrés noirs. La ligne essentielle est :
+       Terrain64Chunks = 16
+   Le fichier est réglé en fenêtré 1440 x 900. Remettre ensuite SA résolution, dans le jeu
+   ou en bas du fichier : FullScreen, WindowResX, WindowResY.
+   Ne pas supprimer ce fichier : le jeu le recréerait avec Terrain64Chunks = 4096.
+   Les options vidéo se changent au menu principal, pas en partie.
+   Si le PC rame, baisser les options dans le jeu, mais garder Terrain64Chunks = 16.
+   Les réglages graphiques peuvent être différents entre joueurs.
+   A NE PAS METTRE SUR HIGH : Terrain Detail Level et Fog of War Quality.
+   Tous les réglages conseillés : image 6_MEILLEUR_RENDU.png
+
+7) VIDER DOCS\cache puis lancer en DirectX 11.

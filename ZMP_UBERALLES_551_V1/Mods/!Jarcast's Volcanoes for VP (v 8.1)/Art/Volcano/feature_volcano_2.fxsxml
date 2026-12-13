@@ -1,0 +1,7 @@
+<Asset>
+  <Mesh file="volcano_2.gr2" source="Max" />
+  <BoneUsage>
+    <Bone name="FX_Volcano" />
+  </BoneUsage>
+  <DecisionTree file="StaticLandmarkDecisionTree.ddtxml" source="Tool" />
+</Asset>

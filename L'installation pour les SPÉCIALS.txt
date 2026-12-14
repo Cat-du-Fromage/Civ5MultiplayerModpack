@@ -1,6 +1,7 @@
 ﻿INSTALLATION - Vox Populi 5.5.1 - ZMP_UBERALLES_551_V1
 LE PLUS SIMPLE : extraire tout le zip, puis double-cliquer sur INSTALLER.exe (image 0).
 Il fait toutes les étapes ci-dessous. La suite sert seulement à installer À LA MAIN (images 1 à 5).
+POUR TOUT ENLEVER : fermer le jeu, relancer INSTALLER.exe et cliquer sur DÉSINSTALLER.
 
 Tous les joueurs doivent avoir EXACTEMENT les mêmes fichiers (sauf GraphicsSettingsDX11.ini).
 JEU  = ...\SteamApps\common\Sid Meier's Civilization V

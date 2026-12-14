@@ -165,10 +165,12 @@ AND NOT EXISTS (SELECT 1 FROM Units WHERE Class = 'UNITCLASS_DEATHS_HEAD');
 UPDATE Units SET BaseLandAirDefense = (SELECT BaseLandAirDefense FROM Units WHERE Type = 'UNIT_RIFLEMAN')
 WHERE Type = 'UNIT_JFD_LANDWEHR';
 
--- Staatseisenbahn: same Coal cost and Factory bonus as the VP 5.5.1 Coaling Station it replaces.
-INSERT INTO Building_ResourceQuantityRequirements (BuildingType, ResourceType, Cost)
-SELECT 'BUILDING_STAATSEISENBAHN', ResourceType, Cost
-FROM Building_ResourceQuantityRequirements WHERE BuildingType = 'BUILDING_COALING_STATION';
+-- Staatseisenbahn: same Factory bonus as the VP 5.5.1 Coaling Station it replaces. No Coal needed, on purpose.
 INSERT INTO Building_BuildingClassYieldChanges (BuildingType, BuildingClassType, YieldType, YieldChange)
 SELECT 'BUILDING_STAATSEISENBAHN', BuildingClassType, YieldType, YieldChange
 FROM Building_BuildingClassYieldChanges WHERE BuildingType = 'BUILDING_COALING_STATION';
+
+-- "Army with a State": VP 5.5.1 removed the population-based Military Supply of Walls, Castle, Arsenal and Military Base (4 x 5%).
+-- Prussia gets it back: 10% from the Unique Ability, 10% in Cities with a Kriegsschule.
+UPDATE Traits SET ExtraSupplyPerPopulation = 10 WHERE Type = 'TRAIT_JFD_PRUSSIA';
+UPDATE Buildings SET CitySupplyModifier = 10 WHERE Type = 'BUILDING_PRUSSIAN_KRIEGSSCHULE';

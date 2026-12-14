@@ -162781,11 +162781,6 @@
 			<ResourceType>RESOURCE_COAL</ResourceType>
 			<Cost>1</Cost>
 		</Row>
-		<Row>
-			<BuildingType>BUILDING_STAATSEISENBAHN</BuildingType>
-			<ResourceType>RESOURCE_COAL</ResourceType>
-			<Cost>1</Cost>
-		</Row>
 	</Building_ResourceQuantityRequirements>
 
 	<Table name="Building_ResourceYieldChanges">
@@ -304053,7 +304048,7 @@
 			<WLTKDTurns>0</WLTKDTurns>
 			<EventTourism>0</EventTourism>
 			<AlwaysHeal>0</AlwaysHeal>
-			<CitySupplyModifier>0</CitySupplyModifier>
+			<CitySupplyModifier>10</CitySupplyModifier>
 			<CitySupplyModifierGlobal>0</CitySupplyModifierGlobal>
 			<CitySupplyFlat>1</CitySupplyFlat>
 			<CitySupplyFlatGlobal>0</CitySupplyFlatGlobal>
@@ -633303,7 +633298,7 @@
 			<GGFromBarbarians>0</GGFromBarbarians>
 			<ExtraSupply>0</ExtraSupply>
 			<ExtraSupplyPerCity>0</ExtraSupplyPerCity>
-			<ExtraSupplyPerPopulation>0</ExtraSupplyPerPopulation>
+			<ExtraSupplyPerPopulation>10</ExtraSupplyPerPopulation>
 			<CityAutomatonWorkersChange>0</CityAutomatonWorkersChange>
 			<CityWorkingChange>0</CityWorkingChange>
 			<AnyBelief>0</AnyBelief>

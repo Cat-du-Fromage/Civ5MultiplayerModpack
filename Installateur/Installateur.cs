@@ -29,6 +29,7 @@ public static class Moteur
     const string EXE = "CivilizationV_DX11.exe";
     const string INI = "GraphicsSettingsDX11.ini";
     const string DLL = "lua51_Win32.dll";
+    const string DLL_JEU = "a6ee8cad4856c404c5e5a808968f50d8"; // lua51_Win32.dll fourni par Steam
     const string SAUVE = "_ancien"; // court expres : le chemin ne doit pas depasser celui de Assets\DLC
     static readonly Encoding Latin = Encoding.GetEncoding(28591);
 
@@ -319,18 +320,87 @@ public static class Moteur
         InstallerIni(src, docs, conseilles, log);
         pct(97);
 
-        string cache = Path.Combine(docs, "cache");
-        if (Directory.Exists(cache))
-        {
-            foreach (string d in Directory.GetDirectories(cache)) Supprimer(d);
-            foreach (string f in Directory.GetFiles(cache)) { File.SetAttributes(f, FileAttributes.Normal); File.Delete(f); }
-        }
-        log("OK  Cache vidé");
+        ViderCache(docs, log);
         if (deplaces.Count > 0) log("Ancien modpack supprimé : " + string.Join(", ", deplaces));
         try { Supprimer(racine); }
         catch (Exception) { log("À supprimer à la main : " + racine); }
         pct(100);
         log("TERMINÉ : " + l.Count + " fichiers installés et contrôlés.");
+    }
+
+    static void ViderCache(string docs, Action<string> log)
+    {
+        string cache = Path.Combine(docs, "cache");
+        if (Directory.Exists(cache))
+        {
+            foreach (string d in Directory.GetDirectories(cache)) Supprimer(d);
+            foreach (string f in Directory.GetFiles(cache)) Effacer(f);
+        }
+        log("OK  Cache vidé");
+    }
+
+    // ---------- Desinstallation ----------
+    static void Effacer(string f) { File.SetAttributes(f, FileAttributes.Normal); File.Delete(f); }
+
+    static bool EstDll(Fichier f) { return f.Chemin.Equals(DLL, StringComparison.OrdinalIgnoreCase); }
+
+    // Dossiers de ce modpack (toutes versions). Les modpacks d'autres auteurs ne sont pas touches.
+    public static List<string> DossiersADesinstaller(string jeu, List<Fichier> l)
+    {
+        List<string> neufs = DossiersDlc(l);
+        return Directory.GetDirectories(Path.Combine(jeu, @"Assets\DLC")).Select(d => Path.GetFileName(d))
+            .Where(n => n.StartsWith("ZMP_UBERALLES", StringComparison.OrdinalIgnoreCase) || neufs.Contains(n, StringComparer.OrdinalIgnoreCase)).ToList();
+    }
+
+    // Fichiers isoles (cartes et textes) poses par l'installateur.
+    public static List<string> FichiersADesinstaller(string jeu, string docs, List<Fichier> l)
+    {
+        return l.Where(x => !EstDlc(x.Chemin) && !EstDll(x) && !x.Chemin.Equals(INI, StringComparison.OrdinalIgnoreCase))
+            .Select(x => Destination(x, jeu, docs)).Where(x => File.Exists(x)).ToList();
+    }
+
+    public static bool EstInstalle(string jeu, string docs, List<Fichier> l)
+    {
+        return DossiersADesinstaller(jeu, l).Count > 0 || FichiersADesinstaller(jeu, docs, l).Count > 0
+            || File.Exists(Path.Combine(jeu, DLL + ".original")) || l.Where(EstDll).Any(x => Pareil(Path.Combine(jeu, DLL), x));
+    }
+
+    public static void Desinstaller(string src, string jeu, string docs, Action<string> log, Action<int> pct)
+    {
+        if (!EstJeu(jeu)) throw new Erreur("Ce dossier n'est pas celui de Civilization V :\n" + jeu);
+        if (JeuOuvert()) throw new Erreur("Civilization V est ouvert. Ferme le jeu, puis recommence.");
+        List<Fichier> l = LireListe(src);
+        List<string> dossiers = DossiersADesinstaller(jeu, l);
+        int fait = 0;
+        foreach (string n in dossiers)
+        {
+            log("Suppression de " + n + "…");
+            Supprimer(Path.Combine(jeu, @"Assets\DLC", n));
+            log("OK  Supprimé : Assets\\DLC\\" + n);
+            pct(80 * ++fait / dossiers.Count);
+        }
+        foreach (string f in FichiersADesinstaller(jeu, docs, l)) { Effacer(f); log("OK  Supprimé : " + Path.GetFileName(f)); }
+        pct(85);
+
+        // Remet le lua51_Win32.dll d'origine, sauf si Steam l'a deja remis.
+        string dll = Path.Combine(jeu, DLL), orig = dll + ".original";
+        bool notre = l.Where(EstDll).Any(x => Pareil(dll, x));
+        if (File.Exists(orig))
+        {
+            if (notre || !File.Exists(dll)) { Copier(orig, dll); log("OK  " + DLL + " d'origine remis"); }
+            Effacer(orig);
+        }
+        if (!File.Exists(dll) || Md5(dll) != DLL_JEU)
+            log("À FAIRE : " + DLL + " n'est pas celui du jeu d'origine. Dans Steam : clic droit sur Civilization V, Propriétés, Fichiers installés, « Vérifier l'intégrité ».");
+
+        string ini = Path.Combine(docs, INI), avant = ini + ".avant_installation";
+        if (File.Exists(avant)) { Copier(avant, ini); Effacer(avant); log("OK  Tes anciens réglages graphiques sont remis"); }
+        else log("Réglages graphiques laissés comme ils sont");
+        pct(90);
+        ViderCache(docs, log);
+        Supprimer(Path.Combine(jeu, SAUVE));
+        pct(100);
+        log("TERMINÉ : le modpack est désinstallé. Tes sauvegardes sont gardées.");
     }
 }
 
@@ -339,7 +409,7 @@ public class Fenetre : Form
     readonly string src;
     readonly TextBox jeu = new TextBox(), docs = new TextBox(), journal = new TextBox();
     readonly CheckBox graph = new CheckBox();
-    readonly Button go = new Button(), b1 = new Button(), b2 = new Button();
+    readonly Button go = new Button(), b1 = new Button(), b2 = new Button(), non = new Button();
     readonly ProgressBar barre = new ProgressBar();
     bool occupe;
 
@@ -356,12 +426,14 @@ public class Fenetre : Form
         Ligne("Dossier du jeu", 80, jeu, b1, j); Ligne("Dossier Documents du jeu", 146, docs, b2, d);
         graph.Text = "Installer les réglages graphiques conseillés (ta résolution est gardée)"; graph.Checked = conseilles; graph.SetBounds(20, 212, 720, 26); Controls.Add(graph);
         go.Text = "INSTALLER"; go.Font = new Font("Segoe UI", 15, FontStyle.Bold); go.BackColor = Color.FromArgb(23, 105, 210); go.ForeColor = Color.White; go.FlatStyle = FlatStyle.Flat;
-        go.SetBounds(20, 250, 720, 54); go.Click += delegate { Lancer(true); }; Controls.Add(go);
+        go.SetBounds(20, 250, 530, 54); go.Click += delegate { Lancer(true); }; Controls.Add(go);
+        non.Text = "DÉSINSTALLER"; non.Font = new Font("Segoe UI", 11, FontStyle.Bold); non.BackColor = Color.White; non.ForeColor = Color.FromArgb(176, 42, 48); non.FlatStyle = FlatStyle.Flat;
+        non.SetBounds(560, 250, 180, 54); non.Click += delegate { Retirer(true); }; Controls.Add(non);
         barre.SetBounds(20, 314, 720, 20); Controls.Add(barre);
         journal.Multiline = true; journal.ReadOnly = true; journal.ScrollBars = ScrollBars.Vertical; journal.BackColor = Color.FromArgb(243, 245, 248); journal.TabStop = false;
         journal.SetBounds(20, 344, 720, 198); Controls.Add(journal);
         Ecrire(Moteur.EstJeu(j) ? "Civilization V trouvé. Ferme le jeu, puis clique sur INSTALLER." : "Civilization V n'a pas été trouvé tout seul : clique sur « Parcourir » et choisis le dossier qui contient CivilizationV_DX11.exe.");
-        FormClosing += delegate(object o, FormClosingEventArgs e) { if (occupe) { e.Cancel = true; MessageBox.Show(this, "Attends la fin de l'installation.", Text); } };
+        FormClosing += delegate(object o, FormClosingEventArgs e) { if (occupe) { e.Cancel = true; MessageBox.Show(this, "Attends la fin.", Text); } };
     }
 
     void Ligne(string nom, int y, TextBox t, Button b, string v)
@@ -393,32 +465,65 @@ public class Fenetre : Form
             if (demander && a.Count > 0 && MessageBox.Show(this, "Ces anciens dossiers de mods vont être SUPPRIMÉS et remplacés :\n\n   " + string.Join("\n   ", a) + "\n\nTes sauvegardes ne sont pas touchées. Continuer ?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes) return;
             if (!Moteur.PeutEcrire(j))
             {
-                if (Programme.Admin()) { Alerte("Impossible d'écrire dans le dossier du jeu :\n" + j); return; }
-                try
-                {
-                    Process.Start(new ProcessStartInfo(Application.ExecutablePath, "\"/jeu=" + j.TrimEnd('\\') + "\" \"/docs=" + d.TrimEnd('\\') + "\" /go" + (g ? "" : " /sansgraph")) { Verb = "runas", UseShellExecute = true });
-                    Close();
-                }
-                catch (System.ComponentModel.Win32Exception) { Alerte("Windows doit autoriser l'installation dans le dossier du jeu. Recommence et clique sur « Oui »."); }
+                Elever(j, d, "/go" + (g ? "" : " /sansgraph"));
                 return;
             }
         }
         catch (Exception e) { Alerte(e.Message); return; }
-        occupe = true; go.Enabled = b1.Enabled = b2.Enabled = graph.Enabled = false; go.Text = "Installation en cours…"; journal.Clear();
+        Travail(go, "Installation en cours…", () => Moteur.Installer(src, j, d, g, Ecrire, Avancer), "INSTALLÉ",
+            "Installation terminée.\n\nLance le jeu en DirectX 11.\n\nSi tu fais une « vérification des fichiers du jeu » dans Steam, relance ensuite INSTALLER.exe.");
+    }
+
+    public void Retirer(bool demander)
+    {
+        string j = jeu.Text, d = docs.Text;
+        try
+        {
+            if (!Moteur.EstJeu(j)) { Alerte("Choisis d'abord le dossier du jeu : celui qui contient CivilizationV_DX11.exe."); return; }
+            if (d == "") { Alerte("Choisis d'abord le dossier Documents du jeu."); return; }
+            if (Moteur.JeuOuvert()) { Alerte("Civilization V est ouvert. Ferme le jeu, puis recommence."); return; }
+            List<Fichier> l = Moteur.LireListe(src);
+            if (!Moteur.EstInstalle(j, d, l)) { MessageBox.Show(this, "Le modpack n'est pas installé : il n'y a rien à supprimer.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information); return; }
+            List<string> a = Moteur.DossiersADesinstaller(j, l).Concat(Moteur.FichiersADesinstaller(j, d, l).Select(x => Path.GetFileName(x))).ToList();
+            if (demander && MessageBox.Show(this, "Ces dossiers et fichiers vont être SUPPRIMÉS :\n\n   " + string.Join("\n   ", a) + "\n\nLes fichiers d'origine du jeu sont remis et le cache est vidé. Tes sauvegardes ne sont pas touchées. Continuer ?", Text, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+            if (!Moteur.PeutEcrire(j)) { Elever(j, d, "/desinstaller /go"); return; }
+        }
+        catch (Exception e) { Alerte(e.Message); return; }
+        Travail(non, "En cours…", () => Moteur.Desinstaller(src, j, d, Ecrire, Avancer), "DÉSINSTALLÉ",
+            "Le modpack est désinstallé.\n\nTes sauvegardes sont gardées.\n\nSi la fenêtre affiche une ligne « À FAIRE », suis-la avant de jouer.");
+    }
+
+    void Elever(string j, string d, string options)
+    {
+        if (Programme.Admin()) { Alerte("Impossible d'écrire dans le dossier du jeu :\n" + j); return; }
+        try
+        {
+            Process.Start(new ProcessStartInfo(Application.ExecutablePath, "\"/jeu=" + j.TrimEnd('\\') + "\" \"/docs=" + d.TrimEnd('\\') + "\" " + options) { Verb = "runas", UseShellExecute = true });
+            Close();
+        }
+        catch (System.ComponentModel.Win32Exception) { Alerte("Windows doit autoriser la modification du dossier du jeu. Recommence et clique sur « Oui »."); }
+    }
+
+    void Activer(bool v) { occupe = !v; go.Enabled = non.Enabled = b1.Enabled = b2.Enabled = graph.Enabled = v; }
+
+    void Travail(Button b, string pendant, Action action, string fini, string message)
+    {
+        Activer(false); go.Text = "INSTALLER"; non.Text = "DÉSINSTALLER"; go.BackColor = Color.FromArgb(23, 105, 210);
+        b.Text = pendant; journal.Clear();
         new Thread(() =>
         {
             string err = null;
-            try { Moteur.Installer(src, j, d, g, Ecrire, Avancer); }
+            try { action(); }
             catch (Exception e) { err = e.Message; }
             BeginInvoke((Action)(() =>
             {
-                occupe = false; go.Enabled = b1.Enabled = b2.Enabled = graph.Enabled = true;
+                Activer(true);
                 if (err == null)
                 {
-                    go.Text = "INSTALLÉ"; go.BackColor = Color.FromArgb(22, 131, 59);
-                    MessageBox.Show(this, "Installation terminée.\n\nLance le jeu en DirectX 11.\n\nSi tu fais une « vérification des fichiers du jeu » dans Steam, relance ensuite INSTALLER.exe.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    b.Text = fini; if (b == go) go.BackColor = Color.FromArgb(22, 131, 59);
+                    MessageBox.Show(this, message, Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
-                else { go.Text = "RÉESSAYER"; Ecrire("ÉCHEC : " + err.Replace("\n", "\r\n")); Alerte(err); }
+                else { b.Text = "RÉESSAYER"; Ecrire("ÉCHEC : " + err.Replace("\n", "\r\n")); Alerte(err); }
             }));
         }) { IsBackground = false }.Start();
     }
@@ -432,7 +537,7 @@ public static class Programme
     public static int Main(string[] args)
     {
         string src = AppDomain.CurrentDomain.BaseDirectory.TrimEnd('\\'), jeu = null, docs = null, journal = null;
-        bool go = false, graph = true, liste = false;
+        bool go = false, graph = true, liste = false, retirer = false;
         foreach (string a in args)
         {
             if (a.StartsWith("/jeu=")) jeu = a.Substring(5);
@@ -440,6 +545,7 @@ public static class Programme
             else if (a.StartsWith("/journal=")) journal = a.Substring(9); // installation sans fenetre, pour les tests
             else if (a == "/go") go = true;
             else if (a == "/sansgraph") graph = false;
+            else if (a == "/desinstaller") retirer = true;
             else if (a == "/liste") liste = true;
         }
         if (liste)
@@ -454,13 +560,18 @@ public static class Programme
             {
                 w.WriteLine("JEU  " + jeu); w.WriteLine("DOCS " + docs);
                 if (!go) return 0;
-                try { Moteur.Installer(src, jeu, docs, graph, w.WriteLine, delegate { }); return 0; }
+                try
+                {
+                    if (retirer) Moteur.Desinstaller(src, jeu, docs, w.WriteLine, delegate { });
+                    else Moteur.Installer(src, jeu, docs, graph, w.WriteLine, delegate { });
+                    return 0;
+                }
                 catch (Exception e) { w.WriteLine("ECHEC " + e.Message); return 1; }
             }
         }
         Application.EnableVisualStyles(); Application.SetCompatibleTextRenderingDefault(false);
         Fenetre f = new Fenetre(src, jeu, docs, graph);
-        if (go) f.Shown += delegate { f.Lancer(false); };
+        if (go) f.Shown += delegate { if (retirer) f.Retirer(false); else f.Lancer(false); };
         Application.Run(f);
         return 0;
     }

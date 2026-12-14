@@ -97,10 +97,10 @@
     <File md5="8EE566931DEE0A380FC5976D6EC5B6C4" import="0">Core/Prussia_GameDefines.sql</File>
     <File md5="3B9E083D9A6E0ABCA2B2C4723C5E5B63" import="0">Core/Prussia_GameDefines_Diplomacy.sql</File>
     <File md5="320BA06DD934D668ECB2C14417580A69" import="0">Core/Prussia_GameDefines_ModSupport.sql</File>
-    <File md5="5BB7A3DC8C79207C08F7308E4E195F01" import="0">Core/Prussia_GameText.xml</File>
+    <File md5="1A63C790C1749865CA6C14C7C9C14E4A" import="0">Core/Prussia_GameText.xml</File>
     <File md5="29DB537AF43F2E38F63C48F0649E8ADE" import="0">Core/Prussia_GameText_Diplomacy.xml</File>
     <File md5="B32C5D202921BF9D4B8F30F4CE327E49" import="0">Lua/JFD_Prussia_Functions.lua</File>
-  <File md5="AB42B6F97A5DA1FE47F73D9CDC894397" import="0">Core/Prussia_VP551_Fixes.sql</File></Files>
+  <File md5="9A79DE034F95BDA043784D0D1A45B75D" import="0">Core/Prussia_VP551_Fixes.sql</File></Files>
   <Actions>
     <OnModActivated>
       <UpdateDatabase>Core/Prussia_ArtDefines.sql</UpdateDatabase>

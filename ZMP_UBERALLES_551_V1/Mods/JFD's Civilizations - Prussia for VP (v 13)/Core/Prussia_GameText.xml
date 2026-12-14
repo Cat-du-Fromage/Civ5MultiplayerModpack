@@ -185,7 +185,7 @@
 			<Text>Army with a State</Text>
 		</Row>
 		<Row Tag="TXT_KEY_TRAIT_JFD_PRUSSIA">
-			<Text>All Specialists produce +1 [ICON_GREAT_GENERAL] Great General Point, increasing by +1 in Medieval, Industrial, and Atomic Eras. +5% [ICON_PRODUCTION] Production of Land Units in Cities for every locally worked Specialist. Melee and Gunpowder Units gain the [COLOR_POSITIVE_TEXT]{TXT_KEY_PROMOTION_PRUSSIAN_DISCIPLINE}[ENDCOLOR] Promotion.</Text>
+			<Text>All Specialists produce +1 [ICON_GREAT_GENERAL] Great General Point, increasing by +1 in Medieval, Industrial, and Atomic Eras. +5% [ICON_PRODUCTION] Production of Land Units in Cities for every locally worked Specialist. Melee and Gunpowder Units gain the [COLOR_POSITIVE_TEXT]{TXT_KEY_PROMOTION_PRUSSIAN_DISCIPLINE}[ENDCOLOR] Promotion. +10% [ICON_SILVER_FIST] Military Supply from Population.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_PROMOTION_JFD_PRUSSIAN_VETERAN_1">
 			<Text>Oberleutnant</Text>
@@ -245,7 +245,7 @@
 			<Text></Text>
 		</Row>
 		<Row Tag="TXT_KEY_BUILDING_PRUSSIAN_KRIEGSSCHULE_STRATEGY">
-			<Text>The Kriegsschule is the unique Military Academy replacement for Prussia. It makes Gun and Melee Units stronger in groups. Use it to produce a large and powerful army. The Scientist Specialist will help you produce more Science.</Text>
+			<Text>The Kriegsschule is the unique Military Academy replacement for Prussia. It makes Gun and Melee Units stronger in groups. Use it to produce a large and powerful army. It also raises the [ICON_SILVER_FIST] Military Supply from the City's Population. The Scientist Specialist will help you produce more Science.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CIV5_BUILDINGS_PRUSSIAN_KRIEGSSCHULE_TEXT">
 			<Text>A Kriegsschule was a general military school used for basic officer training and higher education in Germany starting in as early as the 17th century. The institutions were originally created to correct the perceived defective education of the aristocracy. [NEWLINE][NEWLINE]In 1765, Frederick the Great established the Académie des Nobles in Berlin, after experience in the Seven Years' War (1756-1763) exposed the weakness in Prussia's officer education. From then on, the Kriegsschule tradition remained, although with various reforms, all the way to the 20th century. It produced countless notable leaders, thus securing the reputation of the Prussian (and later German) military prowess.</Text>

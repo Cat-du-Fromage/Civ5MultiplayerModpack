@@ -9364,10 +9364,10 @@ e6a9c41bb271d4ad9c1172130b39dd1f|12381|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizat
 8ee566931dee0a380fc5976d6ec5b6c4|32222|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_GameDefines.sql
 3b9e083d9a6e0abca2b2c4723c5e5b63|21019|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_GameDefines_Diplomacy.sql
 320ba06dd934d668ecb2c14417580a69|5214|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_GameDefines_ModSupport.sql
-5bb7a3dc8c79207c08f7308e4e195f01|20649|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_GameText.xml
+1a63c790c1749865ca6c14c7c9c14e4a|20788|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_GameText.xml
 29db537af43f2e38f63c48f0649e8ade|23270|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_GameText_Diplomacy.xml
-ab42b6f97a5da1fe47f73d9cdc894397|8989|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_VP551_Fixes.sql
-c63aebb92ab751675f2a1f427efb4f00|9967|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\JFD's Civilizations - Prussia for VP (v 13).modinfo
+9a79de034f95bda043784d0d1a45b75d|9168|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Core\Prussia_VP551_Fixes.sql
+d86c83d5ba732861ec5bdbf7e2f4e9f7|9967|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\JFD's Civilizations - Prussia for VP (v 13).modinfo
 b32c5d202921bf9d4b8f30f4ce327e49|2681|ZMP_UBERALLES_551_V1\Mods\JFD's Civilizations - Prussia for VP (v 13)\Lua\JFD_Prussia_Functions.lua
 749271d6460cea39e39fd2a006cdb3f8|3248|ZMP_UBERALLES_551_V1\Mods\Marsh Lodge (v 2)\Marsh Lodge (v 2).modinfo
 e581aa500f5b00bad2fb9ab15042dfd3|16328|ZMP_UBERALLES_551_V1\Mods\Marsh Lodge (v 2)\MarshCamp\MarshCampAtlas045.dds
@@ -9872,7 +9872,7 @@ d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5UnitPromoti
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5UnitPromotions_Mongol.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5UnitPromotions_NewWonders.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5UnitPromotions_Polynesia.xml
-e32a344c17ff39a2b3ddc5f769ddb6d3|32286942|ZMP_UBERALLES_551_V1\Override\CIV5Units.xml
+ecf202596f99f92be4c13056877d52cc|32286806|ZMP_UBERALLES_551_V1\Override\CIV5Units.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Babylon.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_DLC_02.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Denmark.xml
@@ -9880,7 +9880,7 @@ d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Expan
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Expansion2.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Inherited_Expansion2.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Korea.xml
-be0473c1a407477d6f9fff7d323ab1e7|10017370|ZMP_UBERALLES_551_V1\Override\CIV5Units_Mongol.xml
+e7f21806dd7d7affbda5d95803b1831d|10017509|ZMP_UBERALLES_551_V1\Override\CIV5Units_Mongol.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Polynesia.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Victories.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5VoteSources.xml

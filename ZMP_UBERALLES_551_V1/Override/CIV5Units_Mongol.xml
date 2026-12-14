@@ -11598,7 +11598,7 @@
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PRUSSIAN_KRIEGSSCHULE_STRATEGY">
 			<Text>
-				The Kriegsschule is the unique Military Academy replacement for Prussia. It makes Gun and Melee Units stronger in groups. Use it to produce a large and powerful army. The Scientist Specialist will help you produce more Science.
+				The Kriegsschule is the unique Military Academy replacement for Prussia. It makes Gun and Melee Units stronger in groups. Use it to produce a large and powerful army. It also raises the [ICON_SILVER_FIST] Military Supply from the City's Population. The Scientist Specialist will help you produce more Science.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_PUBLIC_SCHOOL">
@@ -167458,7 +167458,7 @@ The ship has weather'd every rack; the prize we sought is won."
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_JFD_PRUSSIA">
 			<Text>
-				All Specialists produce +1 [ICON_GREAT_GENERAL] Great General Point, increasing by +1 in Medieval, Industrial, and Atomic Eras. +5% [ICON_PRODUCTION] Production of Land Units in Cities for every locally worked Specialist. Melee and Gunpowder Units gain the [COLOR_POSITIVE_TEXT]{TXT_KEY_PROMOTION_PRUSSIAN_DISCIPLINE}[ENDCOLOR] Promotion.
+				All Specialists produce +1 [ICON_GREAT_GENERAL] Great General Point, increasing by +1 in Medieval, Industrial, and Atomic Eras. +5% [ICON_PRODUCTION] Production of Land Units in Cities for every locally worked Specialist. Melee and Gunpowder Units gain the [COLOR_POSITIVE_TEXT]{TXT_KEY_PROMOTION_PRUSSIAN_DISCIPLINE}[ENDCOLOR] Promotion. +10% [ICON_SILVER_FIST] Military Supply from Population.
 			</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_TRAIT_JFD_PRUSSIA_SHORT">

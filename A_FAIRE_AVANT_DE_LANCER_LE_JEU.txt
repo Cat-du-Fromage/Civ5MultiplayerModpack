@@ -1,11 +1,39 @@
-﻿AVANT DE LANCER LE JEU (jeu fermé)
+﻿AVANT DE LANCER LE JEU (le jeu doit être fermé)
 
-1) Désactiver l'overlay Steam (propriétés du jeu dans la bibliothèque Steam)
-2) Vérifier l'intégrité du jeu (bibliothèque Steam)
-   ATTENTION : à faire AVANT de copier lua51_Win32.dll, sinon Steam peut remettre l'ancienne.
-3) Double-cliquer sur INSTALLER.exe : il trouve les dossiers, copie tout et vide le cache.
-   (image 0 du dossier INSTALLATION_EN_IMAGES)
-4) Seulement en cas d'installation à la main : vider le dossier cache
-   Documents\My Games\Sid Meier's Civilization 5\cache
-   A refaire à chaque changement de modpack ou de version.
-5) Lancer le jeu en DirectX 11
+1) Extraire le zip EN ENTIER (clic droit sur le zip, « Extraire tout »), dans un dossier court,
+   par exemple C:\Civ5. Ne jamais lancer INSTALLER.exe depuis l'intérieur du zip.
+
+2) Steam : désactiver l'overlay (clic droit sur le jeu, Propriétés, Général, décocher
+   « Activer l'overlay Steam en cours de jeu »).
+
+3) Facultatif : « Vérifier l'intégrité des fichiers du jeu » (Propriétés, Fichiers installés).
+   À faire AVANT d'installer le modpack. Utile seulement si le jeu bug ou a été modifié à la main.
+   Si vous la faites après, Steam remet l'ancien fichier lua51_Win32.dll : relancez alors INSTALLER.exe.
+
+4) Double-cliquer sur INSTALLER.exe, puis sur le bouton bleu INSTALLER (image 0 du dossier
+   Fichiers\INSTALLATION_EN_IMAGES). Il fait tout seul : suppression de l'ancien modpack, copie des
+   fichiers, cartes, textes, réglages graphiques et vidage du cache. Attendre « Installation terminée ».
+
+5) Lancer le jeu en DirectX 11.
+
+
+A SAVOIR
+
+- En multijoueur, tous les joueurs doivent installer EXACTEMENT la même version : chacun doit
+  réinstaller avec ce même zip.
+
+- Commencer une NOUVELLE partie avec cette version. La refonte de l'Autorité et la répartition des
+  ressources ne s'appliquent pas correctement à une partie déjà commencée.
+
+- A la création de la carte, régler l'option « Extra Resources » :
+     Few = 45 % des ressources supplémentaires
+     Reduced = 60 % (réglage par défaut)
+     Full = 100 %
+
+- Les chefs sont affichés en image fixe : l'installateur règle « Leader Scene Quality » sur
+  Minimum (fichier GraphicsSettingsDX11.ini). Si vous décochez « Installer les réglages graphiques
+  conseillés », vos réglages sont gardés et ce réglage n'est pas appliqué.
+
+- Pour tout enlever : jeu fermé, relancer INSTALLER.exe et cliquer sur DÉSINSTALLER.
+
+- Installation à la main : voir « L'installation pour les SPÉCIALS.txt ».

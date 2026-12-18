@@ -1,9 +1,13 @@
-﻿INSTALLATION - Vox Populi 5.5.1 - ZMP_UBERALLES_551_V1
+﻿INSTALLATION A LA MAIN - Vox Populi 5.5.1 - ZMP_UBERALLES_551_V1
 LE PLUS SIMPLE : extraire tout le zip, puis double-cliquer sur INSTALLER.exe (image 0).
-Il fait toutes les étapes ci-dessous. La suite sert seulement à installer À LA MAIN (images 1 à 5).
+Il fait toutes les étapes ci-dessous. La suite sert seulement à installer A LA MAIN (images 1 à 5).
 POUR TOUT ENLEVER : fermer le jeu, relancer INSTALLER.exe et cliquer sur DÉSINSTALLER.
 
 Tous les joueurs doivent avoir EXACTEMENT les mêmes fichiers (sauf GraphicsSettingsDX11.ini).
+Commencer ensuite une NOUVELLE partie (voir A_FAIRE_AVANT_DE_LANCER_LE_JEU.txt).
+
+Tous les fichiers à copier sont dans le dossier « Fichiers » du zip extrait.
+FICHIERS = le dossier « Fichiers » (à côté de INSTALLER.exe)
 JEU  = ...\SteamApps\common\Sid Meier's Civilization V
 DOCS = ...\Documents\My Games\Sid Meier's Civilization 5
 
@@ -16,25 +20,26 @@ DOCS = ...\Documents\My Games\Sid Meier's Civilization 5
    Il ne doit rester qu'UN SEUL modpack.
 
 2) COPIER dans JEU\Assets\DLC
-   - ZMP_UBERALLES_551_V1
-   - UI_bc1
-   - VPUI
+   - FICHIERS\ZMP_UBERALLES_551_V1
+   - FICHIERS\UI_bc1
+   - FICHIERS\VPUI
 
 3) COPIER dans JEU (à côté de CivilizationV_DX11.exe)
-   - lua51_Win32.dll   (garder une copie de l'ancienne)
+   - FICHIERS\lua51_Win32.dll   (garder une copie de l'ancienne)
 
 4) COPIER dans JEU\Assets\Maps
-   - ZMP_Continental_Drift_VP551.lua
-   - Communitu_79a.lua
+   - FICHIERS\ZMP_Continental_Drift_VP551.lua
+   - FICHIERS\Communitu_79a.lua
 
 5) COPIER dans DOCS\Text
-   - les 2 fichiers du dossier Text
+   - les 2 fichiers du dossier FICHIERS\Text
    (supprimer l'ancien Continental_Drift_text_en_us.xml s'il y est)
 
 6) GRAPHISMES : COPIER dans DOCS
-   - GraphicsSettingsDX11.ini   (garder une copie de l'ancien)
+   - FICHIERS\GraphicsSettingsDX11.ini   (garder une copie de l'ancien)
    Ce fichier évite "Font error" et les carrés noirs. La ligne essentielle est :
        Terrain64Chunks = 16
+   Il met aussi « Leader Scene Quality » sur Minimum (chefs en image fixe).
    Le fichier est réglé en fenêtré 1440 x 900. Remettre ensuite SA résolution, dans le jeu
    ou en bas du fichier : FullScreen, WindowResX, WindowResY.
    Ne pas supprimer ce fichier : le jeu le recréerait avec Terrain64Chunks = 4096.
@@ -44,4 +49,5 @@ DOCS = ...\Documents\My Games\Sid Meier's Civilization 5
    A NE PAS METTRE SUR HIGH : Terrain Detail Level et Fog of War Quality.
    Tous les réglages conseillés : image 6_MEILLEUR_RENDU.png
 
-7) VIDER DOCS\cache puis lancer en DirectX 11.
+7) VIDER DOCS\cache (tout son contenu), à refaire à chaque changement de version du modpack.
+   Puis lancer le jeu en DirectX 11.

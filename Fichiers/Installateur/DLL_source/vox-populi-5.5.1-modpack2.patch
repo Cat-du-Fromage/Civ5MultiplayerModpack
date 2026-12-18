@@ -1,0 +1,1538 @@
+diff --git a/CvGameCoreDLL_Expansion2/CvCity.cpp b/CvGameCoreDLL_Expansion2/CvCity.cpp
+index 8eb105e72..6a53f8f35 100644
+--- a/CvGameCoreDLL_Expansion2/CvCity.cpp
++++ b/CvGameCoreDLL_Expansion2/CvCity.cpp
+@@ -2733,6 +2733,18 @@ void CvCity::updateYield(bool bRecalcPlotYields)
+ 		BeliefTypes eSecondaryPantheon = GetCityReligions()->GetSecondaryReligionPantheonBelief();
+ 		const CvReligion* pReligion = (eMajority != NO_RELIGION) ? GC.getGame().GetGameReligions()->GetReligion(eMajority, getOwner()) : 0;
+ 		const CvBeliefEntry* pPantheon = (eSecondaryPantheon != NO_BELIEF) ? GC.GetGameBeliefs()->GetEntry(eSecondaryPantheon) : 0;
++		const CvReligion* pPlayerPantheon = NULL;
++
++		// Mod for civs keeping their pantheon belief forever (same condition as CvPlot::updateYield)
++		if (MOD_BALANCE_PERMANENT_PANTHEONS && GC.getGame().GetGameReligions()->HasCreatedPantheon(getOwner()))
++		{
++			BeliefTypes ePantheonBelief = GC.getGame().GetGameReligions()->GetBeliefInPantheon(getOwner());
++			if (ePantheonBelief != NO_BELIEF && ePantheonBelief != eSecondaryPantheon
++				&& (pReligion == NULL || !pReligion->m_Beliefs.IsPantheonBeliefInReligion(ePantheonBelief, eMajority, getOwner())))
++			{
++				pPlayerPantheon = GC.getGame().GetGameReligions()->GetReligion(RELIGION_PANTHEON, getOwner());
++			}
++		}
+ 
+ 		//we look at all the plots we *could* work
+ 		for (int iI = 0; iI < GetNumWorkablePlots(); iI++)
+@@ -2741,7 +2753,7 @@ void CvCity::updateYield(bool bRecalcPlotYields)
+ 			if (!pLoopPlot || !pLoopPlot->isEffectiveOwner(this))
+ 				continue;
+ 
+-			pLoopPlot->updateYieldFast(this, pReligion, pPantheon);
++			pLoopPlot->updateYieldFast(this, pReligion, pPantheon, pPlayerPantheon);
+ 		}
+ 	}
+ 
+@@ -13897,7 +13909,7 @@ void CvCity::processBuilding(BuildingTypes eBuilding, int iChange, bool bFirst,
+ 					{
+ 						plot()->AddArchaeologicalRecord(CvTypes::getARTIFACT_ANCIENT_RUIN(), GET_PLAYER(getOwner()).GetCurrentEra(), getOwner(), NO_PLAYER, /*bIgnoreNormalRestrictions*/ true);
+ 					}
+-					GreatWorkType eGreatArtifact = CultureHelpers::GetArtifact(plot());
++					GreatWorkType eGreatArtifact = CultureHelpers::GetArtifact(plot(), iI);
+ 					if (eGreatArtifact != NO_GREAT_WORK)
+ 					{
+ 						GreatWorkClass eClass = CultureHelpers::GetGreatWorkClass(eGreatArtifact);
+@@ -29916,10 +29928,13 @@ void CvCity::produce(UnitTypes eTrainUnit, UnitAITypes eTrainAIUnit, bool bCanOv
+ 					{
+ 						CvUnit* pFreeUnit = CreateUnit(eFreeUnit, NO_UNITAI, REASON_TRAIN);
+ 						if (!pFreeUnit->jumpToNearestValidPlot())
++						{
+ 							pFreeUnit->kill(false); // Could not find a valid spot!
++							pFreeUnit = NULL;
++						}
+ 
+ 						CvNotifications* pNotifications = kOwner.GetNotifications();
+-						if (pNotifications)
++						if (pNotifications && pFreeUnit)
+ 						{
+ 							Localization::String strText = Localization::Lookup("TXT_KEY_NOTIFICATION_CONQUEST_OF_WORLD_UNIT");
+ 							strText << pFreeUnit->getNameKey() << getNameKey();
+diff --git a/CvGameCoreDLL_Expansion2/CvContractClasses.cpp b/CvGameCoreDLL_Expansion2/CvContractClasses.cpp
+index cc38d265d..cc478e7f3 100644
+--- a/CvGameCoreDLL_Expansion2/CvContractClasses.cpp
++++ b/CvGameCoreDLL_Expansion2/CvContractClasses.cpp
+@@ -514,7 +514,10 @@ void CvPlayerContracts::InitContractUnits(ContractTypes eContract)
+ 							if (pUnit)
+ 							{
+ 								if (!pUnit->jumpToNearestValidPlotWithinRange(5))
++								{
+ 									pUnit->kill(false);		// Could not find a spot!
++									pUnit = NULL;
++								}
+ 
+ 								// Valid Promotion for this Unit?
+ 								PromotionTypes ePromotion = pContract->GetPromotionType();
+diff --git a/CvGameCoreDLL_Expansion2/CvCultureClasses.cpp b/CvGameCoreDLL_Expansion2/CvCultureClasses.cpp
+index d4de07f20..949fcc7f0 100644
+--- a/CvGameCoreDLL_Expansion2/CvCultureClasses.cpp
++++ b/CvGameCoreDLL_Expansion2/CvCultureClasses.cpp
+@@ -2853,6 +2853,11 @@ void CvPlayerCulture::DoArchaeologyChoice(ArchaeologyChoiceType eChoice)
+ 	GreatWorkType eGreatArtifact = CultureHelpers::GetArtifact(pPlot);
+ 	GreatWorkClass eClass = (GreatWorkClass)GC.getInfoTypeForString("GREAT_WORK_ARTIFACT");
+ 
++	// The slot can be gone since the choice was offered (e.g. its city was captured). Keep the dig, so the player can choose again.
++	const bool bNeedsArtSlot = eChoice == ARCHAEOLOGY_ARTIFACT_PLAYER1 || eChoice == ARCHAEOLOGY_ARTIFACT_PLAYER2;
++	if ((bNeedsArtSlot && !HasAvailableGreatWorkSlot(eArtArtifactSlot)) || (eChoice == ARCHAEOLOGY_ARTIFACT_WRITING && !HasAvailableGreatWorkSlot(eWritingSlot)))
++		return;
++
+ 	switch (eChoice)
+ 	{
+ 	case NO_ARCHAEOLOGY_CHOICE:
+@@ -6196,7 +6201,7 @@ int CvCityCulture::GetThemingBonusMultiplierTimes10000() const
+ // HELPER FUNCTIONS
+ 
+ /// Build a name for this artifact
+-GreatWorkType CultureHelpers::GetArtifact(CvPlot *pPlot)
++GreatWorkType CultureHelpers::GetArtifact(CvPlot *pPlot, int iExtraSeed)
+ {
+ 	CvArchaeologyData archData = pPlot->GetArchaeologicalRecord();
+ 
+@@ -6226,7 +6231,7 @@ GreatWorkType CultureHelpers::GetArtifact(CvPlot *pPlot)
+ 						"left outer join Eras on gw.EraType == Eras.Type "
+ 						"inner join GreatWorkArtifactClasses on gw.ArtifactClassType == GreatWorkArtifactClasses.Type "
+ 						"where gw.GreatWorkClassType = 'GREAT_WORK_ARTIFACT' and Eras.ID is ? and GreatWorkArtifactClasses.ID == ? "
+-						"order by Random() limit 1;";
++						"order by gw.ID;";
+ 
+ 	const char* szExistsSQL =	"select 1 from GreatWorks as gw "
+ 								"inner join Eras on gw.EraType == Eras.Type "
+@@ -6262,9 +6267,17 @@ GreatWorkType CultureHelpers::GetArtifact(CvPlot *pPlot)
+ 
+ 		kQuery.Bind(2, archData.m_eArtifactType);
+ 
+-		if(kQuery.Step())
++		vector<GreatWorkType> vCandidates;
++		while (kQuery.Step())
++		{
++			vCandidates.push_back(static_cast<GreatWorkType>(kQuery.GetInt(0)));
++		}
++
++		// Must be the same on every machine and not depend on the turn: the dig window can stay open while the turn changes
++		if (!vCandidates.empty())
+ 		{
+-			eGreatWork = static_cast<GreatWorkType>(kQuery.GetInt(0));
++			const CvSeeder seed = CvSeeder::fromRaw(CvPreGame::mapRandomSeed()).mix(pPlot->GetPseudoRandomSeed()).mix(iExtraSeed);
++			eGreatWork = vCandidates[seed % vCandidates.size()];
+ 		}
+ 	}
+ 
+diff --git a/CvGameCoreDLL_Expansion2/CvCultureClasses.h b/CvGameCoreDLL_Expansion2/CvCultureClasses.h
+index 22f61b7fc..21055f383 100644
+--- a/CvGameCoreDLL_Expansion2/CvCultureClasses.h
++++ b/CvGameCoreDLL_Expansion2/CvCultureClasses.h
+@@ -402,7 +402,7 @@ private:
+ 
+ namespace CultureHelpers
+ {
+-	GreatWorkType GetArtifact(CvPlot *pPlot);
++	GreatWorkType GetArtifact(CvPlot *pPlot, int iExtraSeed = 0);
+ 	GreatWorkClass GetGreatWorkClass(GreatWorkType eGreatWork);
+ 	CvString GetGreatWorkName(GreatWorkType eGreatWorkType);
+ 	GreatWorkSlotType GetGreatWorkSlot(GreatWorkType eType);
+diff --git a/CvGameCoreDLL_Expansion2/CvDiplomacyAI.cpp b/CvGameCoreDLL_Expansion2/CvDiplomacyAI.cpp
+index 89384dd9e..2fa65e20f 100644
+--- a/CvGameCoreDLL_Expansion2/CvDiplomacyAI.cpp
++++ b/CvGameCoreDLL_Expansion2/CvDiplomacyAI.cpp
+@@ -3514,7 +3514,7 @@ CivApproachTypes CvDiplomacyAI::GetSurfaceApproach(PlayerTypes ePlayer) const
+ 		int iCachedSurfaceApproach = GetCachedSurfaceApproach(ePlayer);
+ 		if (iCachedSurfaceApproach == -1)
+ 		{
+-			ASSERT(!gDLL->IsGameCoreThread(), "GetSurfaceApproach() has invalid return value (-1) from gamecore thread");
++			ASSERT(!CvGame::IsGameCoreUpdate(), "GetSurfaceApproach() has invalid return value (-1) from gamecore thread");
+ 			return CIV_APPROACH_NEUTRAL;
+ 		}
+ 		return (CivApproachTypes) iCachedSurfaceApproach;
+diff --git a/CvGameCoreDLL_Expansion2/CvDllContext.cpp b/CvGameCoreDLL_Expansion2/CvDllContext.cpp
+index 251619b96..db13e1e8b 100644
+--- a/CvGameCoreDLL_Expansion2/CvDllContext.cpp
++++ b/CvGameCoreDLL_Expansion2/CvDllContext.cpp
+@@ -14,6 +14,7 @@
+ #include "CvDllImprovementInfo.h"
+ #include "CvDllMap.h"
+ #include "CvDllTeam.h"
++#include "Exe/CvExe.h"
+ #include "CvDllBuildInfo.h"
+ #include "CvDllCivilizationInfo.h"
+ #include "CvDllColorInfo.h"
+@@ -977,6 +978,13 @@ bool CvDllGameContext::IsGraphicsInitialized() const
+ void CvDllGameContext::SetGraphicsInitialized(bool bVal)
+ {
+ 	GC.SetGraphicsInitialized(bVal);
++
++	// The engine sets this on the main thread while a game loads, after it
++	// has built the map's terrain and before play starts
++	if (bVal)
++	{
++		Exe::TryCompactTerrain();
++	}
+ }
+ //------------------------------------------------------------------------------
+ void CvDllGameContext::SetOutOfSyncDebuggingEnabled(bool isEnabled)
+diff --git a/CvGameCoreDLL_Expansion2/CvDllGame.cpp b/CvGameCoreDLL_Expansion2/CvDllGame.cpp
+index e84e0d4d7..36faa7db9 100644
+--- a/CvGameCoreDLL_Expansion2/CvDllGame.cpp
++++ b/CvGameCoreDLL_Expansion2/CvDllGame.cpp
+@@ -298,6 +298,8 @@ void CvDllGame::GetTurnTimerData(float& fCurTurnTime, float& fTurnStartTime)
+ //------------------------------------------------------------------------------
+ void CvDllGame::Init(HandicapTypes eHandicap)
+ {
++	// Before the engine builds this game's map
++	Exe::TryReleaseTerrainReserve();
+ 	m_pGame->init(eHandicap);
+ }
+ //------------------------------------------------------------------------------
+@@ -509,6 +511,8 @@ void CvDllGame::UpdateTestEndTurn()
+ //------------------------------------------------------------------------------
+ void CvDllGame::Read(FDataStream& kStream)
+ {
++	// Before the load allocates the game's data and the engine builds its map
++	Exe::TryReleaseTerrainReserve();
+ 	m_pGame->Read(kStream);
+ 	Exe::OnGameLoaded();
+ }
+diff --git a/CvGameCoreDLL_Expansion2/CvGame.cpp b/CvGameCoreDLL_Expansion2/CvGame.cpp
+index 105d838f6..9e9bd96bd 100644
+--- a/CvGameCoreDLL_Expansion2/CvGame.cpp
++++ b/CvGameCoreDLL_Expansion2/CvGame.cpp
+@@ -191,6 +191,15 @@ CvGame::~CvGame()
+ //	--------------------------------------------------------------------------------
+ void CvGame::init(HandicapTypes eHandicap)
+ {
++	// Network games: the host may pick the AI difficulty; 0 keeps the average of the players computed by the engine, otherwise handicap ID + 1.
++	int iAIDifficulty = 0;
++	if (CvPreGame::isReallyNetworkMultiPlayer() && CvPreGame::GetGameOption("GAMEOPTION_AI_DIFFICULTY", iAIDifficulty)
++		&& iAIDifficulty > 0 && iAIDifficulty <= GC.getNumHandicapInfos() && iAIDifficulty - 1 != GD_INT_GET(AI_HANDICAP))
++	{
++		eHandicap = (HandicapTypes)(iAIDifficulty - 1);
++		CUSTOMLOG("AI difficulty chosen by the host: %s", GC.getHandicapInfo(eHandicap)->GetType());
++	}
++
+ 	bool bValid = false;
+ 	int iStartTurn = 0;
+ 	int iEstimateEndTurn = 0;
+@@ -1632,9 +1641,32 @@ bool ExternalPause()
+ }
+ #endif
+ 
++// The thread which is running CvGame::update(), 0 outside of it.
++static DWORD s_dwUpdateThread = 0;
++
++namespace {
++struct UpdateThreadScope
++{
++	UpdateThreadScope() : m_dwPrevious(s_dwUpdateThread) { s_dwUpdateThread = GetCurrentThreadId(); }
++	~UpdateThreadScope() { s_dwUpdateThread = m_dwPrevious; }
++
++	DWORD m_dwPrevious;
++};
++}
++
++//	---------------------------------------------------------------------------
++/// Is the caller the game core's own update, and not the UI?
++/// gDLL->IsGameCoreThread() alone can't tell: it is always false when the game core has no thread of its own
++/// (EnableGameCoreThreading = 0 in config.ini) and its updates run on the main thread, like the UI.
++bool CvGame::IsGameCoreUpdate()
++{
++	return s_dwUpdateThread == GetCurrentThreadId() || gDLL->IsGameCoreThread();
++}
++
+ //	---------------------------------------------------------------------------
+ void CvGame::update()
+ {
++	const UpdateThreadScope kUpdateThread;
+ 	g_ulTContainerCacheThread = GetCurrentThreadId(); // see TContainer::Get
+ 	UpdateDeferredLayout();
+ 
+diff --git a/CvGameCoreDLL_Expansion2/CvGame.h b/CvGameCoreDLL_Expansion2/CvGame.h
+index 3c124d968..bfd9c66e2 100644
+--- a/CvGameCoreDLL_Expansion2/CvGame.h
++++ b/CvGameCoreDLL_Expansion2/CvGame.h
+@@ -66,6 +66,7 @@ public:
+ 	void DoGameStarted();
+ 
+ 	void update();
++	static bool IsGameCoreUpdate();
+ 	void updateScore(bool bForce = false);
+ 
+ 	int GetMapScoreMod() const;
+diff --git a/CvGameCoreDLL_Expansion2/CvMap.cpp b/CvGameCoreDLL_Expansion2/CvMap.cpp
+index a07e577d4..9d2244c23 100644
+--- a/CvGameCoreDLL_Expansion2/CvMap.cpp
++++ b/CvGameCoreDLL_Expansion2/CvMap.cpp
+@@ -980,8 +980,8 @@ void CvMap::InitPlots()
+ 	const int iNumPlayers = MAX_PLAYERS;
+ 
+ 	//allocate all the memory we need up front
+-	m_pYields = FNEW(uint8[NUM_YIELD_TYPES*iNumPlots], c_eCiv5GameplayDLL, 0);
+-	memset(m_pYields, 0, NUM_YIELD_TYPES*iNumPlots*sizeof(uint8));
++	m_pYields = FNEW(uint16[NUM_YIELD_TYPES*iNumPlots], c_eCiv5GameplayDLL, 0);
++	memset(m_pYields, 0, NUM_YIELD_TYPES*iNumPlots*sizeof(uint16));
+ 	m_pPlayerCityRadiusCount = FNEW(uint8[iNumTeams*iNumPlots], c_eCiv5GameplayDLL, 0);
+ 	memset(m_pPlayerCityRadiusCount, 0, iNumTeams*iNumPlots*sizeof(uint8));
+ 	m_pVisibilityCount = FNEW(uint8[iNumTeams*iNumPlots], c_eCiv5GameplayDLL, 0);
+@@ -1009,7 +1009,7 @@ void CvMap::InitPlots()
+ 	m_pIsStrategic = FNEW(bool[iNumTeams*iNumPlots], c_eCiv5GameplayDLL, 0);
+ 	memset(m_pIsStrategic, 0, iNumTeams*iNumPlots *sizeof(bool));
+ 
+-	uint8* pYields = m_pYields;
++	uint16* pYields = m_pYields;
+ 	uint8* pPlayerCityRadiusCount = m_pPlayerCityRadiusCount;
+ 	uint8* pVisibilityCount = m_pVisibilityCount;
+ 	uint8* pVisibilityCountThisTurnMax = m_pVisibilityCountThisTurnMax;
+diff --git a/CvGameCoreDLL_Expansion2/CvMap.h b/CvGameCoreDLL_Expansion2/CvMap.h
+index fe3620f17..93dfa5a98 100644
+--- a/CvGameCoreDLL_Expansion2/CvMap.h
++++ b/CvGameCoreDLL_Expansion2/CvMap.h
+@@ -469,7 +469,7 @@ protected:
+ 	vector<int> m_vVisibilityScratchpad;
+ 	vector<int> m_vKnownVisibilityScratchpad;
+ 
+-	uint8* m_pYields;
++	uint16* m_pYields;
+ 	uint8* m_pPlayerCityRadiusCount;
+ 	uint8* m_pVisibilityCount;				//actual vis count
+ 	uint8* m_pVisibilityCountThisTurnMax;	//maximum vis count this turn
+diff --git a/CvGameCoreDLL_Expansion2/CvPlayer.cpp b/CvGameCoreDLL_Expansion2/CvPlayer.cpp
+index 1beed558a..f1b253d77 100644
+--- a/CvGameCoreDLL_Expansion2/CvPlayer.cpp
++++ b/CvGameCoreDLL_Expansion2/CvPlayer.cpp
+@@ -9797,13 +9797,13 @@ void CvPlayer::UpdateDangerPlots()
+ 	m_pDangerPlots->UpdateDanger();
+ }
+ 
+-/// Rebuild the danger plots if a war state change made them stale, but only on the game core thread.
++/// Rebuild the danger plots if a war state change made them stale, but only in the game core's update.
+ /// A rebuild remembers which enemy units are known and which have vanished at that moment. In a network game the UI thread
+ /// (path preview, plot and combat tooltips) runs on each machine at its own time, so a rebuild there would give this player
+ /// different danger plots on each machine, and the units it moves would take different paths. The UI reads the last danger plots instead.
+ void CvPlayer::UpdateDangerPlotsIfDirty()
+ {
+-	if (m_pDangerPlots->IsDirty() && gDLL->IsGameCoreThread())
++	if (m_pDangerPlots->IsDirty() && CvGame::IsGameCoreUpdate())
+ 		m_pDangerPlots->UpdateDanger();
+ }
+ 
+@@ -29897,6 +29897,7 @@ void CvPlayer::DoSpawnGreatPerson(PlayerTypes eMinor, bool bIsFree)
+ 			if (!pNewGreatPeople->jumpToNearestValidPlot())
+ 			{
+ 				pNewGreatPeople->kill(false); // Could not find a spot!
++				return;
+ 			}
+ 		}
+ 
+@@ -38057,10 +38058,14 @@ void CvPlayer::DoCivilianReturnLogic(bool bReturn, PlayerTypes eToPlayer, int iU
+ 		pUnit->kill(true);
+ 		CvUnit* pNewUnit = GET_PLAYER(eToPlayer).initUnit(eNewUnitType, iX, iY);
+ 		ASSERT(pNewUnit != NULL);
++		bool bSettler = pNewUnit ? pNewUnit->getUnitInfo().GetUnitAIType(UNITAI_SETTLE) : false;
+ 		if (pNewUnit)
+ 		{
+ 			if (!pNewUnit->jumpToNearestValidPlot())
++			{
+ 				pNewUnit->kill(false);	// Could not find a spot!
++				pNewUnit = NULL;
++			}
+ 		}
+ 
+ 		// Returned to a city-state
+@@ -38082,7 +38087,6 @@ void CvPlayer::DoCivilianReturnLogic(bool bReturn, PlayerTypes eToPlayer, int iU
+ 		else if (!GET_PLAYER(eToPlayer).isHuman(ISHUMAN_AI_DIPLOMACY))
+ 		{
+ 			// Additional diplo bonus for returning civilians in the early game, especially Settlers
+-			bool bSettler = pNewUnit ? pNewUnit->getUnitInfo().GetUnitAIType(UNITAI_SETTLE) : false;
+ 			int iTheirEra = GET_PLAYER(eToPlayer).GetCurrentEra();
+ 			if (iTheirEra <= GD_INT_GET(ANCIENT_ERA))
+ 				GET_PLAYER(eToPlayer).GetDiplomacyAI()->ChangeNumCiviliansReturnedToMe(GetID(), bSettler ? 5 : 3);
+diff --git a/CvGameCoreDLL_Expansion2/CvPlot.cpp b/CvGameCoreDLL_Expansion2/CvPlot.cpp
+index d8e73ef0f..e9b240343 100644
+--- a/CvGameCoreDLL_Expansion2/CvPlot.cpp
++++ b/CvGameCoreDLL_Expansion2/CvPlot.cpp
+@@ -11440,8 +11440,11 @@ void CvPlot::updateYield()
+ 				BeliefTypes ePantheonBelief = GC.getGame().GetGameReligions()->GetBeliefInPantheon(getOwner());
+ 				if (pPantheon != NULL && ePantheonBelief != NO_BELIEF && ePantheonBelief != eSecondaryPantheon)
+ 				{
+-					updateYieldFast(pOwningCity, pReligion, pBelief, pPantheon);
+-					return;
++					if (pReligion == NULL || !pReligion->m_Beliefs.IsPantheonBeliefInReligion(ePantheonBelief, eMajority, getOwner())) // check that the our religion does not have our belief, to prevent double counting
++					{
++						updateYieldFast(pOwningCity, pReligion, pBelief, pPantheon);
++						return;
++					}
+ 				}
+ 			}
+ 		}
+@@ -11466,12 +11469,13 @@ void CvPlot::updateYieldFast(CvCity* pWorkingCity, const CvReligion* pMajorityRe
+ 		if (eYield > YIELD_CULTURE_LOCAL && !MOD_BALANCE_CORE_JFD)
+ 			continue;
+ 
+-		int iNewYield = calculateYieldFast(eYield,false,pWorkingCity,pMajorityReligion,pSecondaryPantheon,pPlayerPantheon);
++		// Keep the yield within what m_aiYield holds, so the change given to the city below is the change in the stored yield
++		int iNewYield = range(calculateYieldFast(eYield,false,pWorkingCity,pMajorityReligion,pSecondaryPantheon,pPlayerPantheon), 0, USHRT_MAX);
+ 
+ 		if(getYield(eYield) != iNewYield)
+ 		{
+ 			int iOldYield = getYield(eYield);
+-			m_aiYield[iI] = max(0, iNewYield);
++			m_aiYield[iI] = static_cast<uint16>(iNewYield);
+ 
+ 			if(pWorkingCity != NULL && pWorkingCity->GetCityCitizens()->IsWorkingPlot(this))
+ 			{
+diff --git a/CvGameCoreDLL_Expansion2/CvPlot.h b/CvGameCoreDLL_Expansion2/CvPlot.h
+index b51b25d83..757883925 100644
+--- a/CvGameCoreDLL_Expansion2/CvPlot.h
++++ b/CvGameCoreDLL_Expansion2/CvPlot.h
+@@ -890,7 +890,7 @@ protected:
+ 
+ 	//external memory allocated by CvMap
+ 	friend class CvMap;
+-	uint8* m_aiYield;
++	uint16* m_aiYield;
+ 	uint8* m_aiPlayerCityRadiusCount;
+ 	uint8* m_aiVisibilityCount;
+ 	uint8* m_aiVisibilityCountThisTurnMax;
+diff --git a/CvGameCoreDLL_Expansion2/CvTacticalAnalysisMap.cpp b/CvGameCoreDLL_Expansion2/CvTacticalAnalysisMap.cpp
+index aa93dc672..51cd8a282 100644
+--- a/CvGameCoreDLL_Expansion2/CvTacticalAnalysisMap.cpp
++++ b/CvGameCoreDLL_Expansion2/CvTacticalAnalysisMap.cpp
+@@ -609,10 +609,12 @@ void CvTacticalAnalysisMap::Invalidate()
+ 	m_iLastUpdate = -1;
+ }
+ 
+-/// Fill the map with data for this AI player's turn
++/// Fill the map with data for this AI player's turn, but only in the game core's update.
++/// The zones are shared with the UI and the AI acts on them. The UI thread (city banners, trade routes, advisors) asks at its own time,
++/// so a rebuild there would give the AI zones which depend on what the UI showed and when. The UI reads the last zones instead.
+ void CvTacticalAnalysisMap::RefreshIfOutdated()
+ {
+-	if (IsUpToDate())
++	if (IsUpToDate() || !CvGame::IsGameCoreUpdate())
+ 		return;
+ 
+ 	//this is where the sausage is made
+diff --git a/CvGameCoreDLL_Expansion2/CvTradeClasses.cpp b/CvGameCoreDLL_Expansion2/CvTradeClasses.cpp
+index e11dd46d2..12ca03e48 100644
+--- a/CvGameCoreDLL_Expansion2/CvTradeClasses.cpp
++++ b/CvGameCoreDLL_Expansion2/CvTradeClasses.cpp
+@@ -70,6 +70,9 @@ void CvGameTrade::Reset (void)
+ 	m_aTradeConnections.clear();
+ 	m_lastTradePathUpdate = vector<int>(MAX_PLAYERS, -1);
+ 	m_lastTradePathUpdateUi = vector<int>(MAX_PLAYERS, -1);
++	m_iTradePathsClearRequests = 0;
++	m_iTradePathsClearedCore = 0;
++	m_iTradePathsClearedUi = 0;
+ 	m_routesPerPlayer = vector<vector<int>>(MAX_PLAYERS);
+ 	m_iNextID = 0;
+ 	m_CurrentTemporaryPopupRoute.iPlotX = 0;
+@@ -89,8 +92,11 @@ void CvGameTrade::DoTurn (void)
+ 
+ int CvGameTrade::GetLongestPotentialTradeRoute(int iCityIndex, DomainTypes eDomain)
+ {
+-	std::map<int, std::map<DomainTypes, int>>::const_iterator cityIt = m_aiLongestPotentialTradeRoute.find(iCityIndex);
+-	if (cityIt == m_aiLongestPotentialTradeRoute.end())
++	//we have two sets of caches ...
++	const std::map<int, std::map<DomainTypes, int>>& longestRoutes = CvGame::IsGameCoreUpdate() ? m_aiLongestPotentialTradeRoute : m_aiLongestPotentialTradeRouteUi;
++
++	std::map<int, std::map<DomainTypes, int>>::const_iterator cityIt = longestRoutes.find(iCityIndex);
++	if (cityIt == longestRoutes.end())
+ 		return -1;
+ 
+ 	std::map<DomainTypes, int>::const_iterator domainIt = (cityIt->second).find(eDomain);
+@@ -102,12 +108,38 @@ int CvGameTrade::GetLongestPotentialTradeRoute(int iCityIndex, DomainTypes eDoma
+ 
+ void CvGameTrade::SetLongestPotentialTradeRoute(int iValue, int iCityIndex, DomainTypes eDomain)
+ {
+-	m_aiLongestPotentialTradeRoute[iCityIndex].insert(std::make_pair(eDomain, iValue));
++	//we have two sets of caches ...
++	std::map<int, std::map<DomainTypes, int>>& longestRoutes = CvGame::IsGameCoreUpdate() ? m_aiLongestPotentialTradeRoute : m_aiLongestPotentialTradeRouteUi;
++	longestRoutes[iCityIndex].insert(std::make_pair(eDomain, iValue));
++}
++
++//clear this thread's copies if InvalidateTradePathCache() asked for it since the last time
++//don't call this while a copy is being rebuilt: a request made in the meantime has to wait, so that the next update starts over
++void CvGameTrade::ClearTradePathsCacheIfRequested()
++{
++	const int iClearRequests = m_iTradePathsClearRequests;
++	if (CvGame::IsGameCoreUpdate())
++	{
++		if (m_iTradePathsClearedCore != iClearRequests)
++		{
++			m_aPotentialTradePathsWater.clear();
++			m_aPotentialTradePathsLand.clear();
++			std::fill(m_lastTradePathUpdate.begin(), m_lastTradePathUpdate.end(), -1);
++			m_iTradePathsClearedCore = iClearRequests;
++		}
++	}
++	else if (m_iTradePathsClearedUi != iClearRequests)
++	{
++		m_aPotentialTradePathsWaterUi.clear();
++		m_aPotentialTradePathsLandUi.clear();
++		std::fill(m_lastTradePathUpdateUi.begin(), m_lastTradePathUpdateUi.end(), -1);
++		m_iTradePathsClearedUi = iClearRequests;
++	}
+ }
+ 
+ TradePathLookup& CvGameTrade::GetTradePathsCache(bool bWater)
+ {
+-	if (gDLL->IsGameCoreThread())
++	if (CvGame::IsGameCoreUpdate())
+ 	{
+ 		if (bWater)
+ 			return m_aPotentialTradePathsWater;
+@@ -124,13 +156,13 @@ TradePathLookup& CvGameTrade::GetTradePathsCache(bool bWater)
+ int CvGameTrade::GetTradePathsCacheUpdateCounter(PlayerTypes ePlayer)
+ {
+ 	//we have two sets of caches ...
+-	return gDLL->IsGameCoreThread() ? m_lastTradePathUpdate[ePlayer] : m_lastTradePathUpdateUi[ePlayer];
++	return CvGame::IsGameCoreUpdate() ? m_lastTradePathUpdate[ePlayer] : m_lastTradePathUpdateUi[ePlayer];
+ }
+ 
+ void CvGameTrade::SetTradePathsCacheUpdateCounter(PlayerTypes ePlayer, int iValue)
+ {
+ 	//we have two sets of caches ...
+-	if (gDLL->IsGameCoreThread())
++	if (CvGame::IsGameCoreUpdate())
+ 		m_lastTradePathUpdate[ePlayer] = iValue;
+ 	else
+ 		m_lastTradePathUpdateUi[ePlayer] = iValue;
+@@ -293,6 +325,8 @@ const STradePathInfo* CvGameTrade::GetCachedTradePathInfo(CvCity* pOriginCity, C
+ 	if (!pOriginCity || !pDestCity)
+ 		return NULL;
+ 
++	ClearTradePathsCacheIfRequested();
++
+ 	bool bWater = (eDomain == DOMAIN_SEA);
+ 	TradePathLookup& cache = GetTradePathsCache(bWater);
+ 
+@@ -339,10 +373,9 @@ void CvGameTrade::InvalidateTradePathCache()
+ 		PlayerTypes ePlayer1 = (PlayerTypes)uiPlayer1;
+ 		InvalidateTradePathCache(ePlayer1);
+ 	}
+-	m_aPotentialTradePathsWater.clear();
+-	m_aPotentialTradePathsWaterUi.clear();
+-	m_aPotentialTradePathsLand.clear();
+-	m_aPotentialTradePathsLandUi.clear();
++	//don't clear the paths here: the game core and the UI keep separate copies (GetTradePathsCache), and the other
++	//thread may be using its copies right now; each thread clears its own (ClearTradePathsCacheIfRequested)
++	m_iTradePathsClearRequests++;
+ }
+ 
+ void CvGameTrade::InvalidateTradePathTeamCache(TeamTypes eTeam)
+@@ -362,6 +395,8 @@ void CvGameTrade::InvalidateTradePathCache(PlayerTypes ePlayer)
+ 
+ void CvGameTrade::UpdateTradePathCache(PlayerTypes ePlayer1)
+ {
++	ClearTradePathsCacheIfRequested();
++
+ 	CvPlayer& kPlayer1 = GET_PLAYER(ePlayer1);
+ 	if (!kPlayer1.isAlive() || kPlayer1.isBarbarian() || kPlayer1.isMinorCiv())
+ 		return;
+@@ -4672,7 +4707,7 @@ const TradeConnection* CvPlayerTrade::GetTradeConnection(CvCity* pOriginCity, Cv
+ 
+ CvPlayerTrade::SPlayerTradeStats& CvPlayerTrade::UpdateTradeStats()
+ {
+-	bool bGameCoreThread = gDLL->IsGameCoreThread();
++	bool bGameCoreThread = CvGame::IsGameCoreUpdate();
+ 	SPlayerTradeStats& stats = bGameCoreThread ? m_tradeStats : m_tradeStatsUi;
+ 	if (stats.iTurnSliceBuilt == GC.getGame().getTurnSlice())
+ 		return stats;
+diff --git a/CvGameCoreDLL_Expansion2/CvTradeClasses.h b/CvGameCoreDLL_Expansion2/CvTradeClasses.h
+index 9b7999ae9..804e5e14e 100644
+--- a/CvGameCoreDLL_Expansion2/CvTradeClasses.h
++++ b/CvGameCoreDLL_Expansion2/CvTradeClasses.h
+@@ -247,6 +247,7 @@ public:
+ 	int GetLongestPotentialTradeRoute(int iCityIndex, DomainTypes eDomain);
+ 
+ private:
++	void ClearTradePathsCacheIfRequested();
+ 	TradePathLookup& GetTradePathsCache(bool bWater);
+ 	int GetTradePathsCacheUpdateCounter(PlayerTypes ePlayer);
+ 	void SetTradePathsCacheUpdateCounter(PlayerTypes ePlayer, int iValue);
+@@ -255,6 +256,7 @@ protected:
+ 	
+ 	// std::map<city index, std::map<DomainTypes, longest length>>
+ 	std::map<int, std::map<DomainTypes, int>> m_aiLongestPotentialTradeRoute;
++	std::map<int, std::map<DomainTypes, int>> m_aiLongestPotentialTradeRouteUi;
+ 	TradeConnectionList m_aTradeConnections;
+ 	TradePathLookup m_aPotentialTradePathsLand;
+ 	TradePathLookup m_aPotentialTradePathsWater;
+@@ -262,6 +264,10 @@ protected:
+ 	TradePathLookup m_aPotentialTradePathsWaterUi;
+ 	vector<int> m_lastTradePathUpdate;
+ 	vector<int> m_lastTradePathUpdateUi;
++	// InvalidateTradePathCache() counts a request here; each thread clears its own copies before it next updates or reads them
++	int m_iTradePathsClearRequests;
++	int m_iTradePathsClearedCore;
++	int m_iTradePathsClearedUi;
+ 	std::vector<vector<int>> m_routesPerPlayer;
+ 	std::map<int, STradePathInfo> m_dummyTradePaths; //always empty, just for us to return a reference
+ 
+diff --git a/CvGameCoreDLL_Expansion2/CvTreasury.cpp b/CvGameCoreDLL_Expansion2/CvTreasury.cpp
+index dba8d65e9..77f8c6a21 100644
+--- a/CvGameCoreDLL_Expansion2/CvTreasury.cpp
++++ b/CvGameCoreDLL_Expansion2/CvTreasury.cpp
+@@ -590,9 +590,13 @@ int CvTreasury::CalculateUnitCost(int iUnits, bool bIncludeVassalBonus)
+ /// Calculate total maintenance costs
+ int CvTreasury::CalculateTotalCosts()
+ {
+-	m_iExpensePerTurnUnitMaintenance = CalculateUnitCost();
++	const int iUnitCost = CalculateUnitCost();
+ 
+-	int iTotalCosts = m_iExpensePerTurnUnitMaintenance;
++	// The AI reads the stored cost when it picks units to build, so the UI must not change it
++	if (CvGame::IsGameCoreUpdate())
++		m_iExpensePerTurnUnitMaintenance = iUnitCost;
++
++	int iTotalCosts = iUnitCost;
+ 	iTotalCosts += GetBuildingGoldMaintenance();
+ 	iTotalCosts += GetImprovementGoldMaintenance();
+ 	iTotalCosts += GetVassalGoldMaintenance();
+diff --git a/CvGameCoreDLL_Expansion2/Exe/CvExe.cpp b/CvGameCoreDLL_Expansion2/Exe/CvExe.cpp
+index 017b659b3..22bea9b22 100644
+--- a/CvGameCoreDLL_Expansion2/Exe/CvExe.cpp
++++ b/CvGameCoreDLL_Expansion2/Exe/CvExe.cpp
+@@ -127,6 +127,61 @@ const int CITY_ART_DIRTY_PALACE = 13;
+ // Buildings with this PreferredDisplayPosition go to the Palace position
+ const int CITY_ART_PALACE_POSITION = 32;
+ 
++const ExeSymbol TERRAIN_RESERVE_SYMBOLS[] =
++{
++	EXE_g_cvTerrainSampler,
++	EXE_cvTerrainSampler_WordBlocks,
++	EXE_cvTerrainSampler_ByteBlocks,
++	EXE_TerrainBlockPool_Size,
++	EXE_TerrainBlockPool_Capacity,
++	EXE_TerrainBlockPool_ResizeWords,
++	EXE_TerrainBlockPool_ResizeBytes,
++};
++
++const ExeSymbol TERRAIN_COMPACT_SYMBOLS[] =
++{
++	EXE_g_cvTerrainSampler,
++	EXE_cvTerrainSampler_WordBlocks,
++	EXE_cvTerrainSampler_ByteBlocks,
++	EXE_TerrainBlockPool_Size,
++	EXE_TerrainBlockPool_Capacity,
++	EXE_TerrainBlockPool_ResizeWords,
++	EXE_TerrainBlockPool_ResizeBytes,
++	EXE_TerrainBlockGrid_BlocksW,
++	EXE_TerrainBlockGrid_BlocksH,
++	EXE_TerrainBlockGrid_Entries,
++	EXE_TerrainBlockGrid_FreeHead,
++	EXE_TerrainBlockGrid_Live,
++	EXE_TerrainBlockGrid_Blocks,
++	EXE_TerrainWordGrid_Init,
++	EXE_TerrainByteGrid_SetTexel,
++	EXE_cvMarshSimSystem_StampTexel,
++};
++
++// Terrain block grid entry: WORD state at 0, DWORD at 4
++const unsigned int TERRAIN_ENTRY_SIZE = 8;
++const WORD TERRAIN_BLOCK_IN_POOL = 0;
++const WORD TERRAIN_BLOCK_INLINE = 1;
++const DWORD TERRAIN_NO_FREE_BLOCK = 0x0FFFFFFF;
++const unsigned int TERRAIN_BLOCK_TEXELS = 16 * 16;
++
++// Keeps the pool size in bytes below 2 GB
++const DWORD TERRAIN_MAX_BLOCKS = 0x00400000;
++
++// Spare pool blocks left after compacting a grid. An inline block needs a
++// pool block again when the engine writes one of its texels; when no spare
++// block is left the engine doubles the pool, and if that allocation fails
++// it writes past the end of the old one. Without the compaction every block
++// has its pool block and the pool never grows during play, so it must not
++// grow with it either. Heights are not written during play: a small spare.
++// Terrain kinds are written only by the marsh stamp, where the height is
++// between the two limits (cvMarshSimSystem_StampTexel): the byte grid keeps
++// a spare block for every inline block that has such a height.
++const unsigned int TERRAIN_WORD_SPARE_PERCENT = 2;
++const unsigned int TERRAIN_WORD_MIN_SPARE_BLOCKS = 256;
++const WORD TERRAIN_MARSH_ABOVE_HEIGHT = 0x32C8;
++const WORD TERRAIN_MARSH_BELOW_HEIGHT = 0x4650;
++
+ bool HasSymbols(const ExeSymbol* aSymbols, unsigned int uiCount)
+ {
+ 	for (unsigned int i = 0; i < uiCount; ++i)
+@@ -255,6 +310,279 @@ bool IsTunerListening(const BYTE* pListener)
+ 	return dwSocket != 0;
+ }
+ 
++#ifdef VPDEBUG
++//! Every texel of a terrain block grid, read the way the engine reads it,
++//! hashed (FNV-1a over the texel values in entry order).
++DWORD HashTerrainGrid(const BYTE* pEntries, DWORD dwBlocks,
++	const BYTE* pPool, unsigned int uiTexelBytes)
++{
++	DWORD dwHash = 2166136261u;
++
++	for (DWORD i = 0; i < dwBlocks; ++i)
++	{
++		const BYTE* pEntry = pEntries + i * TERRAIN_ENTRY_SIZE;
++		const WORD wState = *reinterpret_cast<const WORD*>(pEntry);
++		const DWORD dwField = *reinterpret_cast<const DWORD*>(pEntry + 4);
++		const BYTE* pBlock = wState == TERRAIN_BLOCK_INLINE ? NULL
++			: pPool + dwField * TERRAIN_BLOCK_TEXELS * uiTexelBytes;
++
++		for (unsigned int j = 0; j < TERRAIN_BLOCK_TEXELS; ++j)
++		{
++			DWORD dwValue = 0;
++
++			if (pBlock == NULL)
++			{
++				dwValue = uiTexelBytes == 2 ? (dwField & 0xFFFF) : (dwField & 0xFF);
++			}
++			else if (uiTexelBytes == 2)
++			{
++				dwValue = reinterpret_cast<const WORD*>(pBlock)[j];
++			}
++			else
++			{
++				dwValue = pBlock[j];
++			}
++
++			dwHash = (dwHash ^ dwValue) * 16777619u;
++		}
++	}
++
++	return dwHash;
++}
++#endif
++
++//! Whether the marsh stamp can write a texel of the byte grid's block that
++//! has this entry in the word grid
++bool CanMarshWriteBlock(const BYTE* pHeightEntry, const BYTE* pHeightPool)
++{
++	const DWORD dwField = *reinterpret_cast<const DWORD*>(pHeightEntry + 4);
++
++	if (*reinterpret_cast<const WORD*>(pHeightEntry) == TERRAIN_BLOCK_INLINE)
++	{
++		const WORD wHeight = static_cast<WORD>(dwField);
++
++		return wHeight > TERRAIN_MARSH_ABOVE_HEIGHT
++			&& wHeight < TERRAIN_MARSH_BELOW_HEIGHT;
++	}
++
++	const WORD* pHeights =
++		reinterpret_cast<const WORD*>(pHeightPool) + dwField * TERRAIN_BLOCK_TEXELS;
++
++	for (unsigned int i = 0; i < TERRAIN_BLOCK_TEXELS; ++i)
++	{
++		if (
++			pHeights[i] > TERRAIN_MARSH_ABOVE_HEIGHT
++			&& pHeights[i] < TERRAIN_MARSH_BELOW_HEIGHT
++		)
++		{
++			return true;
++		}
++	}
++
++	return false;
++}
++
++//! What CompactTerrainGrid did to one grid, in blocks
++struct TerrainGridCompaction
++{
++	DWORD dwBefore;
++	DWORD dwCapacityBefore;
++	DWORD dwKept;
++	DWORD dwCapacity;
++};
++
++//! Turns every pool block of a terrain block grid whose texels all hold one
++//! value back into an inline entry, moves the remaining blocks to the front
++//! of the pool in their order, and shrinks the pool with the engine's own
++//! resize, leaving the spare blocks play can need. Works only on a grid as
++//! StartupGame leaves it (every entry in the pool, one pool block each, none
++//! free) and changes nothing otherwise. Every texel reads the same before
++//! and after. dwHeightPool: 0 for the word grid; for the byte grid, the word
++//! grid's pool, already compacted.
++Exe::Reason CompactTerrainGrid(
++	DWORD dwPool,
++	unsigned int uiTexelBytes,
++	DWORD dwHeightPool,
++	TerrainGridCompaction& kResult
++)
++{
++	const DWORD dwGrid = dwPool - ExeApi::TerrainBlockGrid_Blocks();
++	const DWORD dwSizeField = dwPool + ExeApi::TerrainBlockPool_Size();
++	const DWORD dwBlocksW = ReadDword(dwGrid + ExeApi::TerrainBlockGrid_BlocksW());
++	const DWORD dwBlocksH = ReadDword(dwGrid + ExeApi::TerrainBlockGrid_BlocksH());
++	const DWORD dwSize = ReadDword(dwSizeField);
++
++	kResult.dwBefore = dwSize;
++	kResult.dwCapacityBefore =
++		ReadDword(dwPool + ExeApi::TerrainBlockPool_Capacity());
++	kResult.dwKept = dwSize;
++	kResult.dwCapacity = kResult.dwCapacityBefore;
++
++	// No map, or already compacted (the engine calls this again without
++	// building the map again)
++	if (
++		dwSize == 0
++		|| dwBlocksW == 0
++		|| dwBlocksH > TERRAIN_MAX_BLOCKS / dwBlocksW
++		|| dwSize != dwBlocksW * dwBlocksH
++		|| ReadDword(dwGrid + ExeApi::TerrainBlockGrid_FreeHead()) != TERRAIN_NO_FREE_BLOCK
++		|| ReadDword(dwGrid + ExeApi::TerrainBlockGrid_Live()) != dwSize
++		|| kResult.dwCapacityBefore < dwSize
++	)
++	{
++		return Exe::REASON_UNAVAILABLE;
++	}
++
++	const BYTE* pHeightEntries = NULL;
++	const BYTE* pHeightPool = NULL;
++
++	if (dwHeightPool != 0)
++	{
++		const DWORD dwHeightGrid =
++			dwHeightPool - ExeApi::TerrainBlockGrid_Blocks();
++
++		// Both grids must have the same blocks
++		if (
++			ReadDword(dwHeightGrid + ExeApi::TerrainBlockGrid_BlocksW()) != dwBlocksW
++			|| ReadDword(dwHeightGrid + ExeApi::TerrainBlockGrid_BlocksH()) != dwBlocksH
++		)
++		{
++			return Exe::REASON_UNAVAILABLE;
++		}
++
++		pHeightEntries = reinterpret_cast<const BYTE*>(
++			ReadDword(dwHeightGrid + ExeApi::TerrainBlockGrid_Entries()));
++		pHeightPool = reinterpret_cast<const BYTE*>(ReadDword(dwHeightPool));
++	}
++
++	BYTE* pEntries = reinterpret_cast<BYTE*>(
++		ReadDword(dwGrid + ExeApi::TerrainBlockGrid_Entries()));
++	BYTE* pPool = reinterpret_cast<BYTE*>(ReadDword(dwPool));
++	const unsigned int uiBlockBytes = TERRAIN_BLOCK_TEXELS * uiTexelBytes;
++
++	if (
++		!IsReadable(pEntries, dwSize * TERRAIN_ENTRY_SIZE)
++		|| !IsReadable(pPool, dwSize * uiBlockBytes)
++	)
++	{
++		return Exe::REASON_UNAVAILABLE;
++	}
++
++	// The entry that uses each pool block; every entry must use its own
++	const DWORD NO_ENTRY = 0xFFFFFFFF;
++	std::vector<DWORD> aEntryOfBlock(dwSize, NO_ENTRY);
++
++	for (DWORD i = 0; i < dwSize; ++i)
++	{
++		const BYTE* pEntry = pEntries + i * TERRAIN_ENTRY_SIZE;
++		const DWORD dwBlock = *reinterpret_cast<const DWORD*>(pEntry + 4);
++
++		if (
++			*reinterpret_cast<const WORD*>(pEntry) != TERRAIN_BLOCK_IN_POOL
++			|| dwBlock >= dwSize
++			|| aEntryOfBlock[dwBlock] != NO_ENTRY
++		)
++		{
++			return Exe::REASON_UNAVAILABLE;
++		}
++
++		aEntryOfBlock[dwBlock] = i;
++	}
++
++#ifdef VPDEBUG
++	const DWORD dwHashBefore =
++		HashTerrainGrid(pEntries, dwSize, pPool, uiTexelBytes);
++#endif
++
++	DWORD dwKept = 0;
++	DWORD dwMarshSpare = 0;
++
++	for (DWORD dwBlock = 0; dwBlock < dwSize; ++dwBlock)
++	{
++		const DWORD dwEntryOffset = aEntryOfBlock[dwBlock] * TERRAIN_ENTRY_SIZE;
++		BYTE* pBlock = pPool + dwBlock * uiBlockBytes;
++		BYTE* pEntry = pEntries + dwEntryOffset;
++
++		// All texels equal: each texel equals the next one
++		if (memcmp(pBlock, pBlock + uiTexelBytes, uiBlockBytes - uiTexelBytes) == 0)
++		{
++			const DWORD dwValue = uiTexelBytes == 2
++				? *reinterpret_cast<const WORD*>(pBlock)
++				: *pBlock;
++
++			*reinterpret_cast<DWORD*>(pEntry + 4) = dwValue;
++			*reinterpret_cast<WORD*>(pEntry) = TERRAIN_BLOCK_INLINE;
++
++			if (
++				pHeightEntries != NULL
++				&& CanMarshWriteBlock(pHeightEntries + dwEntryOffset, pHeightPool)
++			)
++			{
++				++dwMarshSpare;
++			}
++
++			continue;
++		}
++
++		// dwKept < dwBlock here, so the two blocks do not overlap
++		if (dwKept != dwBlock)
++		{
++			memcpy(pPool + dwKept * uiBlockBytes, pBlock, uiBlockBytes);
++		}
++
++		*reinterpret_cast<DWORD*>(pEntry + 4) = dwKept;
++		++dwKept;
++	}
++
++	*reinterpret_cast<DWORD*>(dwSizeField) = dwKept;
++	*reinterpret_cast<DWORD*>(dwGrid + ExeApi::TerrainBlockGrid_Live()) = dwKept;
++
++	const DWORD dwSpare = pHeightEntries != NULL
++		? dwMarshSpare
++		: std::max<DWORD>(
++			TERRAIN_WORD_MIN_SPARE_BLOCKS,
++			dwKept / 100 * TERRAIN_WORD_SPARE_PERCENT);
++	const DWORD dwCapacity = dwKept + dwSpare;
++
++	// The engine's resize moves the kept blocks to a new array of exactly
++	// that many blocks and frees the old one
++	if (dwCapacity < kResult.dwCapacityBefore)
++	{
++		if (uiTexelBytes == 2)
++		{
++			ExeApi::TerrainBlockPool_ResizeWords(
++				reinterpret_cast<void*>(dwPool), dwCapacity);
++		}
++		else
++		{
++			ExeApi::TerrainBlockPool_ResizeBytes(
++				reinterpret_cast<void*>(dwPool), dwCapacity);
++		}
++
++		// If it cannot allocate, it keeps the old array (still valid) but
++		// records the smaller capacity: give back the old array's capacity
++		if (ReadDword(dwPool) == reinterpret_cast<DWORD>(pPool))
++		{
++			*reinterpret_cast<DWORD*>(
++				dwPool + ExeApi::TerrainBlockPool_Capacity()) =
++				kResult.dwCapacityBefore;
++		}
++	}
++
++	kResult.dwKept = ReadDword(dwSizeField);
++	kResult.dwCapacity = ReadDword(dwPool + ExeApi::TerrainBlockPool_Capacity());
++
++#ifdef VPDEBUG
++	const DWORD dwHashAfter = HashTerrainGrid(pEntries, dwSize,
++		reinterpret_cast<const BYTE*>(ReadDword(dwPool)), uiTexelBytes);
++	ASSERT(dwHashAfter == dwHashBefore,
++		"CompactTerrainGrid changed the terrain (%08X -> %08X)",
++		dwHashBefore, dwHashAfter);
++#endif
++
++	return Exe::REASON_OK;
++}
++
+ bool s_bTunerAnnouncePending = false;
+ 
+ void AnnounceTuner()
+@@ -518,6 +846,144 @@ Exe::Reason Exe::TryRepairCityArt(const CvCity& kCity)
+ 	return REASON_OK;
+ }
+ 
++//------------------------------------------------------------------------------
++Exe::Reason Exe::CanReleaseTerrainReserve()
++{
++	if (!MOD_BIN_HOOKS)
++	{
++		return REASON_BIN_HOOKS_OFF;
++	}
++
++	if (
++		!HasSymbols(
++			TERRAIN_RESERVE_SYMBOLS,
++			_countof(TERRAIN_RESERVE_SYMBOLS)
++		)
++	)
++	{
++		return REASON_UNSUPPORTED_EXE;
++	}
++
++	return REASON_OK;
++}
++
++Exe::Reason Exe::TryReleaseTerrainReserve()
++{
++	const Reason eReason = CanReleaseTerrainReserve();
++
++	if (eReason != REASON_OK)
++	{
++		return Refuse("TryReleaseTerrainReserve", eReason);
++	}
++
++	const DWORD dwSampler =
++		reinterpret_cast<DWORD>(ExeApi::g_cvTerrainSampler());
++	const DWORD dwWordPool =
++		dwSampler + ExeApi::cvTerrainSampler_WordBlocks();
++	const DWORD dwBytePool =
++		dwSampler + ExeApi::cvTerrainSampler_ByteBlocks();
++
++	const DWORD dwSize = ExeApi::TerrainBlockPool_Size();
++	const DWORD dwCapacity = ExeApi::TerrainBlockPool_Capacity();
++
++	// A map still holds blocks: the engine has not shut the last game's
++	// terrain down yet
++	if (
++		ReadDword(dwWordPool + dwSize) != 0
++		|| ReadDword(dwBytePool + dwSize) != 0
++	)
++	{
++		return Refuse("TryReleaseTerrainReserve", REASON_BUSY);
++	}
++
++	const DWORD dwWords = ReadDword(dwWordPool + dwCapacity);
++	const DWORD dwBytes = ReadDword(dwBytePool + dwCapacity);
++
++	if (dwWords == 0 && dwBytes == 0)
++	{
++		return REASON_OK;
++	}
++
++	ExeApi::TerrainBlockPool_ResizeWords(
++		reinterpret_cast<void*>(dwWordPool), 0);
++	ExeApi::TerrainBlockPool_ResizeBytes(
++		reinterpret_cast<void*>(dwBytePool), 0);
++
++	// 16x16 texels per block, 2 bytes and 1 byte per texel
++	CUSTOMLOG("Exe: TryReleaseTerrainReserve: freed %u + %u blocks (%u KB), now %u + %u",
++		(unsigned int)dwWords, (unsigned int)dwBytes,
++		(unsigned int)((dwWords * 512 + dwBytes * 256) / 1024),
++		(unsigned int)ReadDword(dwWordPool + dwCapacity),
++		(unsigned int)ReadDword(dwBytePool + dwCapacity)
++	);
++
++	return REASON_OK;
++}
++
++//------------------------------------------------------------------------------
++Exe::Reason Exe::CanCompactTerrain()
++{
++	if (!MOD_BIN_HOOKS)
++	{
++		return REASON_BIN_HOOKS_OFF;
++	}
++
++	if (!HasSymbols(TERRAIN_COMPACT_SYMBOLS, _countof(TERRAIN_COMPACT_SYMBOLS)))
++	{
++		return REASON_UNSUPPORTED_EXE;
++	}
++
++	return REASON_OK;
++}
++
++Exe::Reason Exe::TryCompactTerrain()
++{
++	const Reason eReason = CanCompactTerrain();
++
++	if (eReason != REASON_OK)
++	{
++		return Refuse("TryCompactTerrain", eReason);
++	}
++
++	// The engine builds and reads the terrain on the main thread
++	if (gDLL->IsGameCoreThread())
++	{
++		return Refuse("TryCompactTerrain", REASON_NOT_UI_THREAD);
++	}
++
++	const DWORD dwSampler =
++		reinterpret_cast<DWORD>(ExeApi::g_cvTerrainSampler());
++	const DWORD dwStart = GetTickCount();
++
++	const DWORD dwWordPool = dwSampler + ExeApi::cvTerrainSampler_WordBlocks();
++	const DWORD dwBytePool = dwSampler + ExeApi::cvTerrainSampler_ByteBlocks();
++
++	TerrainGridCompaction kWords = {};
++	TerrainGridCompaction kBytes = {};
++	const Reason eWords = CompactTerrainGrid(dwWordPool, 2, 0, kWords);
++
++	// The byte grid's spare depends on the heights
++	const Reason eBytes = eWords == REASON_OK
++		? CompactTerrainGrid(dwBytePool, 1, dwWordPool, kBytes)
++		: eWords;
++
++	// 2 and 1 bytes per texel
++	const unsigned int uiFreedKB =
++		((kWords.dwCapacityBefore - kWords.dwCapacity) * TERRAIN_BLOCK_TEXELS * 2
++		+ (kBytes.dwCapacityBefore - kBytes.dwCapacity) * TERRAIN_BLOCK_TEXELS) / 1024;
++
++	CUSTOMLOG("Exe: TryCompactTerrain: words %s %u -> %u blocks (capacity %u -> %u), bytes %s %u -> %u blocks (capacity %u -> %u), %u KB freed in %u ms",
++		GetReasonName(eWords), (unsigned int)kWords.dwBefore,
++		(unsigned int)kWords.dwKept, (unsigned int)kWords.dwCapacityBefore,
++		(unsigned int)kWords.dwCapacity,
++		GetReasonName(eBytes), (unsigned int)kBytes.dwBefore,
++		(unsigned int)kBytes.dwKept, (unsigned int)kBytes.dwCapacityBefore,
++		(unsigned int)kBytes.dwCapacity,
++		uiFreedKB, (unsigned int)(GetTickCount() - dwStart));
++
++	return eWords;
++}
++
+ //------------------------------------------------------------------------------
+ Exe::Reason Exe::CanEnableTunerInMultiplayer()
+ {
+diff --git a/CvGameCoreDLL_Expansion2/Exe/CvExe.h b/CvGameCoreDLL_Expansion2/Exe/CvExe.h
+index db3b6691a..a2015f570 100644
+--- a/CvGameCoreDLL_Expansion2/Exe/CvExe.h
++++ b/CvGameCoreDLL_Expansion2/Exe/CvExe.h
+@@ -78,6 +78,27 @@ namespace Exe
+ 	//! REASON_BUSY: the engine is not taking changes now, try again later.
+ 	Reason CanRepairCityArt();
+ 	Reason TryRepairCityArt(const CvCity& kCity);
++
++	//! The engine reserves the terrain's texel memory at startup for the
++	//! largest map it supports (152 x 96 plots, about 178 MB), before the DLL
++	//! loads, and never gives it back. TryReleaseTerrainReserve frees it
++	//! while no map uses it; the engine then allocates what the next map
++	//! needs when it builds that map. Call before a game is set up or loaded.
++	//! REASON_OK: freed, or nothing to free; REASON_BUSY: a map still uses it.
++	Reason CanReleaseTerrainReserve();
++	Reason TryReleaseTerrainReserve();
++
++	//! The engine keeps the terrain's texels (heights, and a byte per texel
++	//! for the terrain kind) in blocks of 16x16 texels, and gives every block
++	//! of the map its own memory when it builds the map, even a block whose
++	//! texels all hold one value (open sea, flat land), which its format can
++	//! store in place. TryCompactTerrain stores those blocks in place and
++	//! frees their memory; every texel keeps its value. Call on the main
++	//! thread after the engine has built the map's terrain and before play
++	//! starts. REASON_OK: compacted; REASON_UNAVAILABLE: no freshly built
++	//! terrain (nothing changed).
++	Reason CanCompactTerrain();
++	Reason TryCompactTerrain();
+ }
+ 
+ #endif // CV_EXE_H
+diff --git a/CvGameCoreDLL_Expansion2/Exe/CvExeAddresses.h b/CvGameCoreDLL_Expansion2/Exe/CvExeAddresses.h
+index 4e176a0f5..2ae9f122a 100644
+--- a/CvGameCoreDLL_Expansion2/Exe/CvExeAddresses.h
++++ b/CvGameCoreDLL_Expansion2/Exe/CvExeAddresses.h
+@@ -556,6 +556,163 @@ EXE_SYMBOL(
+ 	"83 EC 08 53 56 ?? ?? 83 CE FF 89 73 10 89 73 14 E8"
+ )
+ 
++// ---- cvTerrainSampler (MapGlobals::g_TerrainSampler): the terrain's texel
++// data, in two pools of 16x16-texel blocks (2 bytes and 1 byte per texel).
++// Civ5App::SetupIndependentSystems reserves both pools at startup, before
++// the DLL loads, for the largest supported map (MAX_SUPPORTED_MAP_X/Y, by
++// default 152 x 96 plots: 243200 blocks, about 178 MB). StartupGame grows
++// them when a map needs more blocks and fills one block per 16x16 texels;
++// nothing shrinks them. ShutdownGame empties them (size 0) but keeps the
++// memory.
++EXE_SYMBOL(
++	g_cvTerrainSampler,
++	EXE_DATA, 0x00c16820, 0x00c06680, 0x00c19820,
++	NULL
++)
++
++// cvTerrainSampler::Startup: thiscall, (unsigned int blocks). Grows both
++// pools to that many blocks.
++EXE_SYMBOL(
++	cvTerrainSampler_Startup,
++	EXE_FUNCTION, 0x00511030, 0x005412c0, 0x00510d90,
++	"56 8B 74 24 08 57 ?? ?? 8D 4F 28 89 B7 9C 00 00 00 3B 71 08 76 06 56 E8"
++	" ?? ?? ?? ?? 3B 77 70 8D 4F 68 76 06 56 E8 ?? ?? ?? ?? 5F 5E C2 04 00"
++)
++
++// In SetupIndependentSystems: mov ecx, offset g_TerrainSampler; call
++// cvTerrainSampler::Startup
++EXE_SYMBOL(
++	SetupIndependentSystems_TerrainSamplerStartup,
++	EXE_CODE, 0x00498c88, 0x004ca468, 0x00498898,
++	"B9 ?? ?? ?? ?? E8"
++)
++
++// The pools: { block array, size, capacity }, in blocks
++EXE_SYMBOL(
++	cvTerrainSampler_WordBlocks,
++	EXE_OFFSET, 0x00000028, 0x00000028, 0x00000028,
++	NULL
++)
++
++EXE_SYMBOL(
++	cvTerrainSampler_ByteBlocks,
++	EXE_OFFSET, 0x00000068, 0x00000068, 0x00000068,
++	NULL
++)
++
++EXE_SYMBOL(
++	TerrainBlockPool_Size,
++	EXE_OFFSET, 0x00000004, 0x00000004, 0x00000004,
++	NULL
++)
++
++EXE_SYMBOL(
++	TerrainBlockPool_Capacity,
++	EXE_OFFSET, 0x00000008, 0x00000008, 0x00000008,
++	NULL
++)
++
++// thiscall on a pool, (unsigned int blocks): moves it to a new array of
++// exactly that many blocks, keeping the first min(size, blocks); 0 frees the
++// array. Same bytes for both pools except the block size (shl 9 / shl 8).
++EXE_SYMBOL(
++	TerrainBlockPool_ResizeWords,
++	EXE_FUNCTION, 0x0050d400, 0x0053d690, 0x0050d160,
++	"53 55 56 ?? ?? 8B 6E 04 57 8B 7C 24 14 ?? ?? ?? ?? 72 02 ?? ?? ?? ?? 89 46"
++	" 04 ?? ?? 76 5B 68 0A 01 00 00 6A 2B 6A 55 68 ?? ?? ?? ?? ?? ?? C1 E0 09"
++)
++
++EXE_SYMBOL(
++	TerrainBlockPool_ResizeBytes,
++	EXE_FUNCTION, 0x0050d110, 0x0053d3a0, 0x0050ce70,
++	"53 55 56 ?? ?? 8B 6E 04 57 8B 7C 24 14 ?? ?? ?? ?? 72 02 ?? ?? ?? ?? 89 46"
++	" 04 ?? ?? 76 5B 68 0A 01 00 00 6A 2B 6A 55 68 ?? ?? ?? ?? ?? ?? C1 E0 08"
++)
++
++// Each pool belongs to a block grid that starts TerrainBlockGrid_Blocks
++// before it: an 8-byte entry per block (BlocksW x BlocksH), { WORD state,
++// WORD, DWORD }. State 1 keeps the block inline: every texel has the value
++// in the DWORD, and no pool block is used. State 0 means the DWORD is the
++// index of the block's pool block. Released pool blocks are chained from
++// FreeHead (0x0FFFFFFF: none); Live counts the pool blocks in use.
++EXE_SYMBOL(
++	TerrainBlockGrid_BlocksW,
++	EXE_OFFSET, 0x00000008, 0x00000008, 0x00000008,
++	NULL
++)
++
++EXE_SYMBOL(
++	TerrainBlockGrid_BlocksH,
++	EXE_OFFSET, 0x0000000c, 0x0000000c, 0x0000000c,
++	NULL
++)
++
++EXE_SYMBOL(
++	TerrainBlockGrid_Entries,
++	EXE_OFFSET, 0x00000010, 0x00000010, 0x00000010,
++	NULL
++)
++
++EXE_SYMBOL(
++	TerrainBlockGrid_FreeHead,
++	EXE_OFFSET, 0x00000014, 0x00000014, 0x00000014,
++	NULL
++)
++
++EXE_SYMBOL(
++	TerrainBlockGrid_Live,
++	EXE_OFFSET, 0x00000018, 0x00000018, 0x00000018,
++	NULL
++)
++
++EXE_SYMBOL(
++	TerrainBlockGrid_Blocks,
++	EXE_OFFSET, 0x0000001c, 0x0000001c, 0x0000001c,
++	NULL
++)
++
++// Word grid init, called by StartupGame for every map: thiscall
++// (const int* piTexels, const WORD* pValue, unsigned int uiReserve). Every
++// entry becomes inline with *pValue, the pool is emptied and grown to
++// uiReserve blocks if it holds fewer. StartupGame then gives every block a
++// pool block of its own, whatever its texels.
++EXE_SYMBOL(
++	TerrainWordGrid_Init,
++	EXE_FUNCTION, 0x00510f50, 0x005411e0, 0x00510cb0,
++	"53 56 ?? ?? 8B 46 10 57 ?? ?? 50 89 1E 89 5E 04 E8 ?? ?? ?? ?? 8B 44 24"
++	" 1C 89 5E 10 83 C4 04 C7 46 14 FF FF FF 0F 89 5E 20 89 5E 18 83 F8 FF"
++	" 74 0E 3B 46 24 8D 4E 1C 76 06 50 E8 ?? ?? ?? ?? 8B 44 24 10 8B 08 89"
++	" 0E 8B 50 04 ?? ?? 8D 48 FF 83 E1 0F ?? ?? 8D 48 0F ?? ?? 8D 50 FF 83"
++	" E2 0F ?? ?? 83 C0 0F 89 46 04 C1 E8 04 89 0E C1 E9 04 89 46 0C 0F AF"
++	" C1"
++)
++
++// Byte grid texel setter: thiscall (const BYTE* pValue,
++// const unsigned int* puiTexel). An inline block gets a pool block first
++// (from FreeHead, else appended, the pool doubling when full). The
++// engine's marsh handlers write the byte grid through it during play.
++EXE_SYMBOL(
++	TerrainByteGrid_SetTexel,
++	EXE_FUNCTION, 0x00509d00, 0x00539f90, 0x00509a00,
++	"81 EC 04 01 00 00 53 55 8B AC 24 14 01 00 00 8B 45 04 56 C1 E8 04 57"
++	" ?? ?? 0F AF 47 08 8B 4D 00 8B 57 10 C1 E9 04 ?? ?? 8D 1C C2 8A 43 04"
++	" 88 44 24 10 0F B7 03 ?? ?? ?? ?? 74 4A 83 E8 01 75 4E ?? ?? 68 00 01"
++	" 00 00 51 8D 54 24 1C 52 66 89 0B E8 ?? ?? ?? ?? 83 C4 0C 8D 44 24 14"
++	" 50 8D 4F 14 E8 ?? ?? ?? ?? 8B 4C 24 10 89 43 04 C1 E0 08 03 47 1C"
++)
++
++// The marsh stamp's texel loop, the only code that writes the byte grid
++// during play. It skips a texel unless 0x32C8 < its height < 0x4650 (the
++// height is read from the word grid, same block and texel), then calls
++// TerrainByteGrid_SetTexel.
++EXE_SYMBOL(
++	cvMarshSimSystem_StampTexel,
++	EXE_CODE, 0x0064ea48, 0x0067e6a8, 0x0064edb8,
++	"B9 C8 32 00 00 66 ?? ?? 76 3C BA 50 46 00 00 66 ?? ?? 73 32 8B 75 0C"
++	" 8A 46 04 8B 4C 24 44 8B 54 24 40 8B 1E 51 88 44 24 14 52 8D 44 24 70"
++	" 50 ?? ?? E8 ?? ?? ?? ?? 50 8D 4C 24 14 51 8D 4B 4C E8"
++)
++
+ #endif
+ 
+ #ifdef EXE_CHECK
+@@ -1046,4 +1203,137 @@ EXE_CHECK(
+ 	CityData_Hex
+ )
+ 
++EXE_CHECK(
++	EXE_ABS32,
++	SetupIndependentSystems_TerrainSamplerStartup,
++	0x1,
++	g_cvTerrainSampler
++)
++
++EXE_CHECK(
++	EXE_REL32,
++	SetupIndependentSystems_TerrainSamplerStartup,
++	0x5,
++	cvTerrainSampler_Startup
++)
++
++EXE_CHECK(
++	EXE_VAL8,
++	cvTerrainSampler_Startup,
++	0xA,
++	cvTerrainSampler_WordBlocks
++)
++
++EXE_CHECK(
++	EXE_VAL8,
++	cvTerrainSampler_Startup,
++	0x13,
++	TerrainBlockPool_Capacity
++)
++
++EXE_CHECK(
++	EXE_REL32,
++	cvTerrainSampler_Startup,
++	0x17,
++	TerrainBlockPool_ResizeWords
++)
++
++EXE_CHECK(
++	EXE_VAL8,
++	cvTerrainSampler_Startup,
++	0x21,
++	cvTerrainSampler_ByteBlocks
++)
++
++EXE_CHECK(
++	EXE_REL32,
++	cvTerrainSampler_Startup,
++	0x25,
++	TerrainBlockPool_ResizeBytes
++)
++
++EXE_CHECK(
++	EXE_VAL8,
++	TerrainBlockPool_ResizeWords,
++	0x7,
++	TerrainBlockPool_Size
++)
++
++EXE_CHECK(
++	EXE_VAL8,
++	TerrainWordGrid_Init,
++	0x06,
++	TerrainBlockGrid_Entries
++)
++
++EXE_CHECK(
++	EXE_VAL8,
++	TerrainWordGrid_Init,
++	0x21,
++	TerrainBlockGrid_FreeHead
++)
++
++EXE_CHECK(
++	EXE_VAL8,
++	TerrainWordGrid_Init,
++	0x2B,
++	TerrainBlockGrid_Live
++)
++
++EXE_CHECK(
++	EXE_VAL8,
++	TerrainWordGrid_Init,
++	0x36,
++	TerrainBlockGrid_Blocks
++)
++
++EXE_CHECK(
++	EXE_REL32,
++	TerrainWordGrid_Init,
++	0x3A,
++	TerrainBlockPool_ResizeWords
++)
++
++EXE_CHECK(
++	EXE_VAL8,
++	TerrainWordGrid_Init,
++	0x71,
++	TerrainBlockGrid_BlocksH
++)
++
++EXE_CHECK(
++	EXE_VAL8,
++	TerrainByteGrid_SetTexel,
++	0x1C,
++	TerrainBlockGrid_BlocksW
++)
++
++EXE_CHECK(
++	EXE_VAL8,
++	TerrainByteGrid_SetTexel,
++	0x22,
++	TerrainBlockGrid_Entries
++)
++
++EXE_CHECK(
++	EXE_VAL8,
++	TerrainByteGrid_SetTexel,
++	0x5F,
++	TerrainBlockGrid_FreeHead
++)
++
++EXE_CHECK(
++	EXE_VAL8,
++	TerrainByteGrid_SetTexel,
++	0x71,
++	TerrainBlockGrid_Blocks
++)
++
++EXE_CHECK(
++	EXE_REL32,
++	cvMarshSimSystem_StampTexel,
++	0x3F,
++	TerrainByteGrid_SetTexel
++)
++
+ #endif
+diff --git a/CvGameCoreDLL_Expansion2/Exe/CvExeApi.cpp b/CvGameCoreDLL_Expansion2/Exe/CvExeApi.cpp
+index bd192caf6..e8aa90181 100644
+--- a/CvGameCoreDLL_Expansion2/Exe/CvExeApi.cpp
++++ b/CvGameCoreDLL_Expansion2/Exe/CvExeApi.cpp
+@@ -194,6 +194,82 @@ void ExeApi::cvCityVisSystem_RemoveWonder(void* pThis, const void* pHandle,
+ 		piArtEntry);
+ }
+ 
++//------------------------------------------------------------------------------
++BYTE* ExeApi::g_cvTerrainSampler()
++{
++	return reinterpret_cast<BYTE*>(ExeSymbols::Get(EXE_g_cvTerrainSampler));
++}
++
++DWORD ExeApi::cvTerrainSampler_WordBlocks()
++{
++	return ExeSymbols::Get(EXE_cvTerrainSampler_WordBlocks);
++}
++
++DWORD ExeApi::cvTerrainSampler_ByteBlocks()
++{
++	return ExeSymbols::Get(EXE_cvTerrainSampler_ByteBlocks);
++}
++
++DWORD ExeApi::TerrainBlockPool_Size()
++{
++	return ExeSymbols::Get(EXE_TerrainBlockPool_Size);
++}
++
++DWORD ExeApi::TerrainBlockPool_Capacity()
++{
++	return ExeSymbols::Get(EXE_TerrainBlockPool_Capacity);
++}
++
++void ExeApi::TerrainBlockPool_ResizeWords(void* pPool, unsigned int uiBlocks)
++{
++	if (!ExeSymbols::IsResolved(EXE_TerrainBlockPool_ResizeWords))
++	{
++		return;
++	}
++
++	ThisCall<void>(EXE_TerrainBlockPool_ResizeWords, pPool, uiBlocks);
++}
++
++void ExeApi::TerrainBlockPool_ResizeBytes(void* pPool, unsigned int uiBlocks)
++{
++	if (!ExeSymbols::IsResolved(EXE_TerrainBlockPool_ResizeBytes))
++	{
++		return;
++	}
++
++	ThisCall<void>(EXE_TerrainBlockPool_ResizeBytes, pPool, uiBlocks);
++}
++
++DWORD ExeApi::TerrainBlockGrid_BlocksW()
++{
++	return ExeSymbols::Get(EXE_TerrainBlockGrid_BlocksW);
++}
++
++DWORD ExeApi::TerrainBlockGrid_BlocksH()
++{
++	return ExeSymbols::Get(EXE_TerrainBlockGrid_BlocksH);
++}
++
++DWORD ExeApi::TerrainBlockGrid_Entries()
++{
++	return ExeSymbols::Get(EXE_TerrainBlockGrid_Entries);
++}
++
++DWORD ExeApi::TerrainBlockGrid_FreeHead()
++{
++	return ExeSymbols::Get(EXE_TerrainBlockGrid_FreeHead);
++}
++
++DWORD ExeApi::TerrainBlockGrid_Live()
++{
++	return ExeSymbols::Get(EXE_TerrainBlockGrid_Live);
++}
++
++DWORD ExeApi::TerrainBlockGrid_Blocks()
++{
++	return ExeSymbols::Get(EXE_TerrainBlockGrid_Blocks);
++}
++
+ //------------------------------------------------------------------------------
+ void** ExeApi::cvLuaScriptSystem_ms_apSingletonInstance()
+ {
+diff --git a/CvGameCoreDLL_Expansion2/Exe/CvExeApi.h b/CvGameCoreDLL_Expansion2/Exe/CvExeApi.h
+index 2a22c0f08..7148bbc47 100644
+--- a/CvGameCoreDLL_Expansion2/Exe/CvExeApi.h
++++ b/CvGameCoreDLL_Expansion2/Exe/CvExeApi.h
+@@ -98,6 +98,22 @@ namespace ExeApi
+ 	BYTE* g_cvCityVisSystem();
+ 	void cvCityVisSystem_RemoveWonder(void* pThis, const void* pHandle,
+ 		const int* piArtEntry);
++
++	// ---- cvTerrainSampler: the terrain's texel block pools; see
++	// CvExeAddresses.h. Main thread only.
++	BYTE* g_cvTerrainSampler();
++	DWORD cvTerrainSampler_WordBlocks();
++	DWORD cvTerrainSampler_ByteBlocks();
++	DWORD TerrainBlockPool_Size();
++	DWORD TerrainBlockPool_Capacity();
++	void TerrainBlockPool_ResizeWords(void* pPool, unsigned int uiBlocks);
++	void TerrainBlockPool_ResizeBytes(void* pPool, unsigned int uiBlocks);
++	DWORD TerrainBlockGrid_BlocksW();
++	DWORD TerrainBlockGrid_BlocksH();
++	DWORD TerrainBlockGrid_Entries();
++	DWORD TerrainBlockGrid_FreeHead();
++	DWORD TerrainBlockGrid_Live();
++	DWORD TerrainBlockGrid_Blocks();
+ }
+ 
+ #endif // CV_EXE_API_H

@@ -1,0 +1,23 @@
+﻿DLL DU MODPACK : CODE SOURCE (licence GPL de Vox Populi)
+
+Ce dossier n'est pas installé dans le jeu.
+
+Base : https://github.com/VoxPopuliTeam/Vox-Populi, tag Release-5.5.1 (7b6fd9864)
+Modifications : vox-populi-5.5.1-modpack2.patch
+Version affichée au début de CustomMods.log : Release-5.5.1-modpack2-g7b6fd9864 Patched
+MD5 de CvGameCore_Expansion2.dll : dbd68803c3eb9961c055168d668c4c95
+
+Correctifs repris de Vox Populi après la 5.5.1 :
+  #13679 (adb20394), #13781 (5dadb5c6), #13807 (79755dee) et sa correction #13847 (37f3ec5d),
+  #13808 (6a2da01c), #13810 (30c62b94), #13833 (206f1107), #13845 (e24a17d6)
+Ajouts du modpack :
+  - difficulté de l'IA choisie par l'hôte en multijoueur (CvGame::init)
+  - panthéon permanent compté une seule fois, et toujours, dans les rendements des cases
+    (CvCity::updateYield et CvPlot::updateYield)
+
+Recompiler (Visual C++ 2008 SP1 obligatoire) :
+  git clone https://github.com/VoxPopuliTeam/Vox-Populi
+  git checkout Release-5.5.1
+  git apply vox-populi-5.5.1-modpack2.patch
+  Ouvrir VoxPopuli_vs2013.sln, configuration Release, Win32, avec les outils v90.
+  Tutoriel : https://forums.civfanatics.com/threads/how-to-compile-the-vox-populi-dll.665916/

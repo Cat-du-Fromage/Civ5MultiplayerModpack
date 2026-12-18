@@ -115704,6 +115704,21 @@ The ship has weather'd every rack; the prize we sought is won."
 				Enable Slot
 			</Text>
 		</Replace>
+		<Replace Tag="TXT_KEY_MP_AI_DIFFICULTY">
+			<Text>
+				AI Difficulty
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MP_AI_DIFFICULTY_AUTO">
+			<Text>
+				Automatic
+			</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_MP_AI_DIFFICULTY_TT">
+			<Text>
+				Difficulty used for the bonuses of AI players, and for City-States and Barbarians. Each human player keeps the effects of their own difficulty.[NEWLINE][NEWLINE]Automatic: average difficulty of the human players.
+			</Text>
+		</Replace>
 		<Replace Tag="TXT_KEY_MP_ENTER_PASSWORD">
 			<Text>
 				Enter Password

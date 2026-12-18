@@ -258,7 +258,7 @@ c1a16b23c419bc4ccb94db6927db9e17|21484|ZMP_UBERALLES_551_V1\Mods\!Jarcast's Volc
 b46a8e478ed64ed3e88f5d8107a36a4c|6199|ZMP_UBERALLES_551_V1\Mods\!Jarcast's Volcanoes for VP (v 8.1)\Jar_Volcano_EventsDefine.sql
 e73ee6cc08673cae165e4a4dee64151e|36402|ZMP_UBERALLES_551_V1\Mods\!Jarcast's Volcanoes for VP (v 8.1)\Jar_Volcano_GameDefines.sql
 7a407d88c752e0433b438bc0975490fd|12462|ZMP_UBERALLES_551_V1\Mods\!Jarcast's Volcanoes for VP (v 8.1)\Jar_VolcanoesFunctions.lua
-25a0eb26837e47f69d4a6d71c83a86f5|103184|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\(1) Community Patch (v 152).modinfo
+04f9168971c8eb51cde4c71b057d24eb|103291|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\(1) Community Patch (v 152).modinfo
 fd9f7c980781b0d6951e5575a8c52a1c|393344|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Assets\DoMImages\dom_catherine.dds
 f521f2a6cb37af3742c748b021760551|393344|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Assets\DoMImages\dom_nebuchadnezzar.dds
 d3b55c6d6224c3204fb57d3fe19c80d9|17728|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Assets\Events\AirBalloon.dds
@@ -709,6 +709,7 @@ e2fef1dd5320f9908f3bb222dbfc7297|18550|ZMP_UBERALLES_551_V1\Mods\(1) Community P
 1d6fbe79c3778843ea7ddce693bdd499|17071|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\Overrides\Includes\TradeRouteHelpers.lua
 7df4af6e9d5f16cd06d0cd576615869f|57686|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\Overrides\LeagueOverview.lua
 d1b2b6362725a779e49bad0c8366de6a|90534|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\Overrides\LeagueOverview.xml
+3afdfcc138cb046f729eebe940b7d130|42476|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\Overrides\MPGameOptions.lua
 125dbb3fdf354092b6da2fadb20c5849|23033|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\Overrides\MPList.lua
 2bfe0e6d6eae4917f5068b6084cf75a2|14433|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\Overrides\MPTurnPanel.lua
 04f17a95512835885a52cb598b24e32b|5813|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\Overrides\MiniMapPanel.xml
@@ -726,7 +727,7 @@ c16a95db183f4bd7d3236cfda63855ad|39224|ZMP_UBERALLES_551_V1\Mods\(1) Community P
 2edb54eb7721d8240eaf44b71bce74d6|23246|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\Overrides\SaveMenu.lua
 fb5adb053b50efac805ccb9ee0425137|9958|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\Overrides\SaveMenu.xml
 6699dae4a114249cce9297c2ae4d5282|25664|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\Overrides\SimpleDiploTrade.xml
-e58eee7c6fcf8136f39de60741a852f9|83080|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\Overrides\StagingRoom.lua
+5b039a2a7c1e5a2a748d7d953a0b3de2|83434|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\Overrides\StagingRoom.lua
 254bde4c5d956bfe574d23bee1f38df0|33731|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\Overrides\StagingRoom.xml
 3aad78445ca7d46248f9f64cfdb77922|2931|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\Overrides\TechAwardPopup.lua
 caff104b0a7820e99c6ac4a9b1e50c94|2553|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\Overrides\TechAwardPopup.xml
@@ -743,8 +744,8 @@ b95f2f22a828ee429eb7d4edce9a28d2|1929|ZMP_UBERALLES_551_V1\Mods\(1) Community Pa
 5679d1b7085d138381a8f646bc8366f2|715|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\VPUI\VPUI_common.xml
 f61707422d4d58cc960b62b9af1ef312|753|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\VPUI\VPUI_common_small.xml
 3501091cf29329cf839c6b6b205bdee6|6797|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Core Files\VPUI\VPUI_core.lua
-76cc5b9872a7506e810938dc55104cc4|10267648|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\CvGameCore_Expansion2.dll
-087fe324811f4c7d47f1851353f3dcbe|296|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\CvGameCore_Expansion2.dll.fingerprint
+dbd68803c3eb9961c055168d668c4c95|10277376|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\CvGameCore_Expansion2.dll
+a84a3d1ce8b1c4077397cefd0e3549dc|281|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\CvGameCore_Expansion2.dll.fingerprint
 6575345822ffb5cb99888d9be09f6557|323|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Database Changes\AI\CoreCitySpecializationChanges.sql
 2b718e3af30f1128afb822231609694b|2278|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Database Changes\AI\CoreLeaderFlavorChanges.sql
 ada827dba636b941d883fe233edda91b|3637|ZMP_UBERALLES_551_V1\Mods\(1) Community Patch\Database Changes\AI\CoreLeaderPersonalityChanges.sql
@@ -9893,7 +9894,7 @@ d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Expan
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Expansion2.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Inherited_Expansion2.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Korea.xml
-6e19b57a0fdf3264df2a9f0bf1fa5a9f|10018011|ZMP_UBERALLES_551_V1\Override\CIV5Units_Mongol.xml
+2ded5d231dc058985e0a8f05ccee36d1|10018499|ZMP_UBERALLES_551_V1\Override\CIV5Units_Mongol.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Units_Polynesia.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5Victories.xml
 d41d8cd98f00b204e9800998ecf8427e|0|ZMP_UBERALLES_551_V1\Override\CIV5VoteSources.xml

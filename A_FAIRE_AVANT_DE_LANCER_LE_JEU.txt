@@ -25,6 +25,13 @@ A SAVOIR
 - Commencer une NOUVELLE partie avec cette version. La refonte de l'Autorité et la répartition des
   ressources ne s'appliquent pas correctement à une partie déjà commencée.
 
+- La DLL du jeu est modifiée dans cette version : les anciennes sauvegardes ne marchent plus, et tous
+  les joueurs doivent réinstaller le modpack.
+
+- En multijoueur, l'hôte choisit la difficulté de l'IA dans les options de la partie, menu
+  « AI Difficulty ». « Automatic » garde la moyenne des joueurs. Chaque joueur garde sa propre
+  difficulté pour lui-même.
+
 - A la création de la carte, régler l'option « Extra Resources » :
      Few = 45 % des ressources supplémentaires
      Reduced = 60 % (réglage par défaut)

@@ -1653,6 +1653,13 @@ function UpdateOptions()
 		count = count + 1;
     end
     
+	if(not PreGame.IsHotSeatGame() and (PreGame.GetGameOption("GAMEOPTION_AI_DIFFICULTY") or 0) > 0) then
+		local controlTable = g_AdvancedOptionIM:GetInstance();
+		g_AdvancedOptionsList[count] = controlTable;
+		controlTable.Text:SetText(Locale.ConvertTextKey("TXT_KEY_MP_AI_DIFFICULTY") .. ": " .. GetAIDifficultyName());
+		count = count + 1;
+	end
+
     for option in GameInfo.GameOptions{Visible = 1} do	
 			if( option.Type ~= "GAMEOPTION_END_TURN_TIMER_ENABLED" 
 					and option.Type ~= "GAMEOPTION_SIMULTANEOUS_TURNS"

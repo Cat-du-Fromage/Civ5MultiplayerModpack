@@ -1,11 +1,11 @@
 fingerprint v4
 installer 2.1.4
 source git-tree:7c1a771a30783a591c8190065ca69943377847b7
-label Release-5.5.1
-version-string Release-5.5.1
+label Release-5.5.1-modpack2
+version-string Release-5.5.1-modpack2
 configuration release
 forty-three-civs off
-dll shipped
-toolchain clang-18.1.8+i386-pc-windows-msvc+winsdk-7.0+layout-1
+dll modified
+toolchain msvc-15.00.30729.01
 flags none
-dll fnv1a64:6484562a337a4c8a
+dll fnv1a64:f6ba40cff1d1bab8

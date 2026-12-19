@@ -28,6 +28,10 @@ Maps are similar to a combination of Fractal, Small Continents, Archipelago, wit
 -- One entry per value of the map option "Extra Resources".
 local MOD_BONUS_PERCENT = {45, 60, 100};
 local MOD_BONUS_DEFAULT = 2;
+-- Map option "Regional Luxuries", value Near: path length from the capital, by land and coast.
+local REGIONAL_LUXURY_MAX_DISTANCE = 15;
+-- Near also prefers plots far from the other capitals: {closest rival, how much closer we must be}, safest first.
+local REGIONAL_LUXURY_SAFETY = {{20, 10}, {14, 5}, {9, 3}, {7, 1}};
 ------------------------------------------------------------------------------
 include("MapGenerator");
 include("FractalWorld");
@@ -54,7 +58,8 @@ function GetMapScriptInfo()
 			coastalStarts,
 			startPlacement,
 			cityStatePlacement,
-			modBonusAmount = GetCoreMapOptions()
+			modBonusAmount,
+			regionalLuxuries = GetCoreMapOptions()
 	return {
 		Name = "Continental Drift - ZMP Scattered (VP 5.5.1)",
 		Description = "Tectonic world with scattered starts and city-states, and regional luxuries reachable without crossing the ocean. Requires Vox Populi 5.5.1.",
@@ -80,7 +85,8 @@ function GetMapScriptInfo()
 			coastalStarts,
 			startPlacement,
 			cityStatePlacement,
-			modBonusAmount
+			modBonusAmount,
+			regionalLuxuries
 		},
 	};
 end
@@ -314,7 +320,17 @@ function GetCoreMapOptions()
 	for i, name in ipairs({"Few", "Reduced", "Full"}) do
 		modBonusAmount.Values[i] = name .. " (" .. MOD_BONUS_PERCENT[i] .. "%)";
 	end
-	return world_age, temperature, rainfall, sea_level, resources, islands, plate_motion, continents, land, plates_set, map_ratio, size_mod, ocean_rifts,arctic_width, coastalStarts, startPlacement, cityStatePlacement, modBonusAmount
+	local regionalLuxuries = {
+		Name = "Regional Luxuries",
+		Description = "Where the copies of your regional luxury go, besides those placed at your start. Near: at most " .. REGIONAL_LUXURY_MAX_DISTANCE .. " tiles from your capital by land and coast, farther only if there is no room left. Standard: anywhere in your region, as in Vox Populi. The number of copies is the same.",
+		Values = {
+			"Near (max " .. REGIONAL_LUXURY_MAX_DISTANCE .. " tiles)",
+			"Standard",
+		},
+		DefaultValue = 1,
+		SortPriority = -81,
+	};
+	return world_age, temperature, rainfall, sea_level, resources, islands, plate_motion, continents, land, plates_set, map_ratio, size_mod, ocean_rifts,arctic_width, coastalStarts, startPlacement, cityStatePlacement, modBonusAmount, regionalLuxuries
 end
 
 -- The engine can return nil for an option absent from setup. Keep the
@@ -2424,7 +2440,7 @@ function StartPlotSystem()
 		expand()
 		return owner, distance
 	end
-	local owner = buildReachability(start_plot_database.startingPlots)
+	local owner, ownerDistance = buildReachability(start_plot_database.startingPlots)
 
 	-- -------------------------------------------------------------------------
 	-- City-State Placement option 17
@@ -2658,6 +2674,23 @@ function StartPlotSystem()
 	-- on water. We do NOT modify VP: this wraps only this map script's ASP
 	-- instance and filters luxury candidate lists before VP consumes them.
 	-- -------------------------------------------------------------------------
+	local function isValidLuxuryPlot(self, resourceID, plotIndex)
+		local isWaterLuxury =
+			resourceID == self.whale_ID or
+			resourceID == self.pearls_ID or
+			resourceID == self.crab_ID or
+			resourceID == self.coral_ID
+		local plot = Map.GetPlot(coords(plotIndex))
+		local valid = plot and plot:IsWater() == isWaterLuxury
+			and not self.playerCollisionData[plotIndex]
+			and not plot:IsMountain() and not plot:IsNaturalWonder(true)
+		if valid and isWaterLuxury then
+			valid = plot:GetTerrainType() == TerrainTypes.TERRAIN_COAST and not plot:IsLake()
+				and plot:GetFeatureType() ~= FeatureTypes.FEATURE_ICE
+				and plot:GetFeatureType() ~= FeatureTypes.FEATURE_ATOLL and plot:IsAdjacentToLand()
+		end
+		return valid
+	end
 	do
 		local originalPlaceSpecificNumberOfResources = start_plot_database.PlaceSpecificNumberOfResources
 		local originalSiteLists = start_plot_database.GenerateLuxuryPlotListsAtCitySite
@@ -2684,26 +2717,10 @@ function StartPlotSystem()
 					end
 					if not allowed[category] then return amount end
 				end
-				local isWaterLuxury =
-					resourceID == self.whale_ID or
-					resourceID == self.pearls_ID or
-					resourceID == self.crab_ID or
-					resourceID == self.coral_ID
-
 				local filteredList
-				local iW, iH = Map.GetGridSize()
 
 				for pos, plotIndex in ipairs(plotList) do
-					local zeroIndex = plotIndex - 1
-					local plot = Map.GetPlot(zeroIndex % iW, math.floor(zeroIndex / iW))
-					local valid = plot and plot:IsWater() == isWaterLuxury
-						and not self.playerCollisionData[plotIndex]
-						and not plot:IsMountain() and not plot:IsNaturalWonder(true)
-					if valid and isWaterLuxury then
-						valid = plot:GetTerrainType() == TerrainTypes.TERRAIN_COAST and not plot:IsLake()
-							and plot:GetFeatureType() ~= FeatureTypes.FEATURE_ICE
-							and plot:GetFeatureType() ~= FeatureTypes.FEATURE_ATOLL and plot:IsAdjacentToLand()
-					end
+					local valid = isValidLuxuryPlot(self, resourceID, plotIndex)
 					if not valid and not filteredList then
 						filteredList = {}
 						for j = 1, pos - 1 do filteredList[j] = plotList[j] end
@@ -2755,15 +2772,42 @@ function StartPlotSystem()
 			return merged
 		end
 
-		-- Luxury type: VP's draw, without the types that lack reachable plots.
-		-- level 1 = enough plots in the region, 2 = counting any reachable plot of the map.
-		local level, regionPlots
+		-- Near: plots this capital reaches before any other, even outside its region.
+		local near = ReadMapOption(19, 1, 2) == 1
+		print("Regional Luxuries option:", near and "Near" or "Standard")
 		local originalListsInRegion = db.GenerateLuxuryPlotListsInRegion
+		local function regionLists(r)
+			if not near then return originalListsInRegion(db, r) end
+			local plots = {}
+			for i = 1, n do
+				if owner[i] == r and ownerDistance[i] <= REGIONAL_LUXURY_MAX_DISTANCE and not db.playerCollisionData[i] then plots[#plots + 1] = i end
+			end
+			return db:GenerateResourcePlotListsFromSpecificPlots(plots)
+		end
+
+		-- 1 = safest; one more than the last level = no better than being ours first.
+		-- Straight line to the rivals, so one across a strait counts; path length for us.
+		local function safetyTier(r, i, ownDistance)
+			local x, y = coords(i)
+			local rival = math.huge
+			for other, start in ipairs(db.startingPlots) do
+				if other ~= r then rival = math.min(rival, Map.PlotDistance(x, y, start[1], start[2])) end
+			end
+			for tier, limit in ipairs(REGIONAL_LUXURY_SAFETY) do
+				if rival >= limit[1] and rival - ownDistance >= limit[2] then return tier end
+			end
+			return #REGIONAL_LUXURY_SAFETY + 1
+		end
+
+		-- Luxury type: VP's draw, without the types that lack reachable plots.
+		-- level 1 = enough plots in the region (Near: close enough), 2 = counting any reachable plot of the map.
+		-- startCopies = copies the type must be able to receive around the capital.
+		local level, regionPlots, startCopies, sitePlots
 		local function hasRoom(r, id)
 			local lists = regionPlots[level]
 			if not lists then
 				if level == 2 then lists = db:GenerateResourcePlotListsFromSpecificPlots(reachablePlots(r))
-				else lists = originalListsInRegion(db, r) end
+				else lists = regionLists(r) end
 				regionPlots[level] = lists
 			end
 			local needed = db:GetRegionLuxuryTargetNumbers()[db.iNumCivs] + (db.legStart and 3 or 2)
@@ -2784,13 +2828,28 @@ function StartPlotSystem()
 			end
 			return false
 		end
+		local function hasStartPlots(r, id)
+			if startCopies == 0 then return true end
+			-- Never share a luxury between regions just to get start copies.
+			if db.luxury_assignment_count[id] >= db:GetLuxuriesSplitCap() then return false end
+			-- Same three rings as VP's start placement.
+			local start = db.startingPlots[r]
+			sitePlots = sitePlots or db:GenerateLuxuryPlotListsAtCitySite(start[1], start[2], 3, false)
+			local free = 0
+			for _, i in ipairs(merge(sitePlots, id)) do
+				if reachable(r, i) and isValidLuxuryPlot(db, id, i) and Map.GetPlot(coords(i)):GetResourceType() == -1 then
+					free = free + 1
+				end
+			end
+			return free >= startCopies
+		end
 		local originalIsGood = db.IsSpecificLuxuryGoodForRegion
 		db.IsSpecificLuxuryGoodForRegion = function(self, id, r)
-			return originalIsGood(self, id, r) and hasRoom(r, id)
+			return originalIsGood(self, id, r) and hasStartPlots(r, id) and hasRoom(r, id)
 		end
 		local originalAssign = db.AssignLuxuryToRegion
 		db.AssignLuxuryToRegion = function(self, r)
-			regionPlots = {}
+			regionPlots, sitePlots = {}, nil
 			local function anyGood(weights)
 				for _, entry in ipairs(weights or {}) do
 					if entry[2] > 0 and self.luxury_assignment_count[entry[1]] < self:GetLuxuriesSplitCap()
@@ -2798,9 +2857,47 @@ function StartPlotSystem()
 				end
 				return false
 			end
-			level = 1
-			if not anyGood(self.luxury_region_weights[self.regionTypes[r]] or self.luxury_fallback_weights) then level = 2 end
+			local weights = self.luxury_region_weights[self.regionTypes[r]] or self.luxury_fallback_weights
+			-- All start copies first, then fewer, then none. When the region's own types
+			-- cannot, VP's draw falls back to every luxury type by itself.
+			for copies = self.legStart and 3 or 2, 0, -1 do
+				startCopies = copies
+				level = 1
+				if anyGood(weights) then break end
+				level = 2
+				if anyGood(weights) or anyGood(self.luxury_fallback_weights) then break end
+			end
 			return originalAssign(self, r)
+		end
+
+		-- As in VP's own files: VP is not a global of the map script in game.
+		local VP = MapModData and MapModData.VP or VP;
+		-- A region can be forest while its start is all tundra. Read the land of the
+		-- three rings around the start, never the settler's plot alone.
+		local function startLuxuryType(r)
+			local land, cold, desert = 0, 0, 0
+			for plot in Plot_GetPlotsInCircle(Map.GetPlot(db.startingPlots[r][1], db.startingPlots[r][2]), 3) do
+				-- Water and mountains can never hold a land luxury.
+				if not plot:IsWater() and not plot:IsMountain() then
+					local terrain = plot:GetTerrainType()
+					land = land + 1
+					if terrain == TerrainTypes.TERRAIN_TUNDRA or terrain == TerrainTypes.TERRAIN_SNOW then cold = cold + 1
+					elseif terrain == TerrainTypes.TERRAIN_DESERT then desert = desert + 1 end
+				end
+			end
+			if land > 0 and cold * 2 >= land then return VP.GameInfoTypes.REGION_TUNDRA end
+			if land > 0 and desert * 2 >= land then return VP.GameInfoTypes.REGION_DESERT end
+			return db.regionTypes[r]
+		end
+		-- Region types are replaced only while regional luxuries are drawn: VP sorts by
+		-- type, so cold starts also choose with the tundra regions, before the others.
+		local originalAssignRoles = db.AssignLuxuryRoles
+		db.AssignLuxuryRoles = function(self)
+			local regionTypes, startTypes = self.regionTypes, {}
+			for r = 1, #regionTypes do startTypes[r] = startLuxuryType(r) end
+			self.regionTypes = startTypes
+			originalAssignRoles(self)
+			self.regionTypes = regionTypes
 		end
 
 		local originalPlaceLuxuries = db.PlaceLuxuries
@@ -2839,9 +2936,9 @@ function StartPlotSystem()
 		local lastList = {}
 		db.GenerateLuxuryPlotListsInRegion = function(self, r)
 			startPass = false
-			local lists = originalListsInRegion(self, r)
+			local lists = regionLists(r)
 			local types = self:GetIndicesForLuxuryType(self.region_luxury_assignment[r])
-			lastList = {r = r}
+			lastList = {r = r, lists = lists}
 			for _, t in ipairs(types) do
 				lists[t] = filter(lists[t], r)
 				lastList.list = lists[t]
@@ -2849,6 +2946,25 @@ function StartPlotSystem()
 			return lists
 		end
 		local originalPlace = db.PlaceSpecificNumberOfResources
+		-- Near: VP's two passes over its shuffled lists, once per safety level.
+		local function placeSafest(self, id, quantity, left, layer, minRadius, maxRadius)
+			local r, tiers = lastList.r, {}
+			for _, t in ipairs(self:GetIndicesForLuxuryType(id)) do
+				for _, i in ipairs(lastList.lists[t]) do tiers[i] = tiers[i] or safetyTier(r, i, ownerDistance[i]) end
+			end
+			for tier = 1, #REGIONAL_LUXURY_SAFETY + 1 do
+				for _, ratio in ipairs({0.25, 1}) do
+					for _, t in ipairs(self:GetIndicesForLuxuryType(id)) do
+						local plots = {}
+						for _, i in ipairs(lastList.lists[t]) do
+							if tiers[i] == tier then plots[#plots + 1] = i end
+						end
+						if left > 0 then left = originalPlace(self, id, quantity, left, ratio, layer, minRadius, maxRadius, plots) end
+					end
+				end
+			end
+			return left
+		end
 		db.PlaceSpecificNumberOfResources = function(self, id, quantity, amount, ratio, layer, minRadius, maxRadius, list)
 			if list and mismatched[list] then
 				-- VP's last resort puts a missing start copy on terrain meant for another
@@ -2862,11 +2978,25 @@ function StartPlotSystem()
 				amount = amount + owed[r]
 				owed[r] = nil
 			end
-			local left = originalPlace(self, id, quantity, amount, ratio, layer, minRadius, maxRadius, list)
-			if not (regional and left > 0 and ratio == 1 and list == lastList.list) then return left end
+			local left
+			if regional and near then
+				-- The first call does all the work; VP's next ones have nothing left to try.
+				if lastList.done then return amount end
+				lastList.done = true
+				left = placeSafest(self, id, quantity, amount, layer, minRadius, maxRadius)
+				if left == 0 then return left end
+			else
+				left = originalPlace(self, id, quantity, amount, ratio, layer, minRadius, maxRadius, list)
+				if not (regional and left > 0 and ratio == 1 and list == lastList.list) then return left end
+			end
 			local _, distance = buildReachability({self.startingPlots[r]})
 			local nearest = merge(self:GenerateResourcePlotListsFromSpecificPlots(reachablePlots(r)), id)
+			local tiers = {}
+			if near then
+				for _, i in ipairs(nearest) do tiers[i] = safetyTier(r, i, distance[i]) + (owner[i] == r and 0 or 1) end
+			end
 			table.sort(nearest, function(a, b)
+				if tiers[a] ~= tiers[b] then return tiers[a] < tiers[b] end
 				if distance[a] ~= distance[b] then return distance[a] < distance[b] end
 				return a < b
 			end)

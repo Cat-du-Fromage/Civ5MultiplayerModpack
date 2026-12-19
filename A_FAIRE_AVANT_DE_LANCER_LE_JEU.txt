@@ -37,6 +37,10 @@ A SAVOIR
      Reduced = 60 % (réglage par défaut)
      Full = 100 %
 
+- Juste à côté, l'option « Regional Luxuries » place les exemplaires du luxe de départ :
+     Near = à 15 cases maximum de la capitale, par terre et côte (réglage par défaut)
+     Standard = dans toute la région, comme Vox Populi
+
 - Les chefs sont affichés en image fixe : l'installateur règle « Leader Scene Quality » sur
   Minimum (fichier GraphicsSettingsDX11.ini). Si vous décochez « Installer les réglages graphiques
   conseillés », vos réglages sont gardés et ce réglage n'est pas appliqué.
